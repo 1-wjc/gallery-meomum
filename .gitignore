@@ -7,8 +7,12 @@
 __pycache__/
 *.py[cod]
 .venv/
-venv/
+venv*/
 .ipynb_checkpoints/
+
+# Django
+db.sqlite3
+backend/media/
 
 # Node / Vite
 node_modules/

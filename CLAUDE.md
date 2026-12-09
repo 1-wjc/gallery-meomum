@@ -4,8 +4,10 @@ SSAFY 1학기 최종 프로젝트. AI가 사용자의 마음 한 줄로 작품 5
 배경, 범위, 데이터, 큐레이션 로직, DB·API, 일정, 위험 요소는 모두 아래 계획서에 있다.
 
 @docs/PROJECT_PLAN.md
+@docs/TECH_STACK_AND_STYLE.md
 
 설계를 바꾸는 작업을 했다면 `docs/PROJECT_PLAN.md`도 함께 수정한다.
+코드는 `docs/TECH_STACK_AND_STYLE.md`의 기술 스택과 스타일을 따른다.
 
 ## 작업 규칙
 
@@ -26,7 +28,7 @@ SSAFY 1학기 최종 프로젝트. AI가 사용자의 마음 한 줄로 작품 5
 ```
 gallery-meomum/
 ├── frontend/      # Vue 3 + Vite + TresJS
-├── backend/       # FastAPI (Django 전환 가능성 있음)
+├── backend/       # Django + DRF
 ├── pipeline/      # 수집·크롤링·임베딩 생성 스크립트
 ├── notebooks/     # 실험용 .ipynb
 ├── docs/          # 계획서, ERD, API 명세

@@ -59,21 +59,23 @@ SSAFY 1학기 최종 프로젝트 계획서. 프로젝트의 배경, 범위, 구
 
 | 영역 | 기술 |
 |---|---|
-| 프론트엔드 | Vue 3, Vite |
+| 프론트엔드 | Vue 3, Vite, Vue Router, Pinia, axios |
 | 3D | TresJS (Vue용 Three.js), 기본 도형 + CC0 에셋, 선택: Blender `.glb` 소품 |
-| 백엔드 | FastAPI (SSAFY 기준에 따라 Django로 변경 가능 — **미확정**) |
-| DB | MySQL |
+| 백엔드 | Django 5.2 + Django REST Framework (함수형 뷰), django-cors-headers |
+| DB | SQLite |
 | 수집 | requests, BeautifulSoup (작가 정보 크롤링) |
-| AI | 다국어 이미지·텍스트 임베딩 (후보: `clip-ViT-B-32-multilingual-v1`), LLM API (**미확정**), 선택: LangGraph |
+| AI | 다국어 이미지·텍스트 임베딩 (후보: `clip-ViT-B-32-multilingual-v1`), LLM·텍스트 임베딩: SSAFY GMS (OpenAI 호환), 선택: LangGraph |
 
 성능 목표: 내장 그래픽 노트북과 휴대폰에서 부드럽게 동작.
+
+코드 스타일은 [TECH_STACK_AND_STYLE.md](TECH_STACK_AND_STYLE.md)를 따른다.
 
 ### 폴더 구조 (모노레포)
 
 ```
 gallery-meomum/
 ├── frontend/      # Vue 3 + Vite + TresJS
-├── backend/       # FastAPI
+├── backend/       # Django + DRF
 ├── pipeline/      # 수집·크롤링·임베딩 생성 스크립트
 ├── notebooks/     # 검색·큐레이션 실험용 .ipynb
 ├── docs/          # 계획서, ERD, API 명세
@@ -140,22 +142,22 @@ gallery-meomum/
 
 | 메서드 | 경로 | 하는 일 |
 |---|---|---|
-| POST | `/api/exhibitions` | 마음 입력 → 전시 생성 |
-| GET | `/api/exhibitions/{id}` | 전시와 작품 5점, 해설 조회 |
-| POST | `/api/visits/heartbeat` | 5초마다 "지금 이 작품 앞에 있음" 기록 |
-| GET | `/api/artworks/{id}/viewers` | 최근 30초 안에 머문 인원 |
-| POST | `/api/exhibitions/{id}/card` | 오늘의 한 점 카드 생성 |
+| POST | `/api/v1/exhibitions/` | 마음 입력 → 전시 생성 |
+| GET | `/api/v1/exhibitions/{id}/` | 전시와 작품 5점, 해설 조회 |
+| POST | `/api/v1/visits/heartbeat/` | 5초마다 "지금 이 작품 앞에 있음" 기록 |
+| GET | `/api/v1/artworks/{id}/viewers/` | 최근 30초 안에 머문 인원 |
+| POST | `/api/v1/exhibitions/{id}/card/` | 오늘의 한 점 카드 생성 |
 
 ---
 
 ## 8. 일정과 역할
 
 - **A (데이터·AI)**: 수집, 크롤링, 임베딩 검색, 큐레이션, 해설 생성, 관람자 수 API
-- **B (웹·3D)**: ERD, FastAPI 엔드포인트, Vue 화면, 3D 전시실(TresJS), 성능 최적화
+- **B (웹·3D)**: ERD, DRF 엔드포인트, Vue 화면, 3D 전시실(TresJS), 성능 최적화
 
 | 날 | A (데이터·AI) | B (웹·3D) | 완료 기준 |
 |---|---|---|---|
-| D1 | Met 퍼블릭 도메인 1,000점 수집 → MySQL, 이미지 내려받아 축소 | 팀 합의, 산사 UX 관찰 노트, 와이어프레임, ERD 초안 | 작품 DB 저장, 설계 |
+| D1 | Met 퍼블릭 도메인 1,000점 수집 → SQLite, 이미지 내려받아 축소 | 팀 합의, 산사 UX 관찰 노트, 와이어프레임, ERD 초안 | 작품 DB 저장, 설계 |
 | D2 | 임베딩 생성, 한국어 질의 10개 검색 테스트 | 3D 검증: 빈 방에 작품 1점 걸고 클릭하면 카메라 다가가기 | 진행 여부 결정 (검색·3D) |
 | D3 | 검색 API | 3D 전시실: 작품 5점 배치, 조명 | 3D 방에 작품 5점 표시 |
 | D4 | 감정 곡선 큐레이션 로직 | 카메라 이동 + 해설 오버레이, 3분 타이머 | 마음 입력 → 5점 반환 |
@@ -194,9 +196,9 @@ gallery-meomum/
 ## 10. 미정 사항 (팀이 정할 것)
 
 - [ ] SSAFY 평가 기준 확인 (필수 스택, 크롤링 필수 여부)
-- [ ] 백엔드: FastAPI 또는 Django
+- [x] 백엔드 → **Django + DRF**
 - [ ] 역할 A/B 배정
-- [ ] 사용할 LLM과 API 키·비용
+- [x] LLM → **SSAFY GMS**
 - [x] 서비스 이름 확정 → **갤러리 머묾** (가제: 관조당)
 
 ---
