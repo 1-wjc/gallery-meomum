@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:'Malgun Gothic',sans-serif;color:#222}
+#wrap{display:inline-block;padding:18px 20px;background:#fff}
+h1{margin:0 0 4px;font-size:22px;color:#2F5496}
+.meta{font-size:12px;color:#555;margin-bottom:10px;border-bottom:2px solid #2F5496;padding-bottom:6px}
+table{border-collapse:collapse;font-size:11.5px}
+th,td{border:1px solid #d0d0d0;padding:3px 6px;white-space:nowrap}
+th{background:#2F5496;color:#fff;font-weight:600}
+td.day{width:22px;padding:0}
+.we{background:#f0f0f0}
+.ph td{background:#DEEBF7;font-weight:700}
+.ph td.bar{background:#2F5496}
+td.bar{background:#9DC3E6}
+.c{text-align:center}
+</style></head><body><div id="wrap"><h1>WBS & Gantt 차트 — 갤러리 머묾</h1>
+<div class="meta">서울 2반 4조 · PM 최원준 · 데이터·AI 최원준 / 웹·3D 김현재 · 2026-12-10 ~ 2026-12-23 (평일 작업), 12-24 발표 · 기능 동결 12-22</div>
+<table id="t"></table></div>
+<script>
+const A='최원준',B='김현재'
+const T=[
+['1.0','Phase 1. 기획·설계'],
+['1.1','그라운드룰·Git 규칙 합의, 이슈 트래커 세팅',A,10,10],
+['1.2','요구사항·데이터 탐색 문서 작성',A,10,10],
+['1.3','ERD·API 명세 확정',B,10,10],
+['1.4','화면 설계 (페이지 목록·흐름)',B,10,10],
+['2.0','Phase 2. 데이터·AI'],
+['2.1','Met 퍼블릭 도메인 작품 1,000점 수집·DB 저장',A,11,11],
+['2.2','작품 이미지 내려받기·축소',A,11,11],
+['2.3','작품 임베딩 생성',A,11,11],
+['2.4','한국어 질의 10개 검색 테스트 (Go / No-Go)',A,11,11],
+['2.5','마음 해석·후보 검색 구현 (노트북)',A,14,14],
+['2.6','감정 곡선 정렬 구현·pytest 작성',A,15,16],
+['2.7','작가 정보 크롤링',A,17,18],
+['2.8','해설·전시 제목·카드 한 줄 생성 구현',A,21,21],
+['3.0','Phase 3. 백엔드 개발'],
+['3.1','Django 프로젝트·앱 생성, 모델·migrate·admin',B,11,11],
+['3.2','전시 생성 API (요청 횟수 제한, AI 호출 로그)',A,21,21],
+['3.3','heartbeat·관람자 수 API',A,21,21],
+['3.4','전시 조회·카드 API',B,21,21],
+['4.0','Phase 4. 프론트엔드·3D 개발'],
+['4.1','Vue 프로젝트 생성, 라우터·스토어, CORS 연결',B,11,11],
+['4.2','3D 검증: 작품 1점, 클릭 시 카메라 이동 (Go / No-Go)',B,11,11],
+['4.3','3D 전시실: 작품 5점 배치, 조명',B,14,14],
+['4.4','작품 클릭 → 카메라 이동, 돌아가기',B,15,15],
+['4.5','감상 오버레이: 해설 패널, 3분 타이머',B,16,17],
+['4.6','입장 화면: 마음 입력, 감정 카드, 스켈레톤',B,18,18],
+['4.7','오늘의 한 점 카드 화면 (저장·공유)',B,21,21],
+['4.8','백엔드 연동 (Pinia·axios)',B,21,21],
+['4.9','관람자 수 표시 (5초 폴링)',B,22,22],
+['5.0','Phase 5. 통합·테스트'],
+['5.1','해설·큐레이션 품질 조정, 시연용 전시 3개 저장',A,22,22],
+['5.2','3D 성능 최적화',B,22,22],
+['5.3','전체 흐름 점검, 기능 동결',B,22,22],
+['5.4','사용자 테스트·결과 정리',A,23,23],
+['5.5','버그 수정, 저사양 노트북·휴대폰 확인',B,23,23],
+['6.0','Phase 6. 발표'],
+['6.1','발표 자료 작성',B,23,23],
+['6.2','시연 영상 녹화',A,23,23],
+['6.3','README 정리',A,23,23],
+['6.4','최종 발표',B,24,24],
+['6.5','타팀 채점',A,24,24],
+]
+const days=[];for(let d=10;d<=24;d++)days.push(d)
+const wd=d=>'일월화수목금토'[new Date(2026,11,d).getDay()]
+const isWe=d=>{const w=new Date(2026,11,d).getDay();return w===0||w===6}
+// 단계 기간 = 하위 작업 최소~최대
+T.forEach((r,i)=>{if(r.length===2){let s=99,e=0;for(let j=i+1;j<T.length&&T[j].length>2;j++){s=Math.min(s,T[j][3]);e=Math.max(e,T[j][4])}r.push('',s,e)}})
+let h='<tr><th>WBS</th><th>작업 내용</th><th>담당</th><th>기간</th>'+days.map(d=>`<th class="c" style="padding:2px 0;${isWe(d)?'background:#8497B0':''}">12/${d}<br>${wd(d)}</th>`).join('')+'</tr>'
+for(const r of T){const ph=r[2]===''
+  h+=`<tr class="${ph?'ph':''}"><td>${r[0]}</td><td>${r[1]}</td><td class="c">${r[2]}</td><td class="c">${String(r[3]).padStart(2,'0')===String(r[4]).padStart(2,'0')?'12-'+r[3]:'12-'+r[3]+' ~ 12-'+r[4]}</td>`
+  for(const d of days){const on=d>=r[3]&&d<=r[4]&&!isWe(d);h+=`<td class="day ${on?'bar':''} ${!on&&isWe(d)?'we':''}"></td>`}
+  h+='</tr>'}
+document.getElementById('t').innerHTML=h
+window.done=true
+</script></body></html>

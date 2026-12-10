@@ -12,6 +12,7 @@
 | DB | SQLite |
 | LLM | SSAFY GMS (OpenAI 호환), `openai` 파이썬 SDK |
 | 텍스트 임베딩 | GMS `text-embedding-3-small`, numpy 코사인 유사도 |
+| 작품 데이터 | The Met Collection API (requests로 호출, API 키 불필요) |
 | 크롤링 | requests, BeautifulSoup |
 | 실험 | Jupyter Notebook (`.ipynb`) |
 | 테스트 | Django 테스트 `Client`, pytest, pytest-django |
@@ -27,8 +28,8 @@ gallery-meomum/
 │   ├── config/               # 프로젝트 설정 (settings.py, urls.py)
 │   ├── artworks/             # 작품·작가·임베딩, 검색
 │   │   └── management/commands/   # 수집·임베딩 생성 명령
-│   ├── exhibitions/          # 전시·전시 작품·해설·카드
-│   ├── visits/               # 관람자 수
+│   ├── exhibitions/          # 전시·전시 작품·해설·카드, AI 호출 로그
+│   ├── visits/               # heartbeat 기록, 관람자 수 조회
 │   ├── manage.py
 │   ├── requirements.txt
 │   └── .env.example
@@ -76,6 +77,12 @@ CORS_ALLOWED_ORIGINS = [
     'http://127.0.0.1:5173',
     'http://localhost:5173',
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '10/min',   # 전시 생성(LLM 7회 호출) 남용 방지
+    },
+}
 ```
 
 - `INSTALLED_APPS` 순서: 우리 앱 → 서드파티 → Django 기본 앱.
@@ -99,9 +106,16 @@ urlpatterns = [
     path('exhibitions/<int:exhibition_pk>/', views.exhibition_detail),
     path('exhibitions/<int:exhibition_pk>/card/', views.card_create),
 ]
+
+# visits/urls.py
+urlpatterns = [
+    path('visits/heartbeat/', views.heartbeat),
+    path('artworks/<int:artwork_pk>/viewers/', views.viewer_count),   # 관람자 수는 visits 앱이 맡는다
+]
 ```
 
 - URL 변수 이름은 `<int:모델_pk>`.
+- 관람자 수 조회는 URL이 `artworks/`로 시작해도 `visits` 앱에 둔다. heartbeat와 같은 `Visit` 모델을 쓰기 때문이다.
 
 ### 3-3. 뷰
 함수형 뷰 + `@api_view`로 통일한다.
@@ -128,13 +142,26 @@ def exhibition_detail(request, exhibition_pk):
 - 저장: `if serializer.is_valid(raise_exception=True):` → `serializer.save()` → `Response(serializer.data, status=status.HTTP_201_CREATED)`.
 - 조회는 `get_object_or_404`.
 - 큐레이션·LLM 호출 같은 긴 로직은 뷰에 쓰지 않고 앱 안의 별도 모듈(`curation.py`, `utils.py`)에 함수로 둔다.
+- 전시 생성 뷰에만 요청 횟수 제한을 건다.
+
+```python
+from rest_framework.decorators import api_view, throttle_classes
+from rest_framework.throttling import AnonRateThrottle
+
+
+@api_view(['POST'])
+@throttle_classes([AnonRateThrottle])
+def exhibition_create(request):
+    ...
+```
 
 ### 3-4. 모델과 시리얼라이저
 
 ```python
 class Exhibition(models.Model):
     title = models.CharField(max_length=100)
-    mood_keywords = models.CharField(max_length=200)   # 입력 원문은 저장하지 않는다
+    mood_keywords = models.JSONField()   # ['고요', '피로', '침묵'] 키워드 목록. 입력 원문은 저장하지 않는다
+    is_demo = models.BooleanField(default=False)   # 시연용 전시
     created_at = models.DateTimeField(auto_now_add=True)
 
 
@@ -157,6 +184,13 @@ class ExhibitionSerializer(serializers.ModelSerializer):
         fields = '__all__'
 ```
 
+| 앱 | 모델 (테이블) |
+|---|---|
+| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork`, `ArtworkEmbedding` |
+| `exhibitions` | `Exhibition`, `ExhibitionItem`, `Card`, `AiLog` |
+| `visits` | `Visit` |
+
+- 컬럼 전체는 [PROJECT_PLAN.md](PROJECT_PLAN.md) 4-2 ERD를 따른다.
 - 목록용 `XxxListSerializer`(필드 튜플)와 상세용 `XxxSerializer`(`'__all__'`)를 짝으로 만든다.
 - 클래스 사이는 빈 줄 2개.
 - 초기 데이터와 시연용 전시는 `fixtures/*.json` + `python manage.py loaddata`로 넣는다.
@@ -208,7 +242,8 @@ def run_llm(prompt):
 ```
 
 - JSON 응답은 코드블록(```` ```json ````)을 벗기고 `json.loads` 한 뒤 형식을 검사한다. 실패하면 `None`.
-- 프롬프트는 f-string 안에서 입력을 `<태그>`로 감싼다. 해설 프롬프트에는 작품 기본 정보와 크롤링한 작가 정보만 넣는다.
+- 프롬프트는 f-string 안에서 입력을 `<태그>`로 감싼다. 해설 프롬프트에는 작품 기본 정보와 작가 정보(`display_bio`, `bio_text`)만 넣는다.
+- 호출마다 `AiLog`에 기능, 모델, 토큰, 응답 시간, 성공 여부를 남긴다. 마음 해석(`interpret`)은 입력 원문이 들어 있으므로 프롬프트를 저장하지 않고 응답의 분위기 키워드만 남긴다.
 
 ```python
 prompt = f"""
@@ -308,6 +343,8 @@ export const useExhibitionStore = defineStore('exhibition', () => {
 })
 ```
 
+- 백엔드 주소 `API_URL`은 이 스토어 한 곳에만 두고, 다른 스토어·컴포넌트는 `store.API_URL`을 쓴다.
+- 배포할 때는 이 한 줄만 `const API_URL = import.meta.env.VITE_API_URL`로 바꾸고, `frontend/.env.local`에 `VITE_API_URL=서버주소`를 넣는다 (`.env.local`은 커밋하지 않는다).
 - 파일 첫 줄에 `// stores/파일명.js` 주석.
 - 스토어 이름은 `useXxxStore`, 정의는 `defineStore('xxx', () => { ... })`.
 - `persist: true`는 새로고침 뒤에도 남아야 하는 값(현재 전시 id 등)에만 쓴다. 마음 입력 원문은 persist하지 않는다.
@@ -410,7 +447,9 @@ npm run dev                         # http://localhost:5173
 
 ## 9. Git
 
-- 저장소: `https://github.com/1-wjc/gallery-meomum`, 브랜치 `main`.
+- 저장소: `https://github.com/1-wjc/gallery-meomum`, 기본 브랜치 `main`.
+- `main`에는 직접 push하지 않는다. `feature/기능명`(예: `feature/curation`, `feature/gallery-3d`) 브랜치에서 작업하고 PR로 합친다.
+- PR은 올라온 날 안에 상대가 리뷰한다.
 - 커밋 메시지: `종류: 한국어 요약` (예: `chore: 초기 설정 — 계획서 및 CLAUDE.md`). 종류는 `feat`, `fix`, `docs`, `chore`, `refactor`, `test`.
 - 커밋 메시지와 PR에 Claude 표시를 넣지 않는다.
 - `.env`, `venv*/`, `node_modules/`, `db.sqlite3`, 원본 이미지는 커밋하지 않는다.

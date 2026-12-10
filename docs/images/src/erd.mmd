@@ -1,0 +1,77 @@
+erDiagram
+    ARTISTS ||--o{ ARTWORKS : "그림"
+    ARTWORKS ||--o{ ARTWORK_EMBEDDINGS : "임베딩"
+    EXHIBITIONS ||--|{ EXHIBITION_ITEMS : "포함"
+    ARTWORKS ||--o{ EXHIBITION_ITEMS : "전시됨"
+    EXHIBITIONS ||--o{ CARDS : "카드"
+    ARTWORKS ||--o{ CARDS : "선택됨"
+    EXHIBITIONS ||--o{ VISITS : "관람"
+    ARTWORKS ||--o{ VISITS : "머묾"
+    EXHIBITIONS ||--o{ AI_LOGS : "호출"
+
+    ARTISTS {
+        int id PK
+        varchar name "작가 이름"
+        text display_bio "Met 작가 기본 정보 (국적·생몰년)"
+        text bio_text "크롤링한 사실 정보"
+        varchar source_url "크롤링 출처"
+    }
+    ARTWORKS {
+        int id PK
+        varchar source "met"
+        varchar source_id "원본 objectID"
+        varchar title "작품 제목"
+        int artist_id FK "작가 미상 허용"
+        varchar year "ca. 1880 등 문자열"
+        varchar classification "회화, 판화 등"
+        varchar image "축소 이미지 경로"
+        varchar source_image_url "원본 이미지 URL"
+        bool is_public_domain "퍼블릭 도메인 여부"
+    }
+    ARTWORK_EMBEDDINGS {
+        int id PK
+        int artwork_id FK
+        varchar model "text-embedding-3-small"
+        json vector "임베딩 벡터"
+    }
+    EXHIBITIONS {
+        int id PK
+        varchar title "생성된 전시 제목"
+        json mood_keywords "분위기 키워드 (입력 원문 없음)"
+        bool is_demo "시연용 전시"
+        datetime created_at
+    }
+    EXHIBITION_ITEMS {
+        int id PK
+        int exhibition_id FK
+        int artwork_id FK
+        int position "걸리는 순서 1~5"
+        varchar role "empathy, transition, calm"
+        text commentary "해설 2~3문장"
+    }
+    CARDS {
+        int id PK
+        int exhibition_id FK
+        int artwork_id FK
+        varchar line "카드 한 줄"
+        datetime created_at
+    }
+    VISITS {
+        int id PK
+        uuid client_id "브라우저 임의 값"
+        int exhibition_id FK
+        int artwork_id FK
+        datetime last_seen_at "마지막 heartbeat"
+    }
+    AI_LOGS {
+        int id PK
+        int exhibition_id FK
+        varchar feature "interpret, commentary, title, card_line, embed"
+        varchar model
+        text prompt "interpret는 저장 안 함"
+        text response
+        int tokens_used
+        int latency_ms
+        varchar status "success, fail"
+        datetime created_at
+    }

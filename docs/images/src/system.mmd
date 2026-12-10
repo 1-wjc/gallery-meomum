@@ -1,0 +1,9 @@
+flowchart LR
+    U[방문자 브라우저] --> V[Vue 3 SPA<br/>Pinia · axios<br/>TresJS]
+    V -- REST /api/v1 --> D[Django + DRF]
+    V -- 작품 이미지 /media --> D
+    D --> DB[(SQLite)]
+    D -- 마음 해석 · 해설<br/>제목 · 임베딩 --> G[SSAFY GMS]
+    C[management<br/>command] -- 작품 수집 --> M[Met Collection<br/>API]
+    C -- 작가 정보 --> W[크롤링 대상<br/>사이트]
+    C --> DB
