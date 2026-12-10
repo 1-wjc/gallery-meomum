@@ -22,11 +22,58 @@ SSAFY 1학기 최종 프로젝트 계획서. 기획 → 요구사항 → 데이�
 | 김현재 | 웹·3D | 프로젝트 뼈대, ERD·모델, 전시 조회·카드 API, Vue 화면, 3D 전시실, 성능 최적화, 발표 자료, 최종 발표 |
 
 ### 저장소와 Git 규칙
-- 저장소 하나에 `frontend/`, `backend/` 폴더를 나눈다.
+- 저장소 하나에 `frontend/`, `backend/` 폴더를 나눈다. 2인 팀이라 PR 하나에서 API와 화면을 함께 맞춰 보는 편이 빠르다.
 - `.gitignore`로 `venv*/`, `node_modules/`, `db.sqlite3`, `.env`, 원본 이미지를 제외한다.
-- 브랜치: `main`에는 직접 push하지 않는다. `feature/기능명`(예: `feature/curation`, `feature/gallery-3d`)에서 작업하고 PR로 합친다.
 - 커밋 메시지: `종류: 한국어 요약` (`feat`, `fix`, `docs`, `chore`, `refactor`, `test`).
-- PR은 올라온 날 안에 리뷰한다. 기간이 짧아 하루 이상 묵히면 충돌이 커진다.
+- 세부 규칙은 [TECH_STACK_AND_STYLE.md](TECH_STACK_AND_STYLE.md) 9장과 같다.
+
+### Git Flow (브랜치 전략)
+
+2인·2주 프로젝트라 `develop`·`release` 브랜치 없이 `main` 하나에 작업 브랜치를 PR로 합친다.
+
+```
+main ──●────────────●────────────●────────────●──   (보호: PR 필수, 승인 1명)
+        \          /  \          /  \          /
+         feature/met-collect   feature/gallery-3d   docs/readme
+         (작업 → PR → 리뷰 → Squash merge → 브랜치 삭제)
+```
+
+| 브랜치 | 용도 | 예시 |
+|---|---|---|
+| `main` | 언제든 실행되는 상태. 직접 push 금지 | |
+| `feature/기능명` | 새 기능 하나 | `feature/met-collect`, `feature/curation`, `feature/gallery-3d` |
+| `fix/내용` | 버그 수정 | `fix/heartbeat-count` |
+| `docs/내용` | 문서만 고칠 때 | `docs/readme`, `docs/api-spec` |
+
+- 브랜치 이름은 영어 소문자와 `-`만 쓴다.
+- 브랜치 하나는 WBS 작업 하나(1~2일) 크기로 자른다. 오래 두면 충돌이 커진다.
+
+#### 작업 순서
+
+1. `git switch main` → `git pull origin main`으로 최신 상태를 받는다.
+2. `git switch -c feature/기능명`으로 브랜치를 만든다.
+3. 작업하며 커밋한다. 작업일마다 1개 이상.
+4. PR을 올리기 전에 `git pull origin main`으로 main 변경을 내 브랜치에 합친다. 충돌은 브랜치 주인이 해결한다.
+5. `git push -u origin feature/기능명` → GitHub에서 `main`으로 PR을 연다.
+6. 상대가 **올라온 날 안에** 리뷰·승인한다. PR 설명은 양식 없이 쓰고, 내용은 오프라인으로 공유한다.
+7. **Squash merge**로 합치고(main에는 기능당 커밋 1개) 브랜치를 삭제한다.
+
+#### WBS 작업별 브랜치 (예정)
+
+| 담당 | 브랜치 | WBS |
+|---|---|---|
+| 김현재 | `feature/project-setup` | 3.1, 4.1 |
+| 김현재 | `feature/gallery-3d` | 4.2~4.4 |
+| 김현재 | `feature/artwork-panel` | 4.5 |
+| 김현재 | `feature/entrance` | 4.6 |
+| 김현재 | `feature/card` | 3.4, 4.7 |
+| 김현재 | `feature/api-connect` | 4.8, 4.9 |
+| 최원준 | `feature/met-collect` | 2.1~2.3 |
+| 최원준 | `feature/curation` | 2.5, 2.6 |
+| 최원준 | `feature/artist-crawl` | 2.7 |
+| 최원준 | `feature/commentary` | 2.8 |
+| 최원준 | `feature/exhibition-api` | 3.2 |
+| 최원준 | `feature/visits` | 3.3 |
 
 ### 그라운드룰 체크리스트 (첫 회의에서 합의)
 - **의사소통**
