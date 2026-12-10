@@ -448,8 +448,12 @@ npm run dev                         # http://localhost:5173
 ## 9. Git
 
 - 저장소: `https://github.com/1-wjc/gallery-meomum`, 기본 브랜치 `main`.
-- `main`에는 직접 push하지 않는다. `feature/기능명`(예: `feature/curation`, `feature/gallery-3d`) 브랜치에서 작업하고 PR로 합친다.
-- PR은 올라온 날 안에 상대가 리뷰한다.
+- `main`에는 직접 push하지 않는다. 브랜치에서 작업하고 PR로 합친다.
+- 브랜치 이름은 커밋 종류와 같은 접두사를 쓴다: `feature/기능명`(예: `feature/curation`, `feature/gallery-3d`), `fix/내용`, `docs/내용`.
+- 작업 중에는 PR을 올리기 전에 `git pull origin main`으로 main 변경을 내 브랜치에 합친다. 충돌은 브랜치 주인이 해결한다.
+- PR은 올라온 날 안에 상대가 리뷰하고 승인한다. PR 설명은 따로 양식 없이 쓰고, 내용은 오프라인으로 공유한다.
+- PR은 **Squash merge**로 합친다 (main에는 기능당 커밋 1개). 합친 브랜치는 삭제한다.
+- GitHub 브랜치 보호: `main`에 "PR 필수, 승인 1명"을 켠다 (Settings → Branches).
 - 커밋 메시지: `종류: 한국어 요약` (예: `chore: 초기 설정 — 계획서 및 CLAUDE.md`). 종류는 `feat`, `fix`, `docs`, `chore`, `refactor`, `test`.
 - 커밋 메시지와 PR에 Claude 표시를 넣지 않는다.
 - `.env`, `venv*/`, `node_modules/`, `db.sqlite3`, 원본 이미지는 커밋하지 않는다.
