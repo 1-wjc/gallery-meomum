@@ -3,6 +3,7 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import axios from 'axios'
+import { mockCreateExhibition } from '@/mocks/exhibition'
 
 export const useExhibitionStore = defineStore('exhibition', () => {
   const exhibition = ref(null)
@@ -20,9 +21,23 @@ export const useExhibitionStore = defineStore('exhibition', () => {
       .catch(err => console.log(err))
   }
 
+  // 마음 한 줄로 전시를 만든다. 성공하면 전시를, 실패하면 axios 에러를 돌려준다 (Promise)
+  // mood 원문은 스토어에 담지 않는다 // => 새로고침 저장(persist)이나 개발 도구에 남지 않게
+  // 임시: 백엔드(3.2) 전이라 mock 을 쓴다. 4.8 에서 아래로 바꾼다
+  //   return axios({ method: 'POST', url: `${API_URL}/api/v1/exhibitions/`, data: { mood } })
+  //     .then(res => { exhibition.value = res.data; return res.data })
+  const createExhibition = function (mood) {
+    return mockCreateExhibition(mood)
+      .then(data => {
+        exhibition.value = data
+        return data
+      })
+  }
+
   return {
     exhibition,
     API_URL,
     getExhibition,
+    createExhibition,
   }
 })

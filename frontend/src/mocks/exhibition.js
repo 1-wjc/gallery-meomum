@@ -78,3 +78,29 @@ export const MOCK_EXHIBITION = {
     },
   ],
 }
+
+// ------------------------------------------------------------
+// 전시 생성 흉내: API 명세 ① POST /api/v1/exhibitions/ 와 같은 결과를 돌려준다
+// => 백엔드 연동(4.8) 때 스토어의 createExhibition 을 axios 요청으로 바꾸고 이 함수는 지운다
+// ------------------------------------------------------------
+
+const MOCK_DELAY_MS = 6000                // 실제 생성은 최대 20초 // => 스켈레톤이 보이도록 기다린다
+export const MOCK_FAIL_MOOD = '실패 테스트'   // 이 문장을 보내면 503 실패 화면을 볼 수 있다
+
+export const mockCreateExhibition = function (mood) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (mood === MOCK_FAIL_MOOD) {
+        // axios 에러와 같은 모양 { response: { status, data } }
+        reject({
+          response: {
+            status: 503,
+            data: { detail: 'AI 응답 실패', demo_exhibition_id: MOCK_EXHIBITION.id },
+          },
+        })
+        return
+      }
+      resolve(MOCK_EXHIBITION)
+    }, MOCK_DELAY_MS)
+  })
+}
