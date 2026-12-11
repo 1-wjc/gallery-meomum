@@ -4,8 +4,10 @@
 
 | 영역 | 기술 |
 |---|---|
+| 언어·런타임 | Python 3.11, Node.js LTS (두 사람이 같은 버전을 쓴다) |
 | 백엔드 | Django 5.2, Django REST Framework (함수형 뷰 `@api_view`), django-cors-headers |
-| 프론트엔드 | Vue 3, Vite, `<script setup>` (Composition API) |
+| 인증 | dj-rest-auth + django-allauth (회원가입), DRF 토큰 인증 (`rest_framework.authtoken`) |
+| 프론트엔드 | Vue 3, Vite, `<script setup>` (Composition API), 필요하면 Bootstrap 5.3 |
 | 라우터·상태 | Vue Router, Pinia (setup store), pinia-plugin-persistedstate |
 | HTTP | axios |
 | 3D | TresJS |
@@ -26,14 +28,18 @@
 gallery-meomum/
 ├── backend/                  # Django 프로젝트
 │   ├── config/               # 프로젝트 설정 (settings.py, urls.py)
-│   ├── artworks/             # 작품·작가·임베딩, 검색
+│   ├── accounts/             # 사용자 모델(User), 회원 API, 마이페이지 관람 기록
+│   ├── artworks/             # 작품·작가·임베딩, 검색, 작품 상세, 닮은 작품
 │   │   └── management/commands/   # 수집·임베딩 생성 명령
 │   ├── exhibitions/          # 전시·전시 작품·해설·카드, AI 호출 로그
+│   ├── reflections/          # 작품별 감상, 공감, 감상 모음
 │   ├── visits/               # heartbeat 기록, 관람자 수 조회
+│   ├── fixtures/             # 작품·시연용 전시·커뮤니티 샘플 fixture
 │   ├── manage.py
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/                 # Vue 3 + Vite
+│   ├── .env.example          # VITE_API_URL 예시 (.env.local은 커밋하지 않음)
 │   └── src/
 │       ├── api/              # 백엔드 호출
 │       ├── components/       # 화면 조각 (3D는 components/gallery/)
@@ -56,14 +62,25 @@ gallery-meomum/
 
 ```python
 INSTALLED_APPS = [
+    'accounts',
     'artworks',
     'exhibitions',
+    'reflections',
     'visits',
     'rest_framework',
+    'rest_framework.authtoken',
+    'dj_rest_auth',
+    'dj_rest_auth.registration',
+    'allauth',
+    'allauth.account',
     'corsheaders',
+    'django.contrib.sites',
     'django.contrib.admin',
     ...
 ]
+
+AUTH_USER_MODEL = 'accounts.User'   # 첫 migrate 전에 정해야 한다 -> 나중에 바꾸기 어렵다
+SITE_ID = 1                          # allauth가 요구
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -71,6 +88,7 @@ MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',   # CommonMiddleware보다 위
     'django.middleware.common.CommonMiddleware',
     ...
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 CORS_ALLOWED_ORIGINS = [
@@ -79,14 +97,25 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',   # 뷰마다 필요한 권한을 따로 건다
+    ],
     'DEFAULT_THROTTLE_RATES': {
         'anon': '10/min',   # 전시 생성(LLM 7회 호출) 남용 방지
+        'user': '30/min',   # 감상 작성 남용 방지
     },
 }
+
+# 회원가입은 아이디·비밀번호·닉네임만 (이메일 받지 않음)
+ACCOUNT_EMAIL_VERIFICATION = 'none'
 ```
 
 - `INSTALLED_APPS` 순서: 우리 앱 → 서드파티 → Django 기본 앱.
 - `SECRET_KEY`, `GMS_KEY`, DB 비밀번호는 `.env`에서 읽는다.
+- allauth는 버전마다 이메일 관련 설정 이름이 다르다. 설치한 버전의 문서를 보고 "이메일 없이 아이디로 가입"이 되도록 맞춘다. 닉네임은 dj-rest-auth의 회원가입 시리얼라이저를 상속해 받는다.
 
 ### 3-2. URL
 접두사는 `api/v1/`, 경로 끝에 `/`를 붙인다.
@@ -95,9 +124,19 @@ REST_FRAMEWORK = {
 # config/urls.py
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/v1/accounts/', include('accounts.urls')),
     path('api/v1/', include('exhibitions.urls')),
     path('api/v1/', include('artworks.urls')),
+    path('api/v1/', include('reflections.urls')),
     path('api/v1/', include('visits.urls')),
+]
+
+# accounts/urls.py
+urlpatterns = [
+    path('signup/', include('dj_rest_auth.registration.urls')),   # POST 회원가입
+    path('history/', views.history),                              # GET 마이페이지
+    path('user/', views.user_detail),                             # GET 내 정보 / DELETE 탈퇴
+    path('', include('dj_rest_auth.urls')),                       # login/, logout/
 ]
 
 # exhibitions/urls.py
@@ -153,12 +192,39 @@ from rest_framework.throttling import AnonRateThrottle
 @throttle_classes([AnonRateThrottle])
 def exhibition_create(request):
     ...
+    # 로그인 상태면 회원 기록으로 남긴다 -> 비회원은 user 없이 저장
+    user = request.user if request.user.is_authenticated else None
+```
+
+- 인증이 필요한 뷰는 `@permission_classes`로 막는다. 목록은 누구나, 작성은 회원만인 뷰는 `IsAuthenticatedOrReadOnly`.
+- 본인만 고칠 수 있는 자원(감상 수정·삭제)은 뷰 안에서 작성자를 확인하고 아니면 `403`을 돌려준다.
+
+```python
+from rest_framework.decorators import permission_classes
+from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
+
+
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticatedOrReadOnly])
+def artwork_reflections(request, artwork_pk):
+    ...
+
+
+@api_view(['PUT', 'DELETE'])
+@permission_classes([IsAuthenticated])
+def reflection_detail(request, reflection_pk):
+    reflection = get_object_or_404(Reflection, pk=reflection_pk)
+    if reflection.user != request.user:
+        return Response(status=status.HTTP_403_FORBIDDEN)
+    ...
 ```
 
 ### 3-4. 모델과 시리얼라이저
 
 ```python
 class Exhibition(models.Model):
+    # 비회원 전시도 저장하므로 null 허용, 탈퇴하면 기록도 함께 삭제
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True)
     title = models.CharField(max_length=100)
     mood_keywords = models.JSONField()   # ['고요', '피로', '침묵'] 키워드 목록. 입력 원문은 저장하지 않는다
     is_demo = models.BooleanField(default=False)   # 시연용 전시
@@ -186,9 +252,13 @@ class ExhibitionSerializer(serializers.ModelSerializer):
 
 | 앱 | 모델 (테이블) |
 |---|---|
+| `accounts` | `User` (`AbstractUser` 상속 + `nickname`) |
 | `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork`, `ArtworkEmbedding` |
-| `exhibitions` | `Exhibition`, `ExhibitionItem`, `Card`, `AiLog` |
-| `visits` | `Visit` |
+| `exhibitions` | `Exhibition` (`user` null 허용), `ExhibitionItem`, `Card` (`user` null 허용), `AiLog` |
+| `reflections` | `Reflection` (user, artwork, exhibition null 허용, content 200자), `ReflectionLike` (unique(user, reflection)) |
+| `visits` | `Visit` (회원과 연결하지 않는 익명 관람 신호) |
+
+- 사용자를 가리킬 때는 `User`를 직접 import하지 않고 `settings.AUTH_USER_MODEL`(모델 필드), `get_user_model()`(코드)을 쓴다.
 
 - 컬럼 전체는 [PROJECT_PLAN.md](PROJECT_PLAN.md) 4-2 ERD를 따른다.
 - 목록용 `XxxListSerializer`(필드 튜플)와 상세용 `XxxSerializer`(`'__all__'`)를 짝으로 만든다.
@@ -343,12 +413,48 @@ export const useExhibitionStore = defineStore('exhibition', () => {
 })
 ```
 
-- 백엔드 주소 `API_URL`은 이 스토어 한 곳에만 두고, 다른 스토어·컴포넌트는 `store.API_URL`을 쓴다.
-- 배포할 때는 이 한 줄만 `const API_URL = import.meta.env.VITE_API_URL`로 바꾸고, `frontend/.env.local`에 `VITE_API_URL=서버주소`를 넣는다 (`.env.local`은 커밋하지 않는다).
+- 백엔드 주소는 Vite `.env`에서 읽는다 (명세서 NF1302): `const API_URL = import.meta.env.VITE_API_URL`.
+  - `frontend/.env.local`에 `VITE_API_URL=http://127.0.0.1:8000`을 넣고, 같은 내용의 `frontend/.env.example`만 커밋한다.
+  - `API_URL`은 이 스토어 한 곳에만 두고, 다른 스토어·컴포넌트는 `store.API_URL`을 쓴다.
+  - Vite `.env`의 `VITE_` 값은 브라우저에 그대로 노출된다. 비밀값(API 키)은 프론트에 두지 않는다.
 - 파일 첫 줄에 `// stores/파일명.js` 주석.
 - 스토어 이름은 `useXxxStore`, 정의는 `defineStore('xxx', () => { ... })`.
-- `persist: true`는 새로고침 뒤에도 남아야 하는 값(현재 전시 id 등)에만 쓴다. 마음 입력 원문은 persist하지 않는다.
+- `persist: true`는 새로고침 뒤에도 남아야 하는 값(로그인 토큰, 현재 전시 id 등)에만 쓴다. 마음 입력 원문은 persist하지 않는다.
 - axios는 `axios({ method, url, data })` + `.then().catch()` 형태.
+- 로그인 토큰은 `stores/accounts.js`에 두고, 인증이 필요한 요청에는 헤더를 붙인다.
+
+```js
+// stores/accounts.js
+
+export const useAccountStore = defineStore('accounts', () => {
+  const token = ref(null)
+  const isLogin = computed(() => token.value !== null)
+
+  const logIn = function (payload) {
+    axios({
+      method: 'POST',
+      url: `${API_URL}/api/v1/accounts/login/`,
+      data: payload
+    })
+      .then(res => {
+        token.value = res.data.key
+      })
+      .catch(err => console.log(err))
+  }
+
+  return { token, isLogin, logIn }
+}, { persist: true })
+
+// 인증이 필요한 요청
+axios({
+  method: 'POST',
+  url: `${API_URL}/api/v1/artworks/${artworkId}/reflections/`,
+  data: { content },
+  headers: { Authorization: `Token ${accountStore.token}` }
+})
+```
+
+- 로그인이 필요한 화면(`MyPageView`)은 라우터 `beforeEach`에서 `isLogin`을 확인해 로그인 화면으로 보낸다.
 
 ### 6-3. 컴포넌트
 
@@ -454,6 +560,22 @@ npm run dev                         # http://localhost:5173
 - PR은 올라온 날 안에 상대가 리뷰하고 승인한다. PR 설명은 따로 양식 없이 쓰고, 내용은 오프라인으로 공유한다.
 - PR은 **Squash merge**로 합친다 (main에는 기능당 커밋 1개). 합친 브랜치는 삭제한다.
 - GitHub 브랜치 보호: `main`에 "PR 필수, 승인 1명"을 켠다 (Settings → Branches).
+- 커밋 시점: 동작을 확인한 단위마다 커밋한다. 작업일마다 1개 이상.
+- 브랜치 운영 중 문제(충돌, 잘못된 push, 기록 덮어쓰기 등)가 생기면 원인을 분석해 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)에 남긴다 (명세서 NF1301).
+- 프로젝트 종료 때 이 원칙이 지켜졌는지 점검해 README에 적는다. 커밋 기록 스크린샷도 함께 넣는다.
+- 제출 저장소는 명세서대로 GitLab `13-pjt`다 (이전 시점은 계획서 10장). 옮긴 뒤에는 PR을 Merge Request로, 브랜치 보호를 Protected branches로 바꿔 같은 규칙을 적용한다.
 - 커밋 메시지: `종류: 한국어 요약` (예: `chore: 초기 설정 — 계획서 및 CLAUDE.md`). 종류는 `feat`, `fix`, `docs`, `chore`, `refactor`, `test`.
 - 커밋 메시지와 PR에 Claude 표시를 넣지 않는다.
 - `.env`, `venv*/`, `node_modules/`, `db.sqlite3`, 원본 이미지는 커밋하지 않는다.
+
+---
+
+## 10. 생성형 AI 사용 원칙
+
+개발 중 생성형 AI(Claude, ChatGPT 등)를 쓸 때의 원칙이다. 서비스 안의 AI 기능(GMS)은 4장을 따른다.
+
+- **AI는 만능이 아니다.** 결과는 반드시 직접 실행해 오동작이 없는지 확인하고, 공식 문서와 함께 본다.
+- **작은 단위로 맡긴다.** 큰 기능을 통째로 맡기지 않고 함수·컴포넌트 단위로 나눠 요청한다. 중복 코드가 생기지 않았는지, 이미 있는 코드인지 확인한다.
+- **에러를 그대로 붙여 넣지 않는다.** 에러 메시지를 먼저 읽고 원인을 확인한 뒤, 필요한 부분만 물어본다.
+- **최종 판단은 사람이 한다.** 코드 리뷰·버그 수정에 도움을 받아도, 이해하지 못한 코드는 넣지 않는다.
+- **기록한다.** 어디에 어떻게 썼고 무엇을 직접 고쳤는지 [AI_USAGE.md](AI_USAGE.md)에 남긴다. README의 "생성형 AI를 활용한 부분"(명세서 1.6)은 이 기록으로 쓴다.
