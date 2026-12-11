@@ -1,10 +1,13 @@
 """models.py : 전시·전시 작품·카드·AI 호출 로그 모델 (ERD 4-2 의 exhibitions, exhibition_items, cards, ai_logs)"""
 
+from django.conf import settings
 from django.db import models
 
 
 class Exhibition(models.Model):
     """마음 입력 1번으로 만들어진 전시 1개"""
+    # 로그인 상태로 만들면 회원 기록 (마이페이지). 비회원 전시는 비어 있다. 탈퇴하면 함께 삭제
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, related_name='exhibitions')
     title = models.CharField(max_length=100)   # LLM 이 지은 전시 제목
     mood_keywords = models.JSONField()          # ['고요', '피로', '침묵']. 입력 원문은 저장하지 않는다
     is_demo = models.BooleanField(default=False)   # 시연용 전시 (AI 장애 대비)
@@ -46,6 +49,8 @@ class ExhibitionItem(models.Model):
 
 class Card(models.Model):
     """오늘의 한 점 카드"""
+    # 로그인 상태로 만들면 회원 기록 (마이페이지). 비회원 카드는 비어 있다. 탈퇴하면 함께 삭제
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, related_name='cards')
     exhibition = models.ForeignKey(Exhibition, on_delete=models.CASCADE, related_name='cards')
     artwork = models.ForeignKey('artworks.Artwork', on_delete=models.CASCADE)   # 전시 작품 5점 중 1점
     line = models.CharField(max_length=100)   # LLM 이 만든 카드 한 줄
