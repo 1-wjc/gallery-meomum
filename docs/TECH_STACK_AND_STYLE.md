@@ -16,7 +16,7 @@
 | 텍스트 임베딩 | GMS `text-embedding-3-small`, numpy 코사인 유사도 |
 | 작품 데이터 | The Met Collection API (requests로 호출, API 키 불필요) |
 | 크롤링 | requests, BeautifulSoup |
-| 실험 | Jupyter Notebook (`.ipynb`) |
+| 실험 | 파이썬 스크립트 (`experiments/*.py`) |
 | 테스트 | Django 테스트 `Client`, pytest, pytest-django |
 | 환경변수 | python-dotenv, `.env` / `.env.example` |
 
@@ -48,7 +48,7 @@ gallery-meomum/
 │       ├── router/
 │       └── views/            # 화면
 ├── pipeline/                 # DB와 무관한 스크립트 (이미지 내려받기·축소 등)
-├── notebooks/                # 실험 .ipynb
+├── experiments/              # 실험 .py (데이터 탐색, 검색 테스트)
 └── docs/
 ```
 
@@ -254,7 +254,7 @@ class ExhibitionSerializer(serializers.ModelSerializer):
 | 앱 | 모델 (테이블) |
 |---|---|
 | `accounts` | `User` (`AbstractUser` 상속 + `nickname`) |
-| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork`, `ArtworkEmbedding` |
+| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork` (+ `medium`·`technique`·`tags`), `ArtworkEmbedding`. 기법 묶음 정의는 `artworks/techniques.py` |
 | `exhibitions` | `Exhibition` (`user` null 허용), `ExhibitionItem`, `Card` (`user` null 허용), `AiLog` |
 | `reflections` | `Reflection` (user, artwork, exhibition null 허용, content 200자), `ReflectionLike` (unique(user, reflection)) |
 | `visits` | `Visit` (회원과 연결하지 않는 익명 관람 신호) |
@@ -513,10 +513,10 @@ onMounted(() => {
 - **import 순서**: 표준 라이브러리 → 서드파티 → 우리 코드, 묶음 사이 빈 줄.
 - **경로**는 `pathlib.Path(__file__).resolve().parent` 기준.
 
-### 노트북
-- 마크다운 셀 `# 1. 제목`으로 단계를 나누고, 코드 셀은 짧게 쪼갠다.
-- 결론은 마지막 마크다운 셀에 `>` 인용으로 적는다.
-- 파일 이름은 번호를 붙인다 (`01_met_collect.ipynb`).
+### 실험 스크립트 (`experiments/`)
+- 노트북 대신 `.py`로 쓴다. `# 1. 제목` 같은 구역 주석으로 단계를 나누고, 결과는 `print('[단계] ...')`로 보여 준다.
+- 결론은 파일 첫머리 docstring이나 마지막 주석에 `# 결론:`으로 적는다.
+- 파일 이름은 번호를 붙인다 (`01_met_explore.py`). 백엔드 가상환경(`venv_backend`)으로 실행한다.
 
 ---
 

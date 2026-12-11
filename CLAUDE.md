@@ -14,7 +14,7 @@ SSAFY 13회차 명세서의 필수 요구사항이 계획서보다 우선한다 
 ## 작업 규칙
 
 - 응답과 문서, 코드 주석은 **한국어**로 작성한다.
-- 데이터 탐색, 임베딩 검색 테스트, 큐레이션 실험 코드는 `notebooks/`의 **Jupyter Notebook(.ipynb)** 에서 실행하는 것을 기본으로 한다. 검증된 로직만 `pipeline/`이나 `backend/`로 옮긴다.
+- 데이터 탐색, 임베딩 검색 테스트, 큐레이션 실험 코드는 `experiments/`의 **파이썬 스크립트(.py)** 로 작성해 실행한다 (Jupyter Notebook은 쓰지 않는다). 검증된 로직만 `pipeline/`이나 `backend/`로 옮긴다.
 - API 키, DB 비밀번호 등은 `.env`에 두고 커밋하지 않는다. `.env.example`만 커밋한다.
 - 계획서의 '제외' 범위(아바타, WASD 이동, WebSocket)는 요청 없이 구현하지 않는다.
 - 사용자가 입력한 마음 문장 원문은 DB나 로그에 저장하지 않는다. 분위기 키워드만 저장한다.
@@ -35,7 +35,7 @@ gallery-meomum/
 ├── frontend/      # Vue 3 + Vite + TresJS
 ├── backend/       # Django + DRF
 ├── pipeline/      # 수집·크롤링·임베딩 생성 스크립트
-├── notebooks/     # 실험용 .ipynb
+├── experiments/   # 실험용 .py 스크립트 (데이터 탐색, 검색 테스트)
 ├── docs/          # 계획서, ERD, API 명세, 기록 (docs/external/은 외부 자료, 커밋 안 함)
 └── CLAUDE.md
 ```
