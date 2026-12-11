@@ -44,7 +44,7 @@ const props = defineProps({
   position: Array,     // [x, y, z] 액자 가운데
   rotation: Array,     // [x, y, z] 벽을 따라 돌린 각도 (라디안)
 })
-const emit = defineEmits(['select'])
+const emit = defineEmits(['select', 'loaded'])
 
 // 텍스처는 크고 바뀔 일이 없어 shallowRef 로 둔다 // => Vue 가 안쪽까지 감시하지 않아 가볍다
 const texture = shallowRef(null)
@@ -70,6 +70,12 @@ onMounted(() => {
   loader.load(props.imageUrl, loaded => {
     loaded.colorSpace = SRGBColorSpace   // 사진 색이 바래 보이지 않게 한다
     texture.value = loaded
+    // 테두리까지 포함한 액자 크기를 부모에게 알린다 // => 카메라가 액자 전체가 화면에 들어오는 거리를 계산한다
+    emit('loaded', {
+      id: props.artwork.id,
+      width: size.value.width + FRAME_BORDER * 2,
+      height: size.value.height + FRAME_BORDER * 2,
+    })
   })
 })
 
