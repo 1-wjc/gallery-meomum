@@ -1,19 +1,33 @@
 erDiagram
+    USERS ||--o{ EXHIBITIONS : "관람"
+    USERS ||--o{ CARDS : "간직"
+    USERS ||--o{ REFLECTIONS : "작성"
+    USERS ||--o{ REFLECTION_LIKES : "공감"
     ARTISTS ||--o{ ARTWORKS : "그림"
     ARTWORKS ||--o{ ARTWORK_EMBEDDINGS : "임베딩"
     EXHIBITIONS ||--|{ EXHIBITION_ITEMS : "포함"
     ARTWORKS ||--o{ EXHIBITION_ITEMS : "전시됨"
     EXHIBITIONS ||--o{ CARDS : "카드"
     ARTWORKS ||--o{ CARDS : "선택됨"
+    ARTWORKS ||--o{ REFLECTIONS : "감상"
+    EXHIBITIONS |o--o{ REFLECTIONS : "남긴 곳"
+    REFLECTIONS ||--o{ REFLECTION_LIKES : "받음"
     EXHIBITIONS ||--o{ VISITS : "관람"
     ARTWORKS ||--o{ VISITS : "머묾"
     EXHIBITIONS ||--o{ AI_LOGS : "호출"
 
+    USERS {
+        int id PK
+        varchar username "아이디 (unique)"
+        varchar password "해시 저장"
+        varchar nickname "감상에 보이는 이름"
+        datetime date_joined
+    }
     ARTISTS {
         int id PK
         varchar name "작가 이름"
         text display_bio "Met 작가 기본 정보 (국적·생몰년)"
-        text bio_text "크롤링한 사실 정보"
+        text bio_text "크롤링한 사실 정보 (여유 시)"
         varchar source_url "크롤링 출처"
     }
     ARTWORKS {
@@ -36,10 +50,11 @@ erDiagram
     }
     EXHIBITIONS {
         int id PK
+        int user_id FK "null = 비회원"
         varchar title "생성된 전시 제목"
         json mood_keywords "분위기 키워드 (입력 원문 없음)"
         bool is_demo "시연용 전시"
-        datetime created_at
+        datetime created_at "마이페이지 날짜 기준"
     }
     EXHIBITION_ITEMS {
         int id PK
@@ -51,14 +66,30 @@ erDiagram
     }
     CARDS {
         int id PK
+        int user_id FK "null = 비회원"
         int exhibition_id FK
         int artwork_id FK
         varchar line "카드 한 줄"
         datetime created_at
     }
+    REFLECTIONS {
+        int id PK
+        int user_id FK "작성 회원"
+        int artwork_id FK "감상한 작품"
+        int exhibition_id FK "남긴 전시 (null 허용)"
+        varchar content "1~200자, 공개"
+        datetime created_at
+        datetime updated_at
+    }
+    REFLECTION_LIKES {
+        int id PK
+        int user_id FK "unique(user, reflection)"
+        int reflection_id FK
+        datetime created_at
+    }
     VISITS {
         int id PK
-        uuid client_id "브라우저 임의 값"
+        uuid client_id "브라우저 임의 값 (익명)"
         int exhibition_id FK
         int artwork_id FK
         datetime last_seen_at "마지막 heartbeat"

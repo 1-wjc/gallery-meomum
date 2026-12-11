@@ -24,6 +24,7 @@ data/images/
 
 # 외부에서 받은 참고 문서 (저장소에 올리지 않음)
 docs/PROJECT_GUIDE.md
+docs/external/
 
 # 개인 공부 노트 (저장소에 올리지 않음)
 docs/study/
