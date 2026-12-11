@@ -104,3 +104,31 @@ export const mockCreateExhibition = function (mood) {
     }, MOCK_DELAY_MS)
   })
 }
+
+// ------------------------------------------------------------
+// 카드 생성 흉내: API 명세 ⑤ POST /api/v1/exhibitions/{id}/card/ 와 같은 결과를 돌려준다
+// => 카드 API(3.4)·카드 한 줄 생성(2.8)이 나오면 스토어의 createCard 를 axios 요청으로 바꾸고 이 함수는 지운다
+// ------------------------------------------------------------
+
+const MOCK_CARD_DELAY_MS = 1500
+// 카드 한 줄은 AI 가 작품 정보와 분위기 키워드로 만든다. 임시 문장은 작품에 대한 사실을 지어내지 않는다
+const MOCK_CARD_LINE = '오늘, 이 작품 앞에 잠시 머물렀다'
+
+export const mockCreateCard = function (exhibitionId, artworkId) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const item = MOCK_EXHIBITION.items.find(each => each.artwork.id === artworkId)
+      if (!item) {
+        reject({ response: { status: 400, data: { detail: '전시에 없는 작품' } } })
+        return
+      }
+      const { id, title, artist_name, year, image_url } = item.artwork
+      resolve({
+        id: 1,
+        exhibition_title: MOCK_EXHIBITION.title,
+        line: MOCK_CARD_LINE,
+        artwork: { id, title, artist_name, year, image_url },
+      })
+    }, MOCK_CARD_DELAY_MS)
+  })
+}

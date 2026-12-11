@@ -1,31 +1,213 @@
 <template>
   <main class="page">
-    <h1 class="title">오늘의 한 점</h1>
-    <p class="sub">전시 {{ route.params.id }}의 카드 화면 (WBS 4.7)</p>
-    <RouterLink
-      class="primary"
-      :to="{ name: 'EntranceView' }"
+    <!-- 1. 고르기: 전시 작품 5점 중 1점 -->
+    <form
+      v-if="!card"
+      class="choose"
+      @submit.prevent="makeCard"
     >
-      처음으로
-    </RouterLink>
+      <header class="intro">
+        <h1 class="title">
+          오늘의 한 점
+        </h1>
+        <p class="sub">
+          가장 마음에 남은 작품 한 점을 골라 주세요.
+        </p>
+      </header>
+
+      <div
+        class="artworks"
+        role="radiogroup"
+        aria-label="전시 작품"
+      >
+        <button
+          v-for="item in orderedItems"
+          :key="item.artwork.id"
+          type="button"
+          class="artwork"
+          role="radio"
+          :class="{ selected: item.artwork.id === selectedId }"
+          :aria-checked="item.artwork.id === selectedId"
+          @click="selectedId = item.artwork.id"
+        >
+          <img
+            class="thumb"
+            :src="`${store.API_URL}${item.artwork.image_url}`"
+            :alt="item.artwork.title"
+          >
+          <span class="caption">{{ item.artwork.title }}</span>
+        </button>
+      </div>
+
+      <p
+        v-if="errorMessage"
+        class="error"
+        role="alert"
+      >
+        {{ errorMessage }}
+      </p>
+
+      <button
+        class="primary"
+        type="submit"
+        :disabled="!selectedId || isMaking"
+      >
+        {{ isMaking ? '카드를 만들고 있어요' : '카드 만들기' }}
+      </button>
+    </form>
+
+    <!-- 2. 카드: 저장·공유 -->
+    <section
+      v-else
+      class="result"
+    >
+      <TodayCard
+        class="card"
+        :card="card"
+        :api-url="store.API_URL"
+        @rendered="blob => cardBlob = blob"
+      />
+
+      <div class="actions">
+        <button
+          class="primary"
+          :disabled="!cardBlob"
+          @click="saveCard"
+        >
+          이미지 저장
+        </button>
+        <!-- 기기 공유 기능이 있을 때만 (휴대폰, 일부 PC 브라우저) -->
+        <button
+          v-if="canShare"
+          class="secondary"
+          :disabled="!cardBlob"
+          @click="shareCard"
+        >
+          공유하기
+        </button>
+      </div>
+
+      <nav class="links">
+        <button
+          class="link"
+          @click="chooseAgain"
+        >
+          다른 작품 고르기
+        </button>
+        <RouterLink
+          class="link"
+          :to="{ name: 'EntranceView' }"
+        >
+          처음으로
+        </RouterLink>
+      </nav>
+    </section>
   </main>
 </template>
 
 <script setup>
+import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import TodayCard from '@/components/TodayCard.vue'
+import { useExhibitionStore } from '@/stores/exhibition'
+import { MOCK_EXHIBITION } from '@/mocks/exhibition'
 
 const route = useRoute()
+const store = useExhibitionStore()
+
+// 전시: 입장 화면에서 만든 전시가 스토어에 있으면 그것, 없으면(새로고침 등) 임시 데이터
+// => 백엔드 연동(4.8) 때 store.getExhibition(route.params.id) 로 불러온다
+const exhibition = computed(() => store.exhibition || MOCK_EXHIBITION)
+
+const orderedItems = computed(() => {
+  return [...exhibition.value.items].sort((a, b) => a.position - b.position)
+})
+
+const selectedId = ref(null)
+const isMaking = ref(false)
+const errorMessage = ref('')
+const card = ref(null)          // API 명세 ⑤ 응답
+const cardBlob = ref(null)      // 카드 이미지 파일 (TodayCard 가 다 그리면 채워진다)
+
+const makeCard = function () {
+  if (!selectedId.value || isMaking.value) return
+  isMaking.value = true
+  errorMessage.value = ''
+  store.createCard(Number(route.params.id), selectedId.value)
+    .then(data => {
+      card.value = data
+    })
+    .catch(() => {
+      errorMessage.value = '카드를 만들지 못했어요. 잠시 후 다시 눌러 주세요.'
+    })
+    .finally(() => {
+      isMaking.value = false
+    })
+}
+
+const chooseAgain = function () {
+  card.value = null
+  cardBlob.value = null
+}
+
+// ------------------------------------------------------------
+// 저장·공유
+// ------------------------------------------------------------
+
+const fileName = function () {
+  const date = new Date().toISOString().slice(0, 10)   // '2026-12-11'
+  return `gallery-meomum-${date}.jpg`
+}
+
+// 링크를 만들어 눌러서 내려받는다 // => 브라우저가 '다운로드'로 저장한다
+const saveCard = function () {
+  const url = URL.createObjectURL(cardBlob.value)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName()
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+// 이 브라우저가 '파일 공유'를 할 수 있는지 (Web Share API)
+const canShare = computed(() => {
+  if (!navigator.canShare) return false
+  const sample = new File([''], 'card.jpg', { type: 'image/jpeg' })
+  return navigator.canShare({ files: [sample] })
+})
+
+const shareCard = function () {
+  const file = new File([cardBlob.value], fileName(), { type: 'image/jpeg' })
+  navigator.share({ files: [file], title: '오늘의 한 점' })
+    .catch(err => {
+      // 공유 창을 그냥 닫은 경우(AbortError)는 실패가 아니다
+      if (err.name !== 'AbortError') console.log('[공유] 실패', err)
+    })
+}
 </script>
 
 <style scoped>
 .page {
   min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.choose,
+.result {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px;
+  gap: 24px;
+  width: 100%;
+  max-width: 880px;
+}
+
+.intro {
+  text-align: center;
 }
 
 .title {
@@ -36,16 +218,147 @@ const route = useRoute()
 }
 
 .sub {
-  margin: 0;
+  margin: 8px 0 0;
   color: var(--color-sub);
 }
 
-.primary {
-  margin-top: 24px;
-  padding: 12px 28px;
+/* 작품 5점: 넓은 화면은 한 줄, 좁은 화면은 세 칸씩 */
+.artworks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.artwork {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--color-sub);
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s, opacity 0.2s;
+}
+
+.artwork:hover .thumb {
+  opacity: 0.85;
+}
+
+.artwork.selected .thumb {
+  outline-color: var(--color-text);
+}
+
+.artwork.selected {
+  color: var(--color-text);
+}
+
+.caption {
+  font-size: 13px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;   /* 긴 제목은 두 줄까지만 */
+}
+
+.error {
+  margin: 0;
+  font-size: 15px;
+}
+
+.primary,
+.secondary {
+  padding: 14px 40px;
   border-radius: 999px;
+  font-size: 17px;
+  transition: opacity 0.2s;
+}
+
+.primary {
+  border: none;
   background: var(--color-text);
   color: var(--color-bg);
+}
+
+.secondary {
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-text);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.card {
+  max-width: min(420px, 100%);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-sub);
+  font-size: 15px;
   text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+/* 휴대폰: 작품은 세 칸씩(3 + 2), 주 버튼은 화면 아래에 붙여 넓게 */
+@media (max-width: 767px) {
+  .artworks {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .choose {
+    min-height: calc(100dvh - 48px);   /* 화면 높이 - 위아래 여백 */
+  }
+
+  /* 남는 공간을 제목 위와 버튼 위에 나눠 준다 // => 작품은 가운데, 버튼은 맨 아래 */
+  .intro {
+    margin-top: auto;
+  }
+
+  .choose .primary {
+    margin-top: auto;
+    position: sticky;
+    bottom: 16px;   /* 작품이 많아 스크롤돼도 버튼은 화면 아래에 남는다 */
+  }
+
+  .choose .primary,
+  .actions {
+    align-self: stretch;
+  }
+
+  .actions > * {
+    flex: 1;
+    padding: 14px 0;
+  }
 }
 </style>
