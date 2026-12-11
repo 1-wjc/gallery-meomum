@@ -34,6 +34,7 @@ ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 # ------------------------------------------------------------
 
 INSTALLED_APPS = [
+    'accounts',
     'artworks',
     'exhibitions',
     'visits',
@@ -90,6 +91,9 @@ DATABASES = {
 }
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# 회원 모델 -> 첫 migrate 전에 정해야 한다 (나중에 바꾸기 매우 어렵다)
+AUTH_USER_MODEL = 'accounts.User'
 
 
 # ------------------------------------------------------------

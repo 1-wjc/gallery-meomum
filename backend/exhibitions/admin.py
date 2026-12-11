@@ -11,14 +11,14 @@ class ExhibitionItemInline(admin.TabularInline):
 
 @admin.register(Exhibition)
 class ExhibitionAdmin(admin.ModelAdmin):
-    list_display = ('id', 'title', 'mood_keywords', 'is_demo', 'created_at')
+    list_display = ('id', 'title', 'user', 'mood_keywords', 'is_demo', 'created_at')
     list_filter = ('is_demo',)
     inlines = [ExhibitionItemInline]
 
 
 @admin.register(Card)
 class CardAdmin(admin.ModelAdmin):
-    list_display = ('id', 'exhibition', 'artwork', 'line', 'created_at')
+    list_display = ('id', 'user', 'exhibition', 'artwork', 'line', 'created_at')
 
 
 @admin.register(AiLog)
