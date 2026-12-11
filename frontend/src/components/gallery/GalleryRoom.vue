@@ -90,8 +90,7 @@ const MAX_FOV = 70                   // 이보다 넓히면 가장자리가 휘�
 const MIN_HALF_HFOV = 36             // 가로 시야를 한쪽으로 최소 이만큼은 확보하려 한다
 
 // 작품 앞에 설 거리 // => 화면 비율과 액자 크기로 계산해 액자 전체가 들어오게 한다
-const FOCUS_FILL = 0.75              // 액자가 화면 가로·세로에서 차지할 최대 비율
-const FOCUS_LIFT = 0.06              // 화면 높이의 이 비율만큼 작품을 위로 올린다 // => 아래 버튼과 겹치지 않게
+const FOCUS_FILL = 0.75              // 액자가 '가려지지 않은 화면' 가로·세로에서 차지할 최대 비율
 const FOCUS_MIN = 1.5                // 너무 가까이 붙지 않게
 const FOCUS_MAX = 7                  // 반대편 벽(방 폭 8m)을 넘지 않게
 const DEFAULT_FRAME = { width: 2.16, height: 1.76 }   // 크기를 받기 전에 쓰는 최대 액자 크기
@@ -112,6 +111,11 @@ const props = defineProps({
   items: Array,         // API 응답의 items [{ position, role, commentary, artwork }]
   focusedId: Number,    // 지금 보고 있는 작품 id. null 이면 전체 보기
   apiUrl: String,       // 이미지 앞에 붙일 백엔드 주소
+  // 화면 위 패널·버튼이 가리는 비율 { right, bottom } (0~1) // => 작품을 가려지지 않은 쪽 가운데에 보인다
+  coveredArea: {
+    type: Object,
+    default: () => ({ right: 0, bottom: 0 }),
+  },
 })
 const emit = defineEmits(['select'])
 
@@ -135,7 +139,10 @@ const saveFrameSize = function ({ id, width, height }) {
 const targetPosition = new Vector3(...HOME_POSITION)
 const targetLook = new Vector3(...HOME_LOOK)
 const currentLook = new Vector3(...HOME_LOOK)
-const normal = new Vector3()   // 매 프레임 새로 만들지 않고 다시 쓴다
+// 매 프레임 새로 만들지 않고 다시 쓴다
+const normal = new Vector3()             // 벽에서 방 안쪽 방향
+const screenRight = new Vector3()        // 작품을 바라볼 때 화면 오른쪽 방향
+const WORLD_UP = new Vector3(0, 1, 0)
 
 // 화면 비율(aspect)에 맞는 세로 시야각 // => 세로로 긴 화면일수록 넓히되 MAX_FOV 까지만
 const fovForAspect = function (aspect) {
@@ -151,19 +158,29 @@ const updateTarget = function (camera) {
     targetLook.set(...HOME_LOOK)
     return
   }
-  // 액자가 화면의 FOCUS_FILL 안에 들어오는 거리: 세로 기준, 가로 기준 중 더 먼 쪽
+  // 패널이 가리지 않은 부분의 비율
+  const { right, bottom } = props.coveredArea
+  const openWidth = 1 - right
+  const openHeight = 1 - bottom
+
+  // 액자가 '가려지지 않은 화면'의 FOCUS_FILL 안에 들어오는 거리: 세로 기준, 가로 기준 중 더 먼 쪽
   const frame = frameSizes.get(item.artwork.id) || DEFAULT_FRAME
   const tanHalf = Math.tan(MathUtils.degToRad(camera.fov / 2))
-  const byHeight = frame.height / 2 / (tanHalf * FOCUS_FILL)
-  const byWidth = frame.width / 2 / (tanHalf * camera.aspect * FOCUS_FILL)
+  const byHeight = frame.height / 2 / (tanHalf * FOCUS_FILL * openHeight)
+  const byWidth = frame.width / 2 / (tanHalf * camera.aspect * FOCUS_FILL * openWidth)
   const distance = MathUtils.clamp(Math.max(byHeight, byWidth), FOCUS_MIN, FOCUS_MAX)
 
-  // 카메라와 바라보는 점을 함께 내려 작품이 화면 위쪽에 오게 한다 (고개는 숙이지 않는다)
-  const lift = 2 * distance * tanHalf * FOCUS_LIFT
+  // 그 거리에서 화면에 보이는 크기(3D 단위)
+  const viewHeight = 2 * distance * tanHalf
+  const viewWidth = viewHeight * camera.aspect
 
+  // 카메라와 바라보는 점을 함께 오른쪽·아래로 옮긴다 (고개는 돌리지 않는다)
+  // => 작품이 화면 왼쪽·위쪽, 즉 패널이 가리지 않은 곳의 가운데에 보인다
   normal.set(...item.slot.normal)
+  screenRight.crossVectors(WORLD_UP, normal)   // 벽을 바라볼 때의 오른쪽 = 위 × 안쪽 (안쪽 벽이면 +x)
   targetLook.set(...item.slot.position)
-  targetLook.y -= lift
+  targetLook.addScaledVector(screenRight, viewWidth * right / 2)
+  targetLook.y -= viewHeight * bottom / 2
   targetPosition.copy(targetLook).addScaledVector(normal, distance)
 }
 
