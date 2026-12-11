@@ -249,7 +249,7 @@ main ──●────────────●─────────
 |---|---|---|---|---|---|
 | 작품 ID 목록 | 조건(이미지 있음, 부서·검색어)에 맞는 작품 objectID 목록 | Met Collection API (`/public/collection/v1/search`, `/objects`) | REST API | 수집 대상 선정 (회화·판화·소묘 등 분류별로 고르게) | 12/11 |
 | 작품 상세 정보 | 제목, 작가명, 제작 연도, 분류, 퍼블릭 도메인 여부, 이미지 URL | Met Collection API (`/public/collection/v1/objects/{objectID}`) | REST API → management command로 DB 저장 | 전시 작품 표시, 임베딩 문서, 해설 근거, 같은 작가 제한, 전환 작품 선택(분류) | 12/11 |
-| 작품 이미지 | 작품 상세의 작은 이미지 (`primaryImageSmall`) | Met Collection API | 이미지 URL로 내려받아 1024~2048px로 축소 → 우리 서버(`/media`)에서 제공 | 3D 전시실 액자 텍스처, 오늘의 한 점 카드 | 12/11 |
+| 작품 이미지 | 작품 상세의 원본 이미지 (`primaryImage`). `primaryImageSmall`은 약 600px라 1024px 기준에 못 미친다 (12/11 확인: 436535번 Small 599×477, 원본 4000×3184) | Met Collection API | 이미지 URL로 내려받아 1024~2048px로 축소 → 우리 서버(`/media`)에서 제공 | 3D 전시실 액자 텍스처, 오늘의 한 점 카드 | 12/11 |
 | 작가 기본 정보 | 작가 국적, 생몰년 등 (`artistDisplayBio`, `artistNationality`, `artistBeginDate`, `artistEndDate`) | Met Collection API (작품 상세 응답) | REST API → `artists.display_bio` 저장 | 해설 근거 | 12/11 |
 | 작가 상세 정보 | 작가 생애·활동 사실 정보 | 크롤링 대상 사이트 확정 필요 | requests + BeautifulSoup 크롤링 (robots.txt·이용약관 확인 후) → `artists.bio_text` | 해설 근거 | 12/17~12/18 |
 | 작품 임베딩 | 작품 정보(제목·작가·연도·분류)를 한 문장으로 묶어 만든 벡터 | SSAFY GMS `text-embedding-3-small` | 100개씩 묶어 요청 → DB 저장 | 후보 작품 검색 (코사인 유사도) | 12/11 |
@@ -641,6 +641,7 @@ JSON으로만 답하시오: {"queries": [...], "mood_keywords": [...]}
 ### 진행 여부 결정 (12/11, Go / No-Go)
 - **검색**: 한국어 질의 10개 중 7개 이상에서 그럴듯한 작품이 나오는가
 - **3D**: 3D 방에 작품 1점이 제대로 보이고 클릭 시 카메라가 다가가는가
+  → **Go (12/11)**. Django `/media/`에서 받은 이미지가 텍스처로 보이고, 클릭하면 카메라가 다가가며, 돌아가기로 원래 시점에 돌아온다. 콘솔 에러 없음
 - 3D 검증이 실패하면 2D 화면으로 진행한다.
 
 ---
