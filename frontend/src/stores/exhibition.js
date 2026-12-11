@@ -3,7 +3,7 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import axios from 'axios'
-import { mockCreateExhibition } from '@/mocks/exhibition'
+import { mockCreateCard, mockCreateExhibition } from '@/mocks/exhibition'
 
 export const useExhibitionStore = defineStore('exhibition', () => {
   const exhibition = ref(null)
@@ -34,10 +34,19 @@ export const useExhibitionStore = defineStore('exhibition', () => {
       })
   }
 
+  // 전시 작품 1점으로 오늘의 한 점 카드를 만든다. 성공하면 카드를, 실패하면 axios 에러를 돌려준다 (Promise)
+  // 임시: 카드 API(3.4) 전이라 mock 을 쓴다. 4.8 에서 아래로 바꾼다
+  //   return axios({ method: 'POST', url: `${API_URL}/api/v1/exhibitions/${exhibitionId}/card/`, data: { artwork_id: artworkId } })
+  //     .then(res => res.data)
+  const createCard = function (exhibitionId, artworkId) {
+    return mockCreateCard(exhibitionId, artworkId)
+  }
+
   return {
     exhibition,
     API_URL,
     getExhibition,
     createExhibition,
+    createCard,
   }
 })
