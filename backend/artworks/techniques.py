@@ -1,70 +1,83 @@
 """techniques.py : 작품 기법 묶음 정의와 분류 — Met 작품 상세의 medium(기법·재료) 문구로 묶음을 정한다
 
-수집 비율(12/11 결정): 유화 35%, 수채·소묘 20%, 판화류 20%, 동양 수묵·목판화 15%, 사진 10%.
-수집 명령(collect_met)이 쓴다.
+묶음: 서양 회화(유화·템페라), 수채·소묘, 판화류, 동양 회화·목판화, 사진.
+동양은 지역 기준 (아시아·이슬람 부서의 회화·서예·필사본 낱장·목판화).
+수집 명령(collect_met)이 쓰고, 전시의 전환 작품·시각적 다양성 판단에도 쓴다.
 
 사용 예시:
-    from artworks.techniques import TECHNIQUE_GROUPS, classify_technique
+    from artworks.techniques import GROUP_NAMES, classify_technique
     classify_technique(obj)   # 'oil', 'watercolor_drawing', ... 또는 None
 """
 
 import re
 
 # ------------------------------------------------------------
-# 기법 묶음 (순서 = 판단 우선순위. 한 작품은 먼저 맞는 묶음 하나에만 들어간다)
+# 기법 묶음 (classify_technique 의 판단 순서와 같다. 한 작품은 먼저 맞는 묶음 하나에만 들어간다)
 # ------------------------------------------------------------
-# ratio: 전체 수집량 중 비율 / queries: 후보를 모을 v1.1 검색어와 부서 id
-# 검색은 대략적이므로 최종 판단은 classify_technique 로 한다
 TECHNIQUE_GROUPS = [
-    {
-        'key': 'photo', 'name': '사진', 'ratio': 0.10,
-        'queries': [('albumen', 19), ('gelatin silver', 19), ('salted paper', 19)],
-    },
-    {
-        'key': 'east_asian', 'name': '동양 수묵·목판화', 'ratio': 0.15,
-        'queries': [('woodblock print', 6), ('ink and color on silk', 6), ('ink on paper', 6)],
-    },
-    {
-        'key': 'print', 'name': '판화류', 'ratio': 0.20,
-        'queries': [('etching', 9), ('engraving', 9), ('lithograph', 9), ('woodcut', 9)],
-    },
-    {
-        'key': 'oil', 'name': '유화', 'ratio': 0.35,
-        'queries': [('oil on', 11), ('oil on', 15)],
-    },
-    {
-        'key': 'watercolor_drawing', 'name': '수채·소묘', 'ratio': 0.20,
-        'queries': [('watercolor', 9), ('chalk', 9), ('graphite', 9), ('pen and ink', 15), ('watercolor', 15)],
-    },
+    {'key': 'photo', 'name': '사진'},
+    {'key': 'east_asian', 'name': '동양 회화·목판화'},
+    {'key': 'print', 'name': '판화류'},
+    {'key': 'oil', 'name': '서양 회화(유화·템페라)'},
+    {'key': 'watercolor_drawing', 'name': '수채·소묘'},
 ]
 GROUP_NAMES = {g['key']: g['name'] for g in TECHNIQUE_GROUPS}
 
-# 액자에 걸 수 있는 평면 작품만 (도자기·조각·공예·책·화첩 제외)
-ALLOWED_CLASSIFICATIONS = {'Paintings', 'Drawings', 'Prints', 'Photographs'}
+# 액자에 걸 수 있는 평면 작품만 (도자기·조각·공예·제본된 책·벽화 제외)
+ALLOWED_CLASSIFICATIONS = {'Paintings', 'Paintings-Panels', 'Drawings', 'Prints', 'Photographs'}
+# 필사본은 낱장만 (제본된 책 전체는 벽에 걸 수 없다)
+MANUSCRIPT_CLASSIFICATIONS = {'Codices', 'Manuscripts and Illuminations'}
+EAST_DEPARTMENTS = {'Asian Art', 'Islamic Art'}   # 동양 묶음은 지역 기준 (12/11 결정)
 
 PHOTO = re.compile(r'albumen|gelatin silver|salted paper|platinum print|carbon print|cyanotype|daguerreotype')
 WOODBLOCK = re.compile(r'woodblock print|woodcut|wood engraving')
 PRINT = re.compile(r'etching|engraving|aquatint|drypoint|mezzotint|lithograph|woodblock print|woodcut')
-INK = re.compile(r'\bink\b')
-OIL = re.compile(r'\boil\b')
+OIL_TEMPERA = re.compile(r'\boil\b|tempera')
 WATERCOLOR_DRAWING = re.compile(r'watercolor|gouache|chalk|graphite|charcoal|pen and|\bink\b|crayon|pastel')
+LEAF = re.compile(r'folio|leaf|page|cutting|miniature')   # 필사본 낱장을 가리키는 작품 종류
+BOOK = re.compile(r'binding|\bbook\b|accordion')       # 제본된 책
+FRESCO = re.compile(r'fresco')
+
+
+def is_wall_flat(obj):
+    """벽에 걸어 전시할 수 있는 평면 작품인지 확인한다 (분류·작품 종류·재료로 판단)"""
+    medium = (obj.get('medium') or '').lower()
+    classification = obj.get('classification') or ''
+    object_name = (obj.get('objectName') or '').lower()
+    if not medium or FRESCO.search(medium) or 'Fresco' in classification or 'wall painting' in object_name:
+        return False   # 벽화는 벽·방째 옮겨 온 것이라 제외
+    if object_name == 'album':
+        return False   # 낱장이 아닌 화첩 전체 (album leaf 는 받는다)
+    if BOOK.search(medium) or BOOK.search(object_name) or ('manuscript' in object_name and not LEAF.search(object_name)):
+        return False   # 제본된 책 전체
+    if classification in ALLOWED_CLASSIFICATIONS:
+        return True
+    if classification in MANUSCRIPT_CLASSIFICATIONS:
+        return bool(LEAF.search(object_name))
+    if obj.get('department') == 'Asian Art' and classification == 'Calligraphy':
+        return True   # 족자·두루마리 서예
+    if not classification and 'painting' in object_name:
+        return True   # American Wing 은 분류 칸이 비어 있다 (작품 종류 Painting 으로 판단)
+    return False
 
 
 def classify_technique(obj):
-    """Met 작품 상세(dict)를 받아 기법 묶음 key 를 돌려준다. 어디에도 맞지 않으면 None"""
+    """Met 작품 상세(dict)를 받아 기법 묶음 key 를 돌려준다. 벽에 걸 평면 작품이 아니거나 맞는 묶음이 없으면 None"""
+    if not is_wall_flat(obj):
+        return None
     medium = (obj.get('medium') or '').lower()
     classification = obj.get('classification') or ''
-    if classification not in ALLOWED_CLASSIFICATIONS or not medium:
-        return None
     if classification == 'Photographs' or PHOTO.search(medium):
         return 'photo'
-    # 아시아 부서의 족자·두루마리(먹) 와 목판화 (우키요에 등)
-    if obj.get('department') == 'Asian Art' and (WOODBLOCK.search(medium) or (classification == 'Paintings' and INK.search(medium))):
+    # 지역 기준: 아시아·이슬람 부서의 회화·서예·필사본 낱장·목판화
+    if obj.get('department') in EAST_DEPARTMENTS and (
+        WOODBLOCK.search(medium) or classification in ({'Paintings', 'Calligraphy'} | MANUSCRIPT_CLASSIFICATIONS)
+    ):
         return 'east_asian'
     if classification == 'Prints' or PRINT.search(medium):
         return 'print'
-    if OIL.search(medium):
-        return 'oil'
+    if OIL_TEMPERA.search(medium) or classification in ({'Paintings-Panels'} | MANUSCRIPT_CLASSIFICATIONS):
+        return 'oil'   # 서양 회화 (유화·템페라·필사본 채색 낱장)
     if classification == 'Drawings' or WATERCOLOR_DRAWING.search(medium):
         return 'watercolor_drawing'
     return None
@@ -76,7 +89,7 @@ UNKNOWN_ARTIST = re.compile(r'^(unknown|anonymous|unidentified)\b', re.IGNORECAS
 def artist_name(obj):
     """작품 상세에서 작가 이름을 꺼낸다. 'Unknown', 'Anonymous' 같은 작가 미상은 빈 문자열로 돌려준다"""
     name = (obj.get('artistDisplayName') or '').strip()
-    # 작가 미상을 한 작가로 묶으면 작가당 최대 수·같은 작가 1점 규칙에 잘못 걸린다
+    # 작가 미상을 한 작가로 묶으면 같은 작가 1점 규칙에 잘못 걸린다
     return '' if UNKNOWN_ARTIST.match(name) else name
 
 
@@ -84,12 +97,3 @@ def is_trade_card(obj):
     """19세기 담배 회사 트레이딩 카드 등 미술 작품이 아닌 카드류인지 확인한다"""
     return 'card' in (obj.get('objectName') or '').lower()
 
-
-def group_targets(total):
-    """전체 수량을 받아 묶음별 목표 수량 dict 를 돌려준다 (합계가 total 이 되게 반올림 오차를 맞춘다)"""
-    targets = {g['key']: int(total * g['ratio']) for g in TECHNIQUE_GROUPS}
-    # 소수점 아래가 큰 묶음부터 1점씩 더해 합계를 맞춘다 -> 300 -> 105/60/60/45/30
-    remainders = sorted(TECHNIQUE_GROUPS, key=lambda g: total * g['ratio'] - int(total * g['ratio']), reverse=True)
-    for g in remainders[:total - sum(targets.values())]:
-        targets[g['key']] += 1
-    return targets

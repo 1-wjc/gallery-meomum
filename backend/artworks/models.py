@@ -27,8 +27,9 @@ class Artwork(models.Model):
     year = models.CharField(max_length=50, blank=True)              # 'ca. 1880' 처럼 문자열
     classification = models.CharField(max_length=100, blank=True)   # Paintings, Prints ...
     medium = models.CharField(max_length=500, blank=True)   # 기법·재료 원문 'Oil on canvas' -> 임베딩 문서·해설 근거
-    technique = models.CharField(max_length=20, blank=True)   # 기법 그룹 key (artworks/techniques.py) -> 수집 비율·전환 작품 선택
+    technique = models.CharField(max_length=20, blank=True)   # 기법 그룹 key (artworks/techniques.py) -> 전환 작품 선택·전시 다양성
     tags = models.JSONField(default=list, blank=True)   # 주제 태그 ['Landscapes', 'Boats'] -> 장르, 임베딩 문서
+    is_highlight = models.BooleanField(default=False)   # Met 가 지정한 하이라이트 작품 (API 의 isHighlight)
     # 축소한 이미지 파일 -> media/artworks/ 에 저장. 수집 뒤 이미지를 따로 내려받으므로 비워 둘 수 있다
     image = models.ImageField(upload_to='artworks/', max_length=200, blank=True)
     source_image_url = models.URLField(max_length=500)   # 원본 이미지 URL (내려받기용, 화면에는 쓰지 않음)
