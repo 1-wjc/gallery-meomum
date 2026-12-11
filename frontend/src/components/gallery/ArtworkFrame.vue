@@ -2,7 +2,8 @@
   <!-- 액자 1점: 뒤판(나무 테두리) + 앞면(작품 이미지). 이미지를 다 불러온 뒤에 그린다 -->
   <TresGroup
     v-if="texture"
-    :position="artwork.position"
+    :position="position"
+    :rotation="rotation"
   >
     <TresMesh
       @click="select"
@@ -19,7 +20,11 @@
       @pointerleave="setCursor('auto')"
     >
       <TresPlaneGeometry :args="[size.width, size.height]" />
-      <TresMeshStandardMaterial :map="texture" />
+      <!-- 작품은 조명 계산 없이 원래 색 그대로 // => 색이 정확하고 저사양 기기에서 가볍다 -->
+      <TresMeshBasicMaterial
+        :map="texture"
+        :tone-mapped="false"
+      />
     </TresMesh>
   </TresGroup>
 </template>
@@ -28,23 +33,28 @@
 import { computed, onMounted, onBeforeUnmount, shallowRef } from 'vue'
 import { SRGBColorSpace, TextureLoader } from 'three'
 
-const FRAME_WIDTH = 2        // 작품 그림의 가로 길이 (3D 단위, 약 2m)
+const MAX_WIDTH = 2          // 작품 그림의 최대 가로 (3D 단위, 약 2m)
+const MAX_HEIGHT = 1.6       // 작품 그림의 최대 세로 // => 세로로 긴 작품이 천장에 닿지 않게
 const FRAME_BORDER = 0.08    // 테두리 두께
 const FRAME_DEPTH = 0.06     // 액자 두께 (벽에서 튀어나온 정도)
 
 const props = defineProps({
-  artwork: Object,   // { id, title, imageUrl, position: [x, y, z] }
+  artwork: Object,     // API 응답의 artwork { id, title, artist_name, ... }
+  imageUrl: String,    // 서버 주소까지 붙인 이미지 주소
+  position: Array,     // [x, y, z] 액자 가운데
+  rotation: Array,     // [x, y, z] 벽을 따라 돌린 각도 (라디안)
 })
 const emit = defineEmits(['select'])
 
 // 텍스처는 크고 바뀔 일이 없어 shallowRef 로 둔다 // => Vue 가 안쪽까지 감시하지 않아 가볍다
 const texture = shallowRef(null)
 
-// 이미지 비율대로 세로 길이를 정한다 (가로 2 고정)
+// 이미지 비율을 지키면서 최대 가로·세로 안에 들어가게 줄인다
 const size = computed(() => {
-  if (!texture.value) return { width: FRAME_WIDTH, height: FRAME_WIDTH }
+  if (!texture.value) return { width: MAX_WIDTH, height: MAX_HEIGHT }
   const { width, height } = texture.value.image
-  return { width: FRAME_WIDTH, height: FRAME_WIDTH * height / width }
+  const scale = Math.min(MAX_WIDTH / width, MAX_HEIGHT / height)
+  return { width: width * scale, height: height * scale }
 })
 
 const select = function () {
@@ -57,7 +67,7 @@ const setCursor = function (cursor) {
 
 onMounted(() => {
   const loader = new TextureLoader()
-  loader.load(props.artwork.imageUrl, loaded => {
+  loader.load(props.imageUrl, loaded => {
     loaded.colorSpace = SRGBColorSpace   // 사진 색이 바래 보이지 않게 한다
     texture.value = loaded
   })

@@ -43,6 +43,7 @@ gallery-meomum/
 │   └── src/
 │       ├── api/              # 백엔드 호출
 │       ├── components/       # 화면 조각 (3D는 components/gallery/)
+│       ├── mocks/            # 백엔드 연결 전 임시 데이터 (API 명세 응답 모양, 4.8 연동 후 삭제)
 │       ├── stores/           # Pinia
 │       ├── router/
 │       └── views/            # 화면

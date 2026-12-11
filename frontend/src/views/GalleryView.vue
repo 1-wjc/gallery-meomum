@@ -1,12 +1,15 @@
 <template>
   <main class="gallery">
+    <!-- 톤 매핑 끔 // => 기본값(ACES)은 벽과 작품 색을 탁하게 바꾼다. 정한 색 그대로 보이게 -->
     <TresCanvas
       clear-color="#f4f3f0"
       :dpr="[1, 2]"
+      :tone-mapping="NoToneMapping"
     >
       <GalleryRoom
-        :artworks="artworks"
+        :items="exhibition.items"
         :focused-id="focusedId"
+        :api-url="store.API_URL"
         @select="selectArtwork"
       />
     </TresCanvas>
@@ -33,22 +36,16 @@
 import { ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { TresCanvas } from '@tresjs/core'
+import { NoToneMapping } from 'three'
 import GalleryRoom from '@/components/gallery/GalleryRoom.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
+import { MOCK_EXHIBITION } from '@/mocks/exhibition'
 
 const route = useRoute()
 const store = useExhibitionStore()
 
-// 임시 데이터: 3D 검증(WBS 4.2)용 작품 1점 // => 백엔드 연동(4.8) 때 store.exhibition.items 로 바꾼다
-// 반 고흐, Wheat Field with Cypresses (1889), Met 436535, 퍼블릭 도메인
-const artworks = [
-  {
-    id: 1,
-    title: 'Wheat Field with Cypresses',
-    imageUrl: `${store.API_URL}/media/artworks/sample.jpg`,
-    position: [0, 1.6, -3.97],   // 안쪽 벽(z=-4)에서 살짝 앞, 눈높이
-  },
-]
+// 임시 데이터: API 명세 ②와 같은 모양의 전시 // => 백엔드 연동(4.8) 때 store.exhibition 으로 바꾼다
+const exhibition = MOCK_EXHIBITION
 
 const focusedId = ref(null)
 
