@@ -10,11 +10,11 @@
 
   <!-- 조명 2개 (저사양 기준 2~3개, 그림자 없음) -->
   <!-- 반구광: 위는 흰빛, 아래는 바닥에서 반사된 따뜻한 빛 // => 면마다 밝기가 조금씩 달라 입체감이 생긴다 -->
-  <TresHemisphereLight :args="['#ffffff', '#d6cfc4', HEMI_INTENSITY]" />
+  <TresHemisphereLight :args="[LIGHTING.hemisphere.sky, LIGHTING.hemisphere.ground, LIGHTING.hemisphere.intensity]" />
   <!-- 방향광: 거의 바로 위에서 조금 앞쪽으로 기울여 // => 천장 조명처럼 바닥이 밝고, 정면 벽만 하얗게 뜨지 않는다 -->
   <TresDirectionalLight
-    :position="[0, 8, 3]"
-    :intensity="0.6"
+    :position="LIGHTING.directional.position"
+    :intensity="LIGHTING.directional.intensity"
   />
 
   <!-- 방 껍데기: 바닥·벽·천장, 걸레받이, 천장 레일 조명, 벤치 -->
@@ -41,6 +41,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import ArtworkFrame from '@/components/gallery/ArtworkFrame.vue'
 import RoomShell from '@/components/gallery/RoomShell.vue'
 import { ART_HEIGHT, ROOM, WALL_SLOTS } from '@/components/gallery/room'
+import { LIGHTING } from '@/look'
 
 const HOME_POSITION = [0, ART_HEIGHT, 6.5]  // 처음 카메라 위치: 입구에서 양옆 벽 작품까지 다 보이게
 const HOME_LOOK = [0, ART_HEIGHT, ROOM.backZ]
@@ -73,8 +74,6 @@ const emit = defineEmits(['select'])
 // 환경맵 // => 조명을 늘리지 않고 금속 액자·콘크리트 바닥에 은은한 반사를 준다
 // ------------------------------------------------------------
 
-const ENV_INTENSITY = 0.25   // 세면 벽이 하얗게 뜨고 바닥이 거울처럼 번들거린다
-const HEMI_INTENSITY = 2.0   // 반구광 세기 // => 환경맵이 빛을 더하므로 예전(3.2)보다 낮춘다. 벽이 살짝 회색이어야 빛 웅덩이가 보인다
 
 const { renderer, scene } = useTres()
 // three.js 에 들어 있는 '하얀 방' 장면을 한 번만 구워 텍스처로 만든다 // => 사진 파일(HDR)을 받지 않아도 된다
@@ -82,7 +81,7 @@ const pmrem = new PMREMGenerator(renderer)
 const roomEnvironment = new RoomEnvironment()
 const envMap = pmrem.fromScene(roomEnvironment, 0.04).texture
 scene.value.environment = envMap
-scene.value.environmentIntensity = ENV_INTENSITY
+scene.value.environmentIntensity = LIGHTING.environment
 
 onBeforeUnmount(() => {
   // 화면을 떠날 때 그래픽 메모리를 돌려준다

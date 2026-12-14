@@ -5,7 +5,7 @@
   >
     <!-- 톤 매핑 끔 // => 기본값(ACES)은 벽과 작품 색을 탁하게 바꾼다. 정한 색 그대로 보이게 -->
     <TresCanvas
-      clear-color="#f4f3f0"
+      :clear-color="PALETTE.ceiling"
       :dpr="[1, 2]"
       :tone-mapping="NoToneMapping"
     >
@@ -72,6 +72,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { TresCanvas } from '@tresjs/core'
 import { NoToneMapping } from 'three'
+import { PALETTE } from '@/look'
 import GalleryRoom from '@/components/gallery/GalleryRoom.vue'
 import ArtworkPanel from '@/components/ArtworkPanel.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
@@ -222,7 +223,7 @@ onBeforeUnmount(() => {
   height: 36px;
   border-radius: 50%;
   border: 1px solid var(--color-line);
-  background: rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
   color: var(--color-text);
   font-size: 20px;
   line-height: 1;

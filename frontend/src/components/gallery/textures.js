@@ -2,6 +2,7 @@
 
 // 전시실 텍스처 // => 사진 텍스처는 바닥 콘크리트 1종(1024×512, 3장)뿐이고, 나머지는 canvas 로 그려 파일 없이 만든다
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three'
+import { FONT_FAMILY, PALETTE } from '@/look'
 
 // 바닥 콘크리트: ambientCG 'Concrete034' (CC0) // => public/textures/ 에서 제공한다
 const CONCRETE_URL = {
@@ -118,7 +119,6 @@ export const makeSoftShadow = function () {
 // 캡션 판 // => 미술관 작품 옆 흰 판처럼 제목·작가·연도를 적는다
 export const LABEL_SIZE = { width: 0.26, height: 0.13 }   // 판 크기(m)
 const LABEL_PX = 512                                       // 판 가로 해상도 // => 다가가서 읽을 만큼만
-const FONT = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif"
 
 // 긴 제목을 maxWidth 안에서 줄바꿈하고, maxLines 를 넘으면 말줄임표로 자른다
 const wrapText = function (ctx, text, maxWidth, maxLines) {
@@ -149,23 +149,23 @@ export const makeLabel = function (artwork) {
   const ctx = canvas.getContext('2d')
   const PAD = 34
 
-  ctx.fillStyle = '#fbfaf7'
+  ctx.fillStyle = PALETTE.paper
   ctx.fillRect(0, 0, width, height)
 
   // 작가 (작자 미상이면 빈 문자열이 오므로 줄을 비운다)
-  ctx.fillStyle = '#1d1d1f'
+  ctx.fillStyle = PALETTE.text
   ctx.textBaseline = 'top'
-  ctx.font = `600 28px ${FONT}`
+  ctx.font = `600 28px ${FONT_FAMILY}`
   ctx.fillText(artwork.artist_name || 'Unknown artist', PAD, PAD, width - PAD * 2)
 
   // 제목 (기울임, 최대 2줄)
-  ctx.font = `italic 400 26px ${FONT}`
+  ctx.font = `italic 400 26px ${FONT_FAMILY}`
   const titleLines = wrapText(ctx, artwork.title || '', width - PAD * 2, 2)
   titleLines.forEach((text, index) => ctx.fillText(text, PAD, PAD + 44 + index * 34))
 
   // 연도 · 분류
-  ctx.fillStyle = '#6e6e73'
-  ctx.font = `400 22px ${FONT}`
+  ctx.fillStyle = PALETTE.sub
+  ctx.font = `400 22px ${FONT_FAMILY}`
   const meta = [artwork.year, artwork.classification].filter(Boolean).join(' · ')
   ctx.fillText(meta, PAD, height - PAD - 22, width - PAD * 2)
 

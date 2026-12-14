@@ -293,7 +293,7 @@ const shareCard = function () {
 
 .secondary {
   border: 1px solid var(--color-line);
-  background: #fff;
+  background: var(--color-surface);
   color: var(--color-text);
 }
 
