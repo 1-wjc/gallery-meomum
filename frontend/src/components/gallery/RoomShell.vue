@@ -3,21 +3,14 @@
 
   <!-- 바닥: 연마 콘크리트 // => 사진 텍스처 + 노멀(요철) + 거칠기, 벽 쪽 가장자리는 살짝 어둡게 -->
   <!-- 텍스처를 다 받은 뒤에 그린다 // => 재질에 텍스처가 나중에 붙으면 셰이더를 다시 만들어야 해서 처음부터 붙여 둔다 -->
+  <!-- 회색 모드는 텍스처가 없으니 기다리지 않는다 -->
   <TresMesh
-    v-if="maps"
+    v-if="gray || maps"
     :position="[0, 0, ROOM.depthCenter]"
     :rotation="[-Math.PI / 2, 0, 0]"
   >
     <TresPlaneGeometry :args="[ROOM.width, ROOM.depth]" />
-    <TresMeshStandardMaterial
-      :map="maps.floor.color"
-      :normal-map="maps.floor.normal"
-      :normal-scale="[MATERIALS.floor.normalScale, MATERIALS.floor.normalScale]"
-      :roughness-map="maps.floor.roughness"
-      :roughness="MATERIALS.floor.roughness"
-      :ao-map="shades.floor"
-      :color="MATERIALS.floor.color"
-    />
+    <TresMeshStandardMaterial v-bind="floorMaterial" />
   </TresMesh>
 
   <!-- 천장 -->
@@ -26,15 +19,11 @@
     :rotation="[Math.PI / 2, 0, 0]"
   >
     <TresPlaneGeometry :args="[ROOM.width, ROOM.depth]" />
-    <TresMeshStandardMaterial
-      :color="MATERIALS.ceiling.color"
-      :roughness="MATERIALS.ceiling.roughness"
-      :ao-map="shades.ceiling"
-    />
+    <TresMeshStandardMaterial v-bind="ceilingMaterial" />
   </TresMesh>
 
   <!-- 벽 3면: 무광 회벽 // => 콘크리트 노멀맵을 아주 약하게 써서 손으로 바른 듯한 결만 남긴다 -->
-  <template v-if="maps">
+  <template v-if="gray || maps">
     <TresMesh
       v-for="wall in WALLS"
       :key="wall.name"
@@ -42,13 +31,7 @@
       :rotation="wall.rotation"
     >
       <TresPlaneGeometry :args="[wall.width, ROOM.height]" />
-      <TresMeshStandardMaterial
-        :color="MATERIALS.wall.color"
-        :roughness="MATERIALS.wall.roughness"
-        :normal-map="maps.walls[wall.name]"
-        :normal-scale="[MATERIALS.wall.normalScale, MATERIALS.wall.normalScale]"
-        :ao-map="wall.shade"
-      />
+      <TresMeshStandardMaterial v-bind="wallMaterial(wall)" />
     </TresMesh>
   </template>
 
@@ -60,7 +43,7 @@
   >
     <TresBoxGeometry :args="trim.size" />
     <TresMeshStandardMaterial
-      :color="trim.color"
+      :color="gray ? GRAYBOX.trim : trim.color"
       :roughness="MATERIALS.trim.roughness"
     />
   </TresMesh>
@@ -72,9 +55,7 @@
     :position="rail.position"
   >
     <TresBoxGeometry :args="rail.size" />
-    <TresMeshStandardMaterial
-      v-bind="MATERIALS.fixture"
-    />
+    <TresMeshStandardMaterial v-bind="fixtureMaterial" />
   </TresMesh>
 
   <!-- 레일 조명 머리: 작품마다 하나씩 작품 쪽을 겨눈다 (빛은 내지 않는 모형. 빛은 액자의 빛 웅덩이가 맡는다) -->
@@ -85,7 +66,7 @@
     <!-- 레일에서 내려오는 짧은 막대 -->
     <TresMesh :position="head.stem">
       <TresBoxGeometry :args="[0.015, HEAD_DROP, 0.015]" />
-      <TresMeshStandardMaterial :color="PALETTE.fixture" />
+      <TresMeshStandardMaterial :color="fixtureMaterial.color" />
     </TresMesh>
     <!-- 머리: 그룹의 +z 가 작품을 향한다 -->
     <TresGroup
@@ -94,12 +75,13 @@
     >
       <TresMesh :rotation="[Math.PI / 2, 0, 0]">
         <TresCylinderGeometry :args="[0.055, 0.045, 0.17, 16]" />
-        <TresMeshStandardMaterial
-          v-bind="MATERIALS.fixture"
-        />
+        <TresMeshStandardMaterial v-bind="fixtureMaterial" />
       </TresMesh>
       <!-- 렌즈: 스스로 빛나는 원판 -->
-      <TresMesh :position="[0, 0, 0.086]">
+      <TresMesh
+        v-if="!gray"
+        :position="[0, 0, 0.086]"
+      >
         <TresCircleGeometry :args="[0.042, 16]" />
         <TresMeshBasicMaterial
           :color="PALETTE.warmLight"
@@ -113,9 +95,7 @@
   <TresGroup :position="BENCH.position">
     <TresMesh :position="[0, BENCH.height - BENCH.top / 2, 0]">
       <TresBoxGeometry :args="[BENCH.width, BENCH.top, BENCH.length]" />
-      <TresMeshStandardMaterial
-        v-bind="MATERIALS.wood"
-      />
+      <TresMeshStandardMaterial v-bind="woodMaterial" />
     </TresMesh>
     <TresMesh
       v-for="z in BENCH.legZ"
@@ -123,12 +103,11 @@
       :position="[0, (BENCH.height - BENCH.top) / 2, z]"
     >
       <TresBoxGeometry :args="[BENCH.width - 0.06, BENCH.height - BENCH.top, 0.04]" />
-      <TresMeshStandardMaterial
-        v-bind="MATERIALS.fixture"
-      />
+      <TresMeshStandardMaterial v-bind="fixtureMaterial" />
     </TresMesh>
     <!-- 바닥에 드리운 부드러운 그림자 -->
     <TresMesh
+      v-if="!gray"
       :position="[0, 0.004, 0]"
       :rotation="[-Math.PI / 2, 0, 0]"
       :render-order="1"
@@ -146,14 +125,12 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, shallowRef } from 'vue'
+import { computed, inject, onBeforeUnmount, shallowRef } from 'vue'
 import { useTres } from '@tresjs/core'
 import { Object3D } from 'three'
 import { ART_HEIGHT, ROOM, WALL_SLOTS } from '@/components/gallery/room'
 import { loadConcrete, makeEdgeShade, makeSoftShadow, tiled } from '@/components/gallery/textures'
-import { MATERIALS, PALETTE } from '@/look'
-
-// 색 // => 따뜻한 흰 벽, 그보다 조금 밝은 천장, 짙은 회색 금속 조명기구
+import { GRAYBOX, grayMaterial, MATERIALS, PALETTE } from '@/look'
 
 // 걸레받이·천장 띠 크기
 const TRIM_HEIGHT = 0.08
@@ -178,6 +155,9 @@ const BENCH = {
 }
 
 const { renderer } = useTres()
+
+// 회색 모드 (?look=gray, GalleryRoom 이 내려준다) // => 텍스처·그늘·렌즈·그림자를 끄고 모두 회색 무광으로
+const gray = inject('grayLook', false)
 
 // ------------------------------------------------------------
 // 텍스처
@@ -221,7 +201,10 @@ const WALLS = [
 const maps = shallowRef(null)
 let concrete = null
 
-loadConcrete(renderer).then(loaded => {
+// 회색 모드는 콘크리트를 받지 않는다
+const loading = gray ? Promise.resolve(null) : loadConcrete(renderer)
+loading.then(loaded => {
+  if (!loaded) return
   concrete = loaded
   // 면 크기에 맞게 반복 횟수를 정한 복사본 // => 바닥 8×12m, 벽 8·12×3.5m
   const walls = {}
@@ -237,6 +220,44 @@ loadConcrete(renderer).then(loaded => {
 })
 
 const benchShadow = makeSoftShadow()
+
+// ------------------------------------------------------------
+// 재질 (보통 / 회색 모드)
+// ------------------------------------------------------------
+
+const floorMaterial = computed(() => {
+  if (gray) return grayMaterial(GRAYBOX.floor)
+  const { floor } = maps.value
+  const { color, roughness, normalScale } = MATERIALS.floor
+  return {
+    map: floor.color,
+    normalMap: floor.normal,
+    normalScale: [normalScale, normalScale],
+    roughnessMap: floor.roughness,
+    roughness,
+    aoMap: shades.floor,
+    color,
+  }
+})
+
+const ceilingMaterial = gray
+  ? grayMaterial(GRAYBOX.ceiling)
+  : { ...MATERIALS.ceiling, aoMap: shades.ceiling }
+
+const wallMaterial = function (wall) {
+  if (gray) return grayMaterial(GRAYBOX.wall)
+  const { color, roughness, normalScale } = MATERIALS.wall
+  return {
+    color,
+    roughness,
+    normalMap: maps.value.walls[wall.name],
+    normalScale: [normalScale, normalScale],
+    aoMap: wall.shade,
+  }
+}
+
+const fixtureMaterial = gray ? grayMaterial(GRAYBOX.object) : MATERIALS.fixture
+const woodMaterial = gray ? grayMaterial(GRAYBOX.object) : MATERIALS.wood
 
 // ------------------------------------------------------------
 // 걸레받이·천장 띠

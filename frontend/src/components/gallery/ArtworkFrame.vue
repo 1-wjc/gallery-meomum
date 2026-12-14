@@ -12,11 +12,7 @@
       :position="[0, 0, ringBevel]"
       v-on="pointerHandlers"
     >
-      <TresMeshStandardMaterial
-        :color="style.color"
-        :metalness="style.metalness"
-        :roughness="style.roughness"
-      />
+      <TresMeshStandardMaterial v-bind="ringMaterial" />
     </TresMesh>
 
     <!-- 매트: 그림 둘레 흰 종이 (유화는 없다) -->
@@ -27,12 +23,7 @@
     >
       <TresPlaneGeometry :args="[inner.width, inner.height]" />
       <!-- 매트는 빛 웅덩이(벽에 붙은 평면)보다 앞에 있어 그 빛을 못 받는다 -> 스스로 조금 빛나게 해서 조명 받은 종이처럼 -->
-      <TresMeshStandardMaterial
-        :color="MATERIALS.mat.color"
-        :roughness="MATERIALS.mat.roughness"
-        :emissive="MATERIALS.mat.color"
-        :emissive-intensity="MATERIALS.mat.glow"
-      />
+      <TresMeshStandardMaterial v-bind="matMaterial" />
     </TresMesh>
 
     <!-- 작품: 조명 계산 없이 원래 색 그대로 // => 색이 정확하고 저사양 기기에서 가볍다 -->
@@ -49,6 +40,7 @@
 
     <!-- 벽에 드리운 부드러운 그림자 // => 그림자 계산 없이 액자가 벽에서 떠 있는 느낌을 준다 -->
     <TresMesh
+      v-if="!gray"
       :position="[0, -SHADOW_DROP, WALL_Z + 0.002]"
       :render-order="1"
     >
@@ -64,6 +56,7 @@
 
     <!-- 빛 웅덩이: 천장 스포트라이트가 비추는 것처럼 액자 둘레 벽을 밝힌다 (진짜 조명은 늘리지 않는다) -->
     <TresMesh
+      v-if="!gray"
       :position="[0, outer.height * POOL_LIFT, WALL_Z + 0.004]"
       :render-order="2"
     >
@@ -99,11 +92,11 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
+import { computed, inject, onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
 import { AdditiveBlending, ExtrudeGeometry, Path, Shape, SRGBColorSpace, TextureLoader } from 'three'
 import { WALL_GAP } from '@/components/gallery/room'
 import { LABEL_SIZE, makeLabel, makeLightPool, makeSoftShadow } from '@/components/gallery/textures'
-import { frameFor, LIGHTING, MATERIALS, PALETTE } from '@/look'
+import { frameFor, GRAYBOX, grayMaterial, LIGHTING, MATERIALS, PALETTE } from '@/look'
 
 const MAX_WIDTH = 2          // 작품 그림의 최대 가로 (3D 단위, 약 2m)
 const MAX_HEIGHT = 1.6       // 작품 그림의 최대 세로 // => 세로로 긴 작품이 천장에 닿지 않게
@@ -139,6 +132,20 @@ const emit = defineEmits(['select', 'loaded'])
 
 // 분류에 맞는 액자 (유화·소묘·판화·사진)
 const style = computed(() => frameFor(props.artwork.classification))
+
+// 회색 모드 (?look=gray) // => 테두리·매트를 회색 무광으로, 빛 웅덩이·벽 그림자를 끈다. 작품 그림과 캡션은 그대로
+const gray = inject('grayLook', false)
+
+const ringMaterial = computed(() => {
+  if (gray) return grayMaterial(GRAYBOX.object)
+  const { color, metalness, roughness } = style.value
+  return { color, metalness, roughness }
+})
+
+const { color: matColor, roughness: matRoughness, glow: matGlow } = MATERIALS.mat
+const matMaterial = gray
+  ? grayMaterial(GRAYBOX.mat)
+  : { color: matColor, roughness: matRoughness, emissive: matColor, emissiveIntensity: matGlow }
 
 // 텍스처는 크고 바뀔 일이 없어 shallowRef 로 둔다 // => Vue 가 안쪽까지 감시하지 않아 가볍다
 const texture = shallowRef(null)
