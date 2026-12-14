@@ -110,14 +110,18 @@ import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import TodayCard from '@/components/TodayCard.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
-import { MOCK_EXHIBITION } from '@/mocks/exhibition'
+import { mockExhibitionById } from '@/mocks/exhibition'
 
 const route = useRoute()
 const store = useExhibitionStore()
 
-// 전시: 입장 화면에서 만든 전시가 스토어에 있으면 그것, 없으면(새로고침 등) 임시 데이터
+// 전시: 입장 화면에서 만든 같은 id 의 전시가 스토어에 있으면 그것, 없으면(새로고침, 점검용 전시) 임시 데이터
 // => 백엔드 연동(4.8) 때 store.getExhibition(route.params.id) 로 불러온다
-const exhibition = computed(() => store.exhibition || MOCK_EXHIBITION)
+const exhibition = computed(() => {
+  const stored = store.exhibition
+  if (stored && stored.id === Number(route.params.id)) return stored
+  return mockExhibitionById(route.params.id)
+})
 
 const orderedItems = computed(() => {
   return [...exhibition.value.items].sort((a, b) => a.position - b.position)

@@ -15,11 +15,15 @@
       </button>
     </header>
 
-    <h2 class="title">
+    <!-- 긴 제목은 3줄까지만 // => 판화 연작 제목은 300자에 이른다. 다 보이면 휴대폰 시트에서 '감상 남기기'가 밀려난다. 전체는 title 속성과 작품 상세에서 -->
+    <h2
+      class="title"
+      :title="item.artwork.title"
+    >
       {{ item.artwork.title }}
     </h2>
     <p class="meta">
-      {{ item.artwork.artist_name || '작가 미상' }} · {{ item.artwork.year }}
+      {{ metaText(item.artwork) }}
     </p>
 
     <p class="commentary">
@@ -55,6 +59,11 @@ defineProps({
   total: Number,    // 전체 작품 수
 })
 const emit = defineEmits(['close'])
+
+// 작가 · 연도 -> 연도가 비면 가운뎃점 없이 작가만 (Met 데이터에 연도 없는 작품이 있다)
+const metaText = function (artwork) {
+  return [artwork.artist_name || '작가 미상', artwork.year].filter(Boolean).join(' · ')
+}
 </script>
 
 <style scoped>
@@ -96,6 +105,12 @@ const emit = defineEmits(['close'])
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
+  /* 3줄이 넘으면 끝을 '…'로 줄인다 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 .meta {

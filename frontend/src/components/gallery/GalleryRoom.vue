@@ -34,7 +34,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, provide, ref } from 'vue'
 import { useLoop, useTres } from '@tresjs/core'
 import { MathUtils, PMREMGenerator, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -62,6 +62,7 @@ const props = defineProps({
   items: Array,         // API 응답의 items [{ position, role, commentary, artwork }]
   focusedId: Number,    // 지금 보고 있는 작품 id. null 이면 전체 보기
   apiUrl: String,       // 이미지 앞에 붙일 백엔드 주소
+  gray: Boolean,        // 회색 모드 (?look=gray) // => 방·액자를 회색 무광으로, 환경맵·빛 웅덩이를 끈다
   // 화면 위 패널·버튼이 가리는 비율 { right, bottom } (0~1) // => 작품을 가려지지 않은 쪽 가운데에 보인다
   coveredArea: {
     type: Object,
@@ -69,6 +70,9 @@ const props = defineProps({
   },
 })
 const emit = defineEmits(['select'])
+
+// 방 껍데기·액자가 회색 모드인지 알 수 있게 아래로 내려준다 // => 중간 컴포넌트마다 prop 으로 넘기지 않아도 된다
+provide('grayLook', props.gray)
 
 // ------------------------------------------------------------
 // 환경맵 // => 조명을 늘리지 않고 금속 액자·콘크리트 바닥에 은은한 반사를 준다
@@ -80,7 +84,7 @@ const { renderer, scene } = useTres()
 const pmrem = new PMREMGenerator(renderer)
 const roomEnvironment = new RoomEnvironment()
 const envMap = pmrem.fromScene(roomEnvironment, 0.04).texture
-scene.value.environment = envMap
+scene.value.environment = props.gray ? null : envMap   // 회색 모드는 반사 없이
 scene.value.environmentIntensity = LIGHTING.environment
 
 onBeforeUnmount(() => {

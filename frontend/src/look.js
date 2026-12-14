@@ -81,6 +81,21 @@ export const FRAMES = {
   Photographs: { border: 0.022, depth: 0.035, mat: 0.1, color: PALETTE.text, metalness: 0.5, roughness: 0.4 },
 }
 
+// 회색 모드 (/exhibitions/:id?look=gray) // => 재질·색·그려 넣은 빛을 끄고 구도와 가독성만 본다. 작품 그림은 그대로
+export const GRAYBOX = {
+  floor: '#9c9c9c',
+  wall: '#c9c9c9',
+  ceiling: '#d9d9d9',
+  trim: '#b0b0b0',
+  object: '#7a7a7a',    // 액자 테두리, 조명기구, 벤치
+  mat: '#e0e0e0',
+}
+
+// 회색 모드에서 쓰는 무광 재질
+export const grayMaterial = function (color) {
+  return { color, roughness: 1, metalness: 0 }
+}
+
 // 분류에 맞는 액자를 돌려준다. 모르는 분류는 판화와 같게
 export const frameFor = function (classification) {
   return FRAMES[classification] || FRAMES.Prints
