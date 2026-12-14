@@ -1,60 +1,215 @@
 <template>
-  <!-- 액자 1점: 뒤판(나무 테두리) + 앞면(작품 이미지). 이미지를 다 불러온 뒤에 그린다 -->
+  <!-- 액자 1점. 이미지를 다 불러온 뒤에 그린다 -->
+  <!-- 앞에서부터: 테두리 → 작품 → 매트 → 벽에 붙은 빛 웅덩이·그림자, 옆에 캡션 판 -->
   <TresGroup
     v-if="texture"
     :position="position"
     :rotation="rotation"
   >
+    <!-- 테두리: 가운데가 뚫린 사각 고리를 앞으로 뽑고 모서리를 깎았다 // => 비스듬히 보면 안쪽 경사면이 보인다 -->
     <TresMesh
-      @click="select"
-      @pointerenter="setCursor('pointer')"
-      @pointerleave="setCursor('auto')"
+      :geometry="ringGeometry"
+      :position="[0, 0, ringBevel]"
+      v-on="pointerHandlers"
     >
-      <TresBoxGeometry :args="[size.width + FRAME_BORDER * 2, size.height + FRAME_BORDER * 2, FRAME_DEPTH]" />
-      <TresMeshStandardMaterial color="#3b3027" />
+      <TresMeshStandardMaterial
+        :color="style.color"
+        :metalness="style.metalness"
+        :roughness="style.roughness"
+      />
     </TresMesh>
+
+    <!-- 매트: 그림 둘레 흰 종이 (유화는 없다) -->
     <TresMesh
-      :position="[0, 0, FRAME_DEPTH / 2 + 0.001]"
-      @click="select"
-      @pointerenter="setCursor('pointer')"
-      @pointerleave="setCursor('auto')"
+      v-if="style.mat > 0"
+      :position="[0, 0, MAT_Z]"
+      v-on="pointerHandlers"
+    >
+      <TresPlaneGeometry :args="[inner.width, inner.height]" />
+      <!-- 매트는 빛 웅덩이(벽에 붙은 평면)보다 앞에 있어 그 빛을 못 받는다 -> 스스로 조금 빛나게 해서 조명 받은 종이처럼 -->
+      <TresMeshStandardMaterial
+        :color="MAT_COLOR"
+        :roughness="0.95"
+        :emissive="MAT_COLOR"
+        :emissive-intensity="MAT_GLOW"
+      />
+    </TresMesh>
+
+    <!-- 작품: 조명 계산 없이 원래 색 그대로 // => 색이 정확하고 저사양 기기에서 가볍다 -->
+    <TresMesh
+      :position="[0, 0, PICTURE_Z]"
+      v-on="pointerHandlers"
     >
       <TresPlaneGeometry :args="[size.width, size.height]" />
-      <!-- 작품은 조명 계산 없이 원래 색 그대로 // => 색이 정확하고 저사양 기기에서 가볍다 -->
       <TresMeshBasicMaterial
         :map="texture"
         :tone-mapped="false"
       />
     </TresMesh>
+
+    <!-- 벽에 드리운 부드러운 그림자 // => 그림자 계산 없이 액자가 벽에서 떠 있는 느낌을 준다 -->
+    <TresMesh
+      :position="[0, -SHADOW_DROP, WALL_Z + 0.002]"
+      :render-order="1"
+    >
+      <TresPlaneGeometry :args="[outer.width + SHADOW_SPREAD, outer.height + SHADOW_SPREAD]" />
+      <TresMeshBasicMaterial
+        :map="shadowTexture"
+        color="#000000"
+        :opacity="SHADOW_OPACITY"
+        :transparent="true"
+        :depth-write="false"
+      />
+    </TresMesh>
+
+    <!-- 빛 웅덩이: 천장 스포트라이트가 비추는 것처럼 액자 둘레 벽을 밝힌다 (진짜 조명은 늘리지 않는다) -->
+    <TresMesh
+      :position="[0, outer.height * POOL_LIFT, WALL_Z + 0.004]"
+      :render-order="2"
+    >
+      <TresPlaneGeometry :args="[outer.width * POOL_SCALE + POOL_PAD, outer.height * POOL_SCALE + POOL_PAD]" />
+      <TresMeshBasicMaterial
+        :map="poolTexture"
+        :color="POOL_COLOR"
+        :opacity="POOL_OPACITY"
+        :transparent="true"
+        :depth-write="false"
+        :blending="AdditiveBlending"
+        :tone-mapped="false"
+      />
+    </TresMesh>
+
+    <!-- 캡션 판: 액자 오른쪽, 눈높이보다 조금 아래 -->
+    <TresGroup :position="[outer.width / 2 + LABEL_GAP + LABEL_SIZE.width / 2, LABEL_Y, WALL_Z]">
+      <TresMesh :position="[0, 0, LABEL_DEPTH / 2]">
+        <TresBoxGeometry :args="[LABEL_SIZE.width, LABEL_SIZE.height, LABEL_DEPTH]" />
+        <TresMeshStandardMaterial
+          color="#fbfaf7"
+          :roughness="0.9"
+        />
+      </TresMesh>
+      <TresMesh :position="[0, 0, LABEL_DEPTH + 0.001]">
+        <TresPlaneGeometry :args="[LABEL_SIZE.width, LABEL_SIZE.height]" />
+        <TresMeshBasicMaterial
+          :map="labelTexture"
+          :tone-mapped="false"
+        />
+      </TresMesh>
+    </TresGroup>
   </TresGroup>
 </template>
 
 <script setup>
-import { computed, onMounted, onBeforeUnmount, shallowRef } from 'vue'
-import { SRGBColorSpace, TextureLoader } from 'three'
+import { computed, onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
+import { AdditiveBlending, ExtrudeGeometry, Path, Shape, SRGBColorSpace, TextureLoader } from 'three'
+import { WALL_GAP } from '@/components/gallery/room'
+import { frameStyleFor, MAT_COLOR } from '@/components/gallery/frameStyles'
+import { LABEL_SIZE, makeLabel, makeLightPool, makeSoftShadow } from '@/components/gallery/textures'
 
 const MAX_WIDTH = 2          // 작품 그림의 최대 가로 (3D 단위, 약 2m)
 const MAX_HEIGHT = 1.6       // 작품 그림의 최대 세로 // => 세로로 긴 작품이 천장에 닿지 않게
-const FRAME_BORDER = 0.08    // 테두리 두께
-const FRAME_DEPTH = 0.06     // 액자 두께 (벽에서 튀어나온 정도)
+const RABBET = 0.006         // 테두리가 그림·매트 가장자리를 덮는 폭 // => 실제 액자처럼 가장자리가 테두리 밑으로 들어간다
+
+// 앞뒤 위치 (액자 뒷면 = 0, 벽은 WALL_GAP 만큼 뒤)
+const WALL_Z = -WALL_GAP
+const MAT_Z = 0.004
+const PICTURE_Z = 0.006
+const MAT_GLOW = 0.3          // 매트가 스스로 내는 빛 (0~1)
+
+// 벽 그림자
+const SHADOW_DROP = 0.035    // 빛이 위에서 오므로 그림자가 아래로 조금 처진다
+const SHADOW_SPREAD = 0.16   // 액자보다 넓게 번지는 정도
+const SHADOW_OPACITY = 0.32
+
+// 빛 웅덩이
+const POOL_SCALE = 1.5       // 액자 크기 대비 빛 크기
+const POOL_PAD = 0.7         // 작은 작품도 빛이 너무 작아지지 않게 더하는 여유
+const POOL_LIFT = 0.12       // 빛 가운데를 액자 가운데보다 위로 // => 위에서 비추는 조명처럼
+const POOL_COLOR = '#fff1dc' // 따뜻한 할로겐 빛
+const POOL_OPACITY = 0.34
+
+// 캡션 판
+const LABEL_GAP = 0.14       // 액자와 캡션 사이
+const LABEL_Y = -0.3         // 작품 가운데보다 30cm 아래 (바닥에서 약 1.3m)
+const LABEL_DEPTH = 0.006
 
 const props = defineProps({
-  artwork: Object,     // API 응답의 artwork { id, title, artist_name, ... }
+  artwork: Object,     // API 응답의 artwork { id, title, artist_name, year, classification, ... }
   imageUrl: String,    // 서버 주소까지 붙인 이미지 주소
   position: Array,     // [x, y, z] 액자 가운데
   rotation: Array,     // [x, y, z] 벽을 따라 돌린 각도 (라디안)
 })
 const emit = defineEmits(['select', 'loaded'])
 
+// 분류에 맞는 액자 (유화·소묘·판화·사진)
+const style = computed(() => frameStyleFor(props.artwork.classification))
+
 // 텍스처는 크고 바뀔 일이 없어 shallowRef 로 둔다 // => Vue 가 안쪽까지 감시하지 않아 가볍다
 const texture = shallowRef(null)
+// canvas 로 그리는 텍스처 (작품마다 하나씩, 작아서 부담이 없다)
+const shadowTexture = makeSoftShadow()
+const poolTexture = makeLightPool()
+const labelTexture = makeLabel(props.artwork)
 
-// 이미지 비율을 지키면서 최대 가로·세로 안에 들어가게 줄인다
+// 그림 크기: 이미지 비율을 지키면서 최대 가로·세로 안에 들어가게 줄인다
 const size = computed(() => {
   if (!texture.value) return { width: MAX_WIDTH, height: MAX_HEIGHT }
   const { width, height } = texture.value.image
   const scale = Math.min(MAX_WIDTH / width, MAX_HEIGHT / height)
   return { width: width * scale, height: height * scale }
+})
+
+// 매트까지 포함한 크기 (테두리 안쪽)
+const inner = computed(() => ({
+  width: size.value.width + style.value.mat * 2,
+  height: size.value.height + style.value.mat * 2,
+}))
+
+// 테두리까지 포함한 바깥 크기
+const outer = computed(() => ({
+  width: inner.value.width + style.value.border * 2,
+  height: inner.value.height + style.value.border * 2,
+}))
+
+// 모서리를 깎는 크기 // => 얇은 테두리는 덜 깎아야 모양이 무너지지 않는다
+const ringBevel = computed(() => Math.min(style.value.border * 0.3, 0.012))
+
+// 테두리 고리 모양 (바깥 사각형 - 안쪽 구멍)
+// => bevel 은 모양을 바깥으로 bevel 만큼 키우고 앞뒤로도 bevel 만큼 두껍게 한다. 그만큼 미리 줄여서 그린다
+const ringGeometry = computed(() => {
+  const bevel = ringBevel.value
+  const halfOuterW = outer.value.width / 2 - bevel
+  const halfOuterH = outer.value.height / 2 - bevel
+  const halfHoleW = inner.value.width / 2 - RABBET + bevel
+  const halfHoleH = inner.value.height / 2 - RABBET + bevel
+
+  const shape = new Shape()
+  shape.moveTo(-halfOuterW, -halfOuterH)
+  shape.lineTo(halfOuterW, -halfOuterH)
+  shape.lineTo(halfOuterW, halfOuterH)
+  shape.lineTo(-halfOuterW, halfOuterH)
+  shape.closePath()
+
+  const hole = new Path()
+  hole.moveTo(-halfHoleW, -halfHoleH)
+  hole.lineTo(-halfHoleW, halfHoleH)
+  hole.lineTo(halfHoleW, halfHoleH)
+  hole.lineTo(halfHoleW, -halfHoleH)
+  hole.closePath()
+  shape.holes.push(hole)
+
+  return new ExtrudeGeometry(shape, {
+    depth: Math.max(style.value.depth - bevel * 2, 0.001),
+    bevelEnabled: true,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 2,   // 2단으로 깎아 둥근 느낌만 낸다 // => 많이 나누면 정점이 늘어 무거워진다
+  })
+})
+
+// 이미지를 불러와 크기가 정해지면 고리를 새로 만든다 -> 이전 고리는 그래픽 메모리에서 지운다
+watch(ringGeometry, (current, previous) => {
+  if (previous) previous.dispose()
 })
 
 const select = function () {
@@ -65,6 +220,13 @@ const setCursor = function (cursor) {
   document.body.style.cursor = cursor
 }
 
+// 테두리·매트·작품 어디를 눌러도 같은 작품을 고른다
+const pointerHandlers = {
+  click: select,
+  pointerenter: () => setCursor('pointer'),
+  pointerleave: () => setCursor('auto'),
+}
+
 onMounted(() => {
   const loader = new TextureLoader()
   loader.load(props.imageUrl, loaded => {
@@ -73,8 +235,8 @@ onMounted(() => {
     // 테두리까지 포함한 액자 크기를 부모에게 알린다 // => 카메라가 액자 전체가 화면에 들어오는 거리를 계산한다
     emit('loaded', {
       id: props.artwork.id,
-      width: size.value.width + FRAME_BORDER * 2,
-      height: size.value.height + FRAME_BORDER * 2,
+      width: outer.value.width,
+      height: outer.value.height,
     })
   })
 })
@@ -83,6 +245,10 @@ onBeforeUnmount(() => {
   setCursor('auto')
   // 화면을 떠날 때 그래픽 메모리를 돌려준다 // => 저사양 기기에서 쌓이지 않게
   if (texture.value) texture.value.dispose()
+  shadowTexture.dispose()
+  poolTexture.dispose()
+  labelTexture.dispose()
+  ringGeometry.value.dispose()
 })
 </script>
 
