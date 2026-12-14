@@ -1,29 +1,42 @@
 // components/gallery/textures.js
 
-// 전시실 텍스처 // => 사진 텍스처는 바닥 콘크리트 1종(1024×512, 3장)뿐이고, 나머지는 canvas 로 그려 파일 없이 만든다
+// 전시실 텍스처 // => 사진 텍스처는 바닥 헤링본·벽 회벽 결·벤치 원목뿐이고, 나머지는 canvas 로 그려 파일 없이 만든다
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three'
 import { FONT_FAMILY, PALETTE } from '@/look'
 
-// 바닥 콘크리트: ambientCG 'Concrete034' (CC0) // => public/textures/ 에서 제공한다
-const CONCRETE_URL = {
-  color: '/textures/concrete_color.jpg',
-  normal: '/textures/concrete_normal.jpg',
-  roughness: '/textures/concrete_roughness.jpg',
+// 바닥 헤링본 원목: ambientCG 'WoodFloor012' (CC0) 의 판자 틈(그늘 지도)으로 새로 만든 결 없는 텍스처 // => public/textures/ 에서 제공한다
+// 색은 밝은 오크(판자마다 밝기 ±12%) + 판자 틈 (나뭇결 없음). look.js 의 floorTint(흰색 = 그대로)와 곱해 쓴다
+const FLOOR_URL = {
+  color: '/textures/floor_color.jpg',
+  normal: '/textures/floor_normal.jpg',
+  roughness: '/textures/floor_roughness.jpg',
 }
-export const CONCRETE_TILE = { width: 2, height: 1 }   // 텍스처 한 장이 덮는 크기(m) // => 이미지 비율 2:1 과 맞춘다
+const FLOOR_TILE = { width: 2.4, height: 2.4 }   // 텍스처 한 장이 덮는 크기(m) // => 판자 배치 2×2 라 판자 한 장은 약 38×6cm (사진 속 마루처럼 촘촘하게)
+
+// 벽 회벽 결: ambientCG 'Concrete034' (CC0) 의 노멀 지도만 약하게 쓴다
+const PLASTER_URL = { normal: '/textures/plaster_normal.jpg' }
+const PLASTER_TILE = { width: 2, height: 1 }     // 이미지 비율 2:1 과 맞춘다
+
+// 벤치 원목: ambientCG 'Wood051' (CC0) // => 색은 흑백 결 무늬라 look.js 의 wood 색과 곱해 쓴다
+// 반복 크기(한 장이 덮는 길이)는 블렌더가 펴 둔 UV 가 정한다 (pipeline/blender/bench.py 의 TILE)
+const WOOD_URL = {
+  color: '/textures/wood_color.jpg',
+  normal: '/textures/wood_normal.jpg',
+  roughness: '/textures/wood_roughness.jpg',
+}
 const MAX_ANISOTROPY = 8   // 비스듬히 본 바닥이 뭉개지지 않게. 이보다 높여도 차이가 작고 느려진다
 
 // ------------------------------------------------------------
-// 콘크리트 (사진 텍스처)
+// 사진 텍스처 (바닥, 벽, 벤치)
 // ------------------------------------------------------------
 
-// 콘크리트 텍스처 3장을 다 불러온 뒤 { color, normal, roughness } 로 돌려준다 (Promise)
+// 색·노멀·거칠기 지도를 다 불러온 뒤 { color, normal, roughness } 로 돌려준다 (Promise, urls 에 있는 것만)
 // => 이미지가 오기 전에 clone 하면 빈 텍스처를 올리려다 경고가 난다. 다 받은 뒤에 복사본을 만든다
-export const loadConcrete = async function (renderer) {
+const loadMaps = async function (renderer, urls) {
   const loader = new TextureLoader()
   const anisotropy = Math.min(MAX_ANISOTROPY, renderer.capabilities.getMaxAnisotropy())
   const textures = {}
-  const entries = Object.entries(CONCRETE_URL)
+  const entries = Object.entries(urls)
   const loaded = await Promise.all(entries.map(([, url]) => loader.loadAsync(url)))
   for (const [index, [key]] of entries.entries()) {
     const texture = loaded[index]
@@ -33,16 +46,34 @@ export const loadConcrete = async function (renderer) {
     textures[key] = texture
   }
   // 색 사진만 sRGB // => 노멀·거칠기는 색이 아니라 숫자라서 그대로 읽어야 한다
-  textures.color.colorSpace = SRGBColorSpace
+  if (textures.color) textures.color.colorSpace = SRGBColorSpace
   return textures
+}
+
+// 바닥 헤링본 3장 + 벽 회벽 노멀 1장 -> { floor: { color, normal, roughness }, plaster: { normal } }
+export const loadRoomMaps = async function (renderer) {
+  const [floor, plaster] = await Promise.all([loadMaps(renderer, FLOOR_URL), loadMaps(renderer, PLASTER_URL)])
+  return { floor, plaster }
+}
+
+export const loadWood = function (renderer) {
+  return loadMaps(renderer, WOOD_URL)
 }
 
 // 면 크기(m)에 맞게 반복 횟수를 정한 복사본을 돌려준다
 // => clone 은 이미지(source)를 함께 쓰므로 그래픽 메모리에는 한 번만 올라간다
-export const tiled = function (texture, width, height) {
+const tiled = function (texture, width, height, tile) {
   const copy = texture.clone()
-  copy.repeat.set(width / CONCRETE_TILE.width, height / CONCRETE_TILE.height)
+  copy.repeat.set(width / tile.width, height / tile.height)
   return copy
+}
+
+export const tiledFloor = function (texture, width, height) {
+  return tiled(texture, width, height, FLOOR_TILE)
+}
+
+export const tiledPlaster = function (texture, width, height) {
+  return tiled(texture, width, height, PLASTER_TILE)
 }
 
 // ------------------------------------------------------------

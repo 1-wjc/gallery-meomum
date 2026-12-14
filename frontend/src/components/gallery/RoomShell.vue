@@ -1,7 +1,7 @@
 <template>
-  <!-- 방 껍데기: 바닥·천장·벽 3면(입구 쪽은 열려 있다), 걸레받이, 천장 레일 조명, 벤치 -->
+  <!-- 방 껍데기: 바닥·천장·벽 3면(입구 쪽은 열려 있다), 걸레받이·웨인스코팅, 천장 레일 조명, 벤치 -->
 
-  <!-- 바닥: 연마 콘크리트 // => 사진 텍스처 + 노멀(요철) + 거칠기, 벽 쪽 가장자리는 살짝 어둡게 -->
+  <!-- 바닥: 밝은 오크 헤링본 // => 흑백 판자 무늬 × look.js 색 + 노멀(판자 틈) + 거칠기, 벽 쪽 가장자리는 살짝 어둡게 -->
   <!-- 텍스처를 다 받은 뒤에 그린다 // => 재질에 텍스처가 나중에 붙으면 셰이더를 다시 만들어야 해서 처음부터 붙여 둔다 -->
   <!-- 회색 모드는 텍스처가 없으니 기다리지 않는다 -->
   <TresMesh
@@ -22,7 +22,13 @@
     <TresMeshStandardMaterial v-bind="ceilingMaterial" />
   </TresMesh>
 
-  <!-- 벽 3면: 무광 회벽 // => 콘크리트 노멀맵을 아주 약하게 써서 손으로 바른 듯한 결만 남긴다 -->
+  <!-- 벽 3면: 무광 회벽 // => 콘크리트 노멀맵(plaster_normal)을 아주 약하게 써서 손으로 바른 듯한 결만 남긴다 -->
+  <!-- 벽 아래 판넬(웨인스코팅)과 천장 쪽 몰딩(코니스), 블렌더 모델 // => 못 불러오면 걸레받이·천장 띠만 남는다 -->
+  <primitive
+    v-for="(trimModel, index) in wallTrims"
+    :key="index"
+    :object="trimModel"
+  />
   <template v-if="gray || maps">
     <TresMesh
       v-for="wall in WALLS"
@@ -93,18 +99,26 @@
 
   <!-- 벤치: 방 가운데, 양쪽 벽을 함께 볼 수 있게 길게 놓는다 // => '머묾'의 자리 -->
   <TresGroup :position="BENCH.position">
-    <TresMesh :position="[0, BENCH.height - BENCH.top / 2, 0]">
-      <TresBoxGeometry :args="[BENCH.width, BENCH.top, BENCH.length]" />
-      <TresMeshStandardMaterial v-bind="woodMaterial" />
-    </TresMesh>
-    <TresMesh
-      v-for="z in BENCH.legZ"
-      :key="z"
-      :position="[0, (BENCH.height - BENCH.top) / 2, z]"
-    >
-      <TresBoxGeometry :args="[BENCH.width - 0.06, BENCH.height - BENCH.top, 0.04]" />
-      <TresMeshStandardMaterial v-bind="fixtureMaterial" />
-    </TresMesh>
+    <!-- 블렌더로 만든 벤치 (pipeline/blender/bench.py) -->
+    <primitive
+      v-if="benchModel"
+      :object="benchModel"
+    />
+    <!-- 모델을 못 불러오면 상자로 대신 그린다 -->
+    <template v-else-if="benchModel === null">
+      <TresMesh :position="[0, BENCH.height - BENCH.top / 2, 0]">
+        <TresBoxGeometry :args="[BENCH.width, BENCH.top, BENCH.length]" />
+        <TresMeshStandardMaterial v-bind="woodMaterial" />
+      </TresMesh>
+      <TresMesh
+        v-for="z in BENCH.legZ"
+        :key="z"
+        :position="[0, (BENCH.height - BENCH.top) / 2, z]"
+      >
+        <TresBoxGeometry :args="[BENCH.width - 0.06, BENCH.height - BENCH.top, 0.04]" />
+        <TresMeshStandardMaterial v-bind="fixtureMaterial" />
+      </TresMesh>
+    </template>
     <!-- 바닥에 드리운 부드러운 그림자 -->
     <TresMesh
       v-if="!gray"
@@ -127,9 +141,10 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, shallowRef } from 'vue'
 import { useTres } from '@tresjs/core'
-import { Object3D } from 'three'
+import { Group, Object3D } from 'three'
 import { ART_HEIGHT, ROOM, WALL_SLOTS } from '@/components/gallery/room'
-import { loadConcrete, makeEdgeShade, makeSoftShadow, tiled } from '@/components/gallery/textures'
+import { disposeModel, loadModel } from '@/components/gallery/models'
+import { loadRoomMaps, loadWood, makeEdgeShade, makeSoftShadow, tiledFloor, tiledPlaster } from '@/components/gallery/textures'
 import { GRAYBOX, grayMaterial, MATERIALS, PALETTE } from '@/look'
 
 // 걸레받이·천장 띠 크기
@@ -144,15 +159,16 @@ const RAIL_FRONT_Z = 6           // 레일이 끝나는 곳 (입구 쪽)
 const RAIL_SIZE = 0.035
 const HEAD_DROP = 0.14           // 레일에서 조명 머리까지 내려온 길이
 
-// 벤치 (방 가운데, 길이 방향이 z)
+// 벤치 (방 가운데에서 입구 쪽, 길이 방향이 z) // => 크기는 pipeline/blender/bench.py 와 맞춘다
 const BENCH = {
-  position: [0, 0, -1.5],
-  width: 0.5,
-  length: 1.8,
-  height: 0.45,
-  top: 0.05,
-  legZ: [-0.75, 0.75],
+  position: [0, 0, 1],
+  width: 0.55,
+  length: 2.4,
+  height: 0.46,
+  top: 0.06,
+  legZ: [-0.85, 0.85],
 }
+const BENCH_MODEL_URL = '/models/bench.glb'   // 같은 크기로 블렌더에서 만든 모델
 
 const { renderer } = useTres()
 
@@ -197,23 +213,24 @@ const WALLS = [
   },
 ]
 
-// 콘크리트 텍스처 (불러오기 전에는 null)
+// 바닥 헤링본·벽 회벽 결 텍스처 (불러오기 전에는 null)
 const maps = shallowRef(null)
-let concrete = null
+let roomMaps = null
 
-// 회색 모드는 콘크리트를 받지 않는다
-const loading = gray ? Promise.resolve(null) : loadConcrete(renderer)
+// 회색 모드는 텍스처를 받지 않는다
+const loading = gray ? Promise.resolve(null) : loadRoomMaps(renderer)
 loading.then(loaded => {
   if (!loaded) return
-  concrete = loaded
+  roomMaps = loaded
   // 면 크기에 맞게 반복 횟수를 정한 복사본 // => 바닥 8×12m, 벽 8·12×3.5m
   const walls = {}
-  for (const wall of WALLS) walls[wall.name] = tiled(loaded.normal, wall.width, ROOM.height)
+  for (const wall of WALLS) walls[wall.name] = tiledPlaster(loaded.plaster.normal, wall.width, ROOM.height)
+  const { floor } = loaded
   maps.value = {
     floor: {
-      color: tiled(loaded.color, ROOM.width, ROOM.depth),
-      normal: tiled(loaded.normal, ROOM.width, ROOM.depth),
-      roughness: tiled(loaded.roughness, ROOM.width, ROOM.depth),
+      color: tiledFloor(floor.color, ROOM.width, ROOM.depth),
+      normal: tiledFloor(floor.normal, ROOM.width, ROOM.depth),
+      roughness: tiledFloor(floor.roughness, ROOM.width, ROOM.depth),
     },
     walls,
   }
@@ -258,6 +275,72 @@ const wallMaterial = function (wall) {
 
 const fixtureMaterial = gray ? grayMaterial(GRAYBOX.object) : MATERIALS.fixture
 const woodMaterial = gray ? grayMaterial(GRAYBOX.object) : MATERIALS.wood
+
+// ------------------------------------------------------------
+// 벽 장식 모델 (블렌더): 웨인스코팅 (pipeline/blender/wainscot.py), 코니스 (cornice.py)
+// ------------------------------------------------------------
+
+// 모델마다 벽 길이별 한 줄(옆 벽 12m `_long`, 안쪽 벽 8m `_short`)이 들어 있다
+const WALL_TRIM_MODELS = [
+  { url: '/models/wainscot.glb', name: 'wainscot' },
+  { url: '/models/cornice.glb', name: 'cornice' },
+]
+const trimMaterial = gray
+  ? grayMaterial(GRAYBOX.trim)
+  : { color: PALETTE.trim, roughness: MATERIALS.trim.roughness }
+const wallTrims = shallowRef([])
+const wallTrimModels = []
+
+// 한 줄을 벽 3면에 복사해 건다 // => 줄 안쪽 면(+z)이 방을 향하게 벽과 같은 위치·각도로 돌린다
+const hangOnWalls = function (model, name) {
+  const group = new Group()
+  for (const wall of WALLS) {
+    const strip = model.getObjectByName(`${name}_${wall.width === ROOM.depth ? 'long' : 'short'}`)
+    const copy = strip.clone()   // 모양·재질은 함께 쓰고 위치만 따로 // => 그래픽 메모리는 한 벌
+    copy.position.set(wall.position[0], 0, wall.position[2])
+    copy.rotation.set(...wall.rotation)
+    group.add(copy)
+  }
+  return group
+}
+
+for (const { url, name } of WALL_TRIM_MODELS) {
+  loadModel(url, { trim: trimMaterial }).then(model => {
+    if (!model) return
+    wallTrimModels.push(model)
+    wallTrims.value = [...wallTrims.value, hangOnWalls(model, name)]
+  })
+}
+
+// ------------------------------------------------------------
+// 벤치 모델 (블렌더)
+// ------------------------------------------------------------
+
+// undefined: 불러오는 중, null: 실패 -> 상자 벤치 // => 상자가 보였다가 바뀌며 깜빡이지 않게 기다린다
+const benchModel = shallowRef(undefined)
+let wood = null   // 나뭇결 텍스처 (회색 모드는 받지 않는다)
+
+// 나뭇결을 입힌 재질 // => 색 지도는 흑백 결 무늬라 look.js 의 wood 색과 곱해진다
+const grainedWood = function (maps) {
+  return {
+    ...woodMaterial,
+    map: maps.color,
+    normalMap: maps.normal,
+    roughnessMap: maps.roughness,
+    roughness: 1,   // 거칠기 지도 값을 그대로 쓴다 (평균 약 0.55, 칠한 원목의 은은한 광택)
+  }
+}
+
+const woodLoading = gray ? Promise.resolve(null) : loadWood(renderer)
+woodLoading
+  .then(maps => {
+    wood = maps
+    return loadModel(BENCH_MODEL_URL, { wood: maps ? grainedWood(maps) : woodMaterial })
+  })
+  .catch(() => loadModel(BENCH_MODEL_URL, { wood: woodMaterial }))   // 텍스처만 실패하면 단색 원목
+  .then(model => {
+    benchModel.value = model
+  })
 
 // ------------------------------------------------------------
 // 걸레받이·천장 띠
@@ -324,9 +407,12 @@ const heads = Object.entries(WALL_SLOTS).map(([order, slot]) => {
 onBeforeUnmount(() => {
   // 화면을 떠날 때 그래픽 메모리를 돌려준다
   const textures = [...Object.values(shades), benchShadow]
-  if (concrete) textures.push(...Object.values(concrete))
+  if (roomMaps) textures.push(...Object.values(roomMaps.floor), roomMaps.plaster.normal)
   if (maps.value) textures.push(...Object.values(maps.value.floor), ...Object.values(maps.value.walls))
+  if (wood) textures.push(...Object.values(wood))
   for (const texture of textures) texture.dispose()
+  disposeModel(benchModel.value)
+  for (const model of wallTrimModels) disposeModel(model)   // 복사본은 모양·재질을 함께 쓰므로 원본만 돌려주면 된다
 })
 </script>
 
