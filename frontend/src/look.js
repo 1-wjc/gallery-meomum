@@ -23,14 +23,14 @@ export const PALETTE = {
   sub: '#6e6e73',         // 보조 글자
   line: '#e5e5e7',        // 선, 테두리
 
-  // 3D 전시실 (밝은 미술관: 따뜻한 흰 벽, 연마 콘크리트, 짙은 회색 조명기구)
-  wall: '#efede9',        // 벽
-  ceiling: '#f4f3f0',     // 천장 = 3D 화면 바탕 (방 밖이 보여도 튀지 않게)
-  floorTint: '#ece7e0',   // 콘크리트 사진에 곱하는 색 // => 차가운 회색을 벽과 어울리게 조금 따뜻하게
-  trim: '#d6d1c9',        // 걸레받이: 벽보다 한 톤 어둡게
-  gap: '#a9a49c',         // 천장과 벽 사이 띠: 그림자 틈처럼
+  // 3D 전시실 (메트로폴리탄 미술관 전시실 참고: 아이보리 벽, 그레이지 판넬, 밝은 오크 헤링본, 짙은 회색 조명기구)
+  wall: '#ece6d6',        // 벽: 따뜻한 아이보리
+  ceiling: '#f3efe6',     // 천장 = 3D 화면 바탕 (방 밖이 보여도 튀지 않게)
+  floorTint: '#ffffff',   // 바닥 텍스처(밝은 오크 판자 색)에 곱하는 색 // => 흰색이면 텍스처 색 그대로
+  trim: '#d6cebd',        // 웨인스코팅·걸레받이: 벽보다 한 톤 어두운 그레이지
+  gap: '#c9c0ad',         // 천장과 벽 사이 띠: 그레이지 몰딩
   fixture: '#2b2b2d',     // 천장 레일·조명 머리·벤치 다리
-  wood: '#8f7358',        // 벤치 상판
+  wood: '#3e2c23',        // 벤치 (짙은 호두나무색, 메트 전시실 벤치 참고)
   warmLight: '#fff1dc',   // 할로겐 빛: 빛 웅덩이, 조명 렌즈
   paper: '#fbfaf7',       // 캡션 판
   mat: '#f3f1ea',         // 액자 매트 종이
@@ -57,12 +57,12 @@ export const LIGHTING = {
 // ------------------------------------------------------------
 
 export const MATERIALS = {
-  floor: { color: PALETTE.floorTint, roughness: 0.85, normalScale: 0.6 },
-  wall: { color: PALETTE.wall, roughness: 0.95, normalScale: 0.25 },   // 노멀이 크면 콘크리트처럼 거칠어 보인다
+  floor: { color: PALETTE.floorTint, roughness: 1.6, normalScale: 0.6 },   // 거칠기 지도(평균 약 0.3)에 곱한다 -> 약 0.5, 칠한 마루의 은은한 광택
+  wall: { color: PALETTE.wall, roughness: 0.95, normalScale: 0.25 },   // 노멀이 크면 콘크리트처럼 거칠어 보인다 (plaster_normal)
   ceiling: { color: PALETTE.ceiling, roughness: 1 },
-  trim: { roughness: 0.8 },
+  trim: { roughness: 0.7 },   // 칠한 나무 판넬
   fixture: { color: PALETTE.fixture, roughness: 0.5, metalness: 0.4 },
-  wood: { color: PALETTE.wood, roughness: 0.6 },
+  wood: { color: PALETTE.wood, roughness: 0.45 },   // 칠한 원목처럼 은은한 광택
   paper: { color: PALETTE.paper, roughness: 0.9 },
   // 매트는 빛 웅덩이(벽에 붙은 평면)보다 앞에 있어 그 빛을 못 받는다 -> 스스로 조금 빛나게 (emissive)
   mat: { color: PALETTE.mat, roughness: 0.95, glow: 0.3 },

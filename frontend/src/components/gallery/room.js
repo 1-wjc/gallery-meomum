@@ -11,6 +11,7 @@ export const ROOM = {
 }
 
 export const ART_HEIGHT = 1.6   // 작품 가운데 높이 (사람 눈높이)
+export const WAINSCOT_HEIGHT = 0.8   // 벽 아래 판넬(웨인스코팅) 높이 // => 액자 아래 끝(0.85m 이상)보다 낮게
 export const WALL_GAP = 0.03    // 작품을 벽에서 띄우는 거리 // => 벽과 겹쳐 깜빡이지 않게
 
 // 걸리는 순서(1~5)별 벽 자리 // => 왼쪽 벽 공감 2점 → 오른쪽 벽 전환 2점 → 안쪽 벽 평온 1점

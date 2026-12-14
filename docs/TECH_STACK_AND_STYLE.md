@@ -49,6 +49,8 @@ gallery-meomum/
 │       ├── router/
 │       └── views/            # 화면
 ├── pipeline/                 # DB와 무관한 스크립트 (이미지 내려받기·축소 등)
+│   ├── blender/              # 3D 모델을 만드는 블렌더 스크립트 (blender -b -P 로 실행 -> frontend/public/models/*.glb)
+│   └── textures/             # 3D 텍스처를 가공하는 스크립트 (-> frontend/public/textures/)
 ├── experiments/              # 실험 .py (데이터 탐색, 검색 테스트)
 └── docs/
 ```

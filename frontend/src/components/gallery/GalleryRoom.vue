@@ -56,7 +56,7 @@ const MIN_HALF_HFOV = 36             // 가로 시야를 한쪽으로 최소 이
 const FOCUS_FILL = 0.75              // 액자가 '가려지지 않은 화면' 가로·세로에서 차지할 최대 비율
 const FOCUS_MIN = 1.5                // 너무 가까이 붙지 않게
 const FOCUS_MAX = 7                  // 반대편 벽(방 폭 8m)을 넘지 않게
-const DEFAULT_FRAME = { width: 2.31, height: 1.91 }   // 크기를 받기 전에 쓰는 최대 액자 크기 (그림 2×1.6m + 매트 + 테두리)
+const DEFAULT_FRAME = { width: 2.2, height: 1.5 }   // 크기를 받기 전에 쓰는 최대 액자 크기 (ArtworkFrame 의 MAX_WIDTH·MAX_HEIGHT)
 
 const props = defineProps({
   items: Array,         // API 응답의 items [{ position, role, commentary, artwork }]
@@ -75,7 +75,7 @@ const emit = defineEmits(['select'])
 provide('grayLook', props.gray)
 
 // ------------------------------------------------------------
-// 환경맵 // => 조명을 늘리지 않고 금속 액자·콘크리트 바닥에 은은한 반사를 준다
+// 환경맵 // => 조명을 늘리지 않고 금속 액자·마루 바닥에 은은한 반사를 준다
 // ------------------------------------------------------------
 
 

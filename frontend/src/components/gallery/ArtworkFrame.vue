@@ -98,8 +98,10 @@ import { WALL_GAP } from '@/components/gallery/room'
 import { LABEL_SIZE, makeLabel, makeLightPool, makeSoftShadow } from '@/components/gallery/textures'
 import { frameFor, GRAYBOX, grayMaterial, LIGHTING, MATERIALS, PALETTE } from '@/look'
 
-const MAX_WIDTH = 2          // 작품 그림의 최대 가로 (3D 단위, 약 2m)
-const MAX_HEIGHT = 1.6       // 작품 그림의 최대 세로 // => 세로로 긴 작품이 천장에 닿지 않게
+// 액자 바깥(테두리까지)의 최대 크기 (3D 단위, 약 m)
+// => 가운데 높이 1.6m 기준으로 아래 끝이 0.85m 이상 -> 웨인스코팅(0.8m, room.js)에 걸리지 않는다
+const MAX_WIDTH = 2.2
+const MAX_HEIGHT = 1.5
 const RABBET = 0.006         // 테두리가 그림·매트 가장자리를 덮는 폭 // => 실제 액자처럼 가장자리가 테두리 밑으로 들어간다
 
 // 앞뒤 위치 (액자 뒷면 = 0, 벽은 WALL_GAP 만큼 뒤)
@@ -154,11 +156,13 @@ const shadowTexture = makeSoftShadow()
 const poolTexture = makeLightPool()
 const labelTexture = makeLabel(props.artwork)
 
-// 그림 크기: 이미지 비율을 지키면서 최대 가로·세로 안에 들어가게 줄인다
+// 그림 크기: 이미지 비율을 지키면서, 매트·테두리까지 더한 바깥 크기가 최대 가로·세로 안에 들어가게 줄인다
 const size = computed(() => {
-  if (!texture.value) return { width: MAX_WIDTH, height: MAX_HEIGHT }
+  const edge = (style.value.mat + style.value.border) * 2   // 그림 바깥에 붙는 매트·테두리 폭 (양쪽)
+  const room = { width: MAX_WIDTH - edge, height: MAX_HEIGHT - edge }
+  if (!texture.value) return room
   const { width, height } = texture.value.image
-  const scale = Math.min(MAX_WIDTH / width, MAX_HEIGHT / height)
+  const scale = Math.min(room.width / width, room.height / height)
   return { width: width * scale, height: height * scale }
 })
 
