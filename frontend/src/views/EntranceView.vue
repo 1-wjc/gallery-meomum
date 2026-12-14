@@ -171,7 +171,7 @@ const openExhibition = function () {
   padding: 16px 20px;
   border: 1px solid var(--color-line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
   font-size: 17px;

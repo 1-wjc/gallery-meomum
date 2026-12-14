@@ -28,10 +28,10 @@
       <TresPlaneGeometry :args="[inner.width, inner.height]" />
       <!-- 매트는 빛 웅덩이(벽에 붙은 평면)보다 앞에 있어 그 빛을 못 받는다 -> 스스로 조금 빛나게 해서 조명 받은 종이처럼 -->
       <TresMeshStandardMaterial
-        :color="MAT_COLOR"
-        :roughness="0.95"
-        :emissive="MAT_COLOR"
-        :emissive-intensity="MAT_GLOW"
+        :color="MATERIALS.mat.color"
+        :roughness="MATERIALS.mat.roughness"
+        :emissive="MATERIALS.mat.color"
+        :emissive-intensity="MATERIALS.mat.glow"
       />
     </TresMesh>
 
@@ -55,7 +55,7 @@
       <TresPlaneGeometry :args="[outer.width + SHADOW_SPREAD, outer.height + SHADOW_SPREAD]" />
       <TresMeshBasicMaterial
         :map="shadowTexture"
-        color="#000000"
+        :color="PALETTE.shadow"
         :opacity="SHADOW_OPACITY"
         :transparent="true"
         :depth-write="false"
@@ -70,8 +70,8 @@
       <TresPlaneGeometry :args="[outer.width * POOL_SCALE + POOL_PAD, outer.height * POOL_SCALE + POOL_PAD]" />
       <TresMeshBasicMaterial
         :map="poolTexture"
-        :color="POOL_COLOR"
-        :opacity="POOL_OPACITY"
+        :color="LIGHTING.pool.color"
+        :opacity="LIGHTING.pool.opacity"
         :transparent="true"
         :depth-write="false"
         :blending="AdditiveBlending"
@@ -84,8 +84,7 @@
       <TresMesh :position="[0, 0, LABEL_DEPTH / 2]">
         <TresBoxGeometry :args="[LABEL_SIZE.width, LABEL_SIZE.height, LABEL_DEPTH]" />
         <TresMeshStandardMaterial
-          color="#fbfaf7"
-          :roughness="0.9"
+          v-bind="MATERIALS.paper"
         />
       </TresMesh>
       <TresMesh :position="[0, 0, LABEL_DEPTH + 0.001]">
@@ -103,8 +102,8 @@
 import { computed, onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
 import { AdditiveBlending, ExtrudeGeometry, Path, Shape, SRGBColorSpace, TextureLoader } from 'three'
 import { WALL_GAP } from '@/components/gallery/room'
-import { frameStyleFor, MAT_COLOR } from '@/components/gallery/frameStyles'
 import { LABEL_SIZE, makeLabel, makeLightPool, makeSoftShadow } from '@/components/gallery/textures'
+import { frameFor, LIGHTING, MATERIALS, PALETTE } from '@/look'
 
 const MAX_WIDTH = 2          // 작품 그림의 최대 가로 (3D 단위, 약 2m)
 const MAX_HEIGHT = 1.6       // 작품 그림의 최대 세로 // => 세로로 긴 작품이 천장에 닿지 않게
@@ -114,7 +113,6 @@ const RABBET = 0.006         // 테두리가 그림·매트 가장자리를 덮�
 const WALL_Z = -WALL_GAP
 const MAT_Z = 0.004
 const PICTURE_Z = 0.006
-const MAT_GLOW = 0.3          // 매트가 스스로 내는 빛 (0~1)
 
 // 벽 그림자
 const SHADOW_DROP = 0.035    // 빛이 위에서 오므로 그림자가 아래로 조금 처진다
@@ -125,8 +123,6 @@ const SHADOW_OPACITY = 0.32
 const POOL_SCALE = 1.5       // 액자 크기 대비 빛 크기
 const POOL_PAD = 0.7         // 작은 작품도 빛이 너무 작아지지 않게 더하는 여유
 const POOL_LIFT = 0.12       // 빛 가운데를 액자 가운데보다 위로 // => 위에서 비추는 조명처럼
-const POOL_COLOR = '#fff1dc' // 따뜻한 할로겐 빛
-const POOL_OPACITY = 0.34
 
 // 캡션 판
 const LABEL_GAP = 0.14       // 액자와 캡션 사이
@@ -142,7 +138,7 @@ const props = defineProps({
 const emit = defineEmits(['select', 'loaded'])
 
 // 분류에 맞는 액자 (유화·소묘·판화·사진)
-const style = computed(() => frameStyleFor(props.artwork.classification))
+const style = computed(() => frameFor(props.artwork.classification))
 
 // 텍스처는 크고 바뀔 일이 없어 shallowRef 로 둔다 // => Vue 가 안쪽까지 감시하지 않아 가볍다
 const texture = shallowRef(null)

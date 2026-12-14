@@ -17,6 +17,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { FONT_FAMILY, PALETTE } from '@/look'
 
 // 카드 크기 (px) // => 휴대폰 사진·SNS 에 맞는 세로 4:5
 const CARD_WIDTH = 1080
@@ -24,13 +25,6 @@ const CARD_HEIGHT = 1350
 const PADDING = 96
 const IMAGE_BOTTOM = 860             // 작품 이미지 영역의 아래 끝
 const TEXT_TOP = 940                 // 카드 한 줄이 시작하는 높이
-const FONT_FAMILY = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif"
-const COLORS = {
-  background: '#fbfbfa',
-  text: '#1d1d1f',
-  sub: '#6e6e73',
-  line: '#e5e5e7',
-}
 const JPEG_QUALITY = 0.92            // 저장 이미지 품질 // => PNG 보다 훨씬 가벼워 공유하기 좋다
 
 const props = defineProps({
@@ -107,7 +101,7 @@ const drawCard = function (artworkImage) {
   const { title, artist_name, year } = props.card.artwork
 
   // 1. 배경
-  ctx.fillStyle = COLORS.background
+  ctx.fillStyle = PALETTE.bg
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT)
 
   // 2. 작품 이미지: 비율을 지키며 영역 안에 맞추고 가운데에 둔다
@@ -120,7 +114,7 @@ const drawCard = function (artworkImage) {
   ctx.drawImage(artworkImage, drawX, drawY, drawWidth, drawHeight)
 
   // 3. 카드 한 줄 (가장 크게)
-  ctx.fillStyle = COLORS.text
+  ctx.fillStyle = PALETTE.text
   ctx.font = `600 52px ${FONT_FAMILY}`
   ctx.textBaseline = 'top'
   let y = TEXT_TOP
@@ -130,7 +124,7 @@ const drawCard = function (artworkImage) {
   }
 
   // 4. 작품 정보 (작게, 회색)
-  ctx.fillStyle = COLORS.sub
+  ctx.fillStyle = PALETTE.sub
   ctx.font = `400 30px ${FONT_FAMILY}`
   y += 16
   const meta = [title, artist_name || '작가 미상', year].filter(Boolean).join(', ')
@@ -141,9 +135,9 @@ const drawCard = function (artworkImage) {
 
   // 5. 맨 아래: 구분선, 서비스 이름 · 전시 제목, 날짜
   const footerY = CARD_HEIGHT - PADDING
-  ctx.fillStyle = COLORS.line
+  ctx.fillStyle = PALETTE.line
   ctx.fillRect(PADDING, footerY - 56, contentWidth, 2)
-  ctx.fillStyle = COLORS.sub
+  ctx.fillStyle = PALETTE.sub
   ctx.font = `400 26px ${FONT_FAMILY}`
   ctx.textBaseline = 'bottom'
   const date = todayText()

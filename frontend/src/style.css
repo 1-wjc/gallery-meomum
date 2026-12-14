@@ -1,11 +1,9 @@
 /* style.css : 모든 화면에 공통으로 쓰는 기본 스타일 (절제, 여백, 명료한 타이포그래피) */
 
+/* 색·글꼴 변수(--color-bg, --color-surface, --color-text, --color-sub, --color-line, --font-family)는
+   look.js 의 applyLook() 이 앱을 시작할 때 넣는다 // => 값을 바꿀 때는 look.js 만 고친다 */
 :root {
-  --color-bg: #fbfbfa;
-  --color-text: #1d1d1f;
-  --color-sub: #6e6e73;
-  --color-line: #e5e5e7;
-  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-family: var(--font-family);
   line-height: 1.6;
   color: var(--color-text);
   background: var(--color-bg);

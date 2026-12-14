@@ -64,7 +64,7 @@ const emit = defineEmits(['close'])
   gap: 12px;
   padding: 24px;
   border-radius: 20px;
-  background: rgba(251, 251, 250, 0.92);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);   /* 바탕색을 살짝 비치게 */
   backdrop-filter: blur(12px);   /* 뒤 전시실이 은은하게 비친다 */
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
   overflow-y: auto;

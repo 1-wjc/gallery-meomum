@@ -12,11 +12,11 @@
     <TresMeshStandardMaterial
       :map="maps.floor.color"
       :normal-map="maps.floor.normal"
-      :normal-scale="[0.6, 0.6]"
+      :normal-scale="[MATERIALS.floor.normalScale, MATERIALS.floor.normalScale]"
       :roughness-map="maps.floor.roughness"
-      :roughness="0.85"
+      :roughness="MATERIALS.floor.roughness"
       :ao-map="shades.floor"
-      :color="FLOOR_TINT"
+      :color="MATERIALS.floor.color"
     />
   </TresMesh>
 
@@ -27,8 +27,8 @@
   >
     <TresPlaneGeometry :args="[ROOM.width, ROOM.depth]" />
     <TresMeshStandardMaterial
-      :color="CEILING_COLOR"
-      :roughness="1"
+      :color="MATERIALS.ceiling.color"
+      :roughness="MATERIALS.ceiling.roughness"
       :ao-map="shades.ceiling"
     />
   </TresMesh>
@@ -43,10 +43,10 @@
     >
       <TresPlaneGeometry :args="[wall.width, ROOM.height]" />
       <TresMeshStandardMaterial
-        :color="WALL_COLOR"
-        :roughness="0.95"
+        :color="MATERIALS.wall.color"
+        :roughness="MATERIALS.wall.roughness"
         :normal-map="maps.walls[wall.name]"
-        :normal-scale="[WALL_NORMAL, WALL_NORMAL]"
+        :normal-scale="[MATERIALS.wall.normalScale, MATERIALS.wall.normalScale]"
         :ao-map="wall.shade"
       />
     </TresMesh>
@@ -61,7 +61,7 @@
     <TresBoxGeometry :args="trim.size" />
     <TresMeshStandardMaterial
       :color="trim.color"
-      :roughness="0.8"
+      :roughness="MATERIALS.trim.roughness"
     />
   </TresMesh>
 
@@ -73,9 +73,7 @@
   >
     <TresBoxGeometry :args="rail.size" />
     <TresMeshStandardMaterial
-      :color="FIXTURE_COLOR"
-      :roughness="0.5"
-      :metalness="0.4"
+      v-bind="MATERIALS.fixture"
     />
   </TresMesh>
 
@@ -87,7 +85,7 @@
     <!-- 레일에서 내려오는 짧은 막대 -->
     <TresMesh :position="head.stem">
       <TresBoxGeometry :args="[0.015, HEAD_DROP, 0.015]" />
-      <TresMeshStandardMaterial :color="FIXTURE_COLOR" />
+      <TresMeshStandardMaterial :color="PALETTE.fixture" />
     </TresMesh>
     <!-- 머리: 그룹의 +z 가 작품을 향한다 -->
     <TresGroup
@@ -97,16 +95,14 @@
       <TresMesh :rotation="[Math.PI / 2, 0, 0]">
         <TresCylinderGeometry :args="[0.055, 0.045, 0.17, 16]" />
         <TresMeshStandardMaterial
-          :color="FIXTURE_COLOR"
-          :roughness="0.5"
-          :metalness="0.4"
+          v-bind="MATERIALS.fixture"
         />
       </TresMesh>
       <!-- 렌즈: 스스로 빛나는 원판 -->
       <TresMesh :position="[0, 0, 0.086]">
         <TresCircleGeometry :args="[0.042, 16]" />
         <TresMeshBasicMaterial
-          color="#fff4e0"
+          :color="PALETTE.warmLight"
           :tone-mapped="false"
         />
       </TresMesh>
@@ -118,8 +114,7 @@
     <TresMesh :position="[0, BENCH.height - BENCH.top / 2, 0]">
       <TresBoxGeometry :args="[BENCH.width, BENCH.top, BENCH.length]" />
       <TresMeshStandardMaterial
-        color="#8f7358"
-        :roughness="0.6"
+        v-bind="MATERIALS.wood"
       />
     </TresMesh>
     <TresMesh
@@ -129,9 +124,7 @@
     >
       <TresBoxGeometry :args="[BENCH.width - 0.06, BENCH.height - BENCH.top, 0.04]" />
       <TresMeshStandardMaterial
-        :color="FIXTURE_COLOR"
-        :roughness="0.5"
-        :metalness="0.4"
+        v-bind="MATERIALS.fixture"
       />
     </TresMesh>
     <!-- 바닥에 드리운 부드러운 그림자 -->
@@ -143,7 +136,7 @@
       <TresPlaneGeometry :args="[BENCH.width + 0.5, BENCH.length + 0.5]" />
       <TresMeshBasicMaterial
         :map="benchShadow"
-        color="#000000"
+        :color="PALETTE.shadow"
         :opacity="0.4"
         :transparent="true"
         :depth-write="false"
@@ -158,15 +151,9 @@ import { useTres } from '@tresjs/core'
 import { Object3D } from 'three'
 import { ART_HEIGHT, ROOM, WALL_SLOTS } from '@/components/gallery/room'
 import { loadConcrete, makeEdgeShade, makeSoftShadow, tiled } from '@/components/gallery/textures'
+import { MATERIALS, PALETTE } from '@/look'
 
 // 색 // => 따뜻한 흰 벽, 그보다 조금 밝은 천장, 짙은 회색 금속 조명기구
-const WALL_COLOR = '#efede9'
-const CEILING_COLOR = '#f4f3f0'
-const FLOOR_TINT = '#ece7e0'     // 콘크리트 사진에 곱하는 색 // => 차가운 회색을 벽과 어울리게 조금 따뜻하게
-const TRIM_COLOR = '#d6d1c9'     // 걸레받이: 벽보다 한 톤 어둡게
-const GAP_COLOR = '#a9a49c'      // 천장과 벽 사이 띠: 그림자 틈처럼 어둡게
-const FIXTURE_COLOR = '#2b2b2d'
-const WALL_NORMAL = 0.25         // 벽 요철 세기 // => 크면 콘크리트처럼 거칠어 보인다
 
 // 걸레받이·천장 띠 크기
 const TRIM_HEIGHT = 0.08
@@ -268,13 +255,13 @@ for (const edge of edges) {
     name: `${edge.name}-base`,
     size: [sizeX, TRIM_HEIGHT, sizeZ],
     position: edge.at(TRIM_HEIGHT / 2, TRIM_DEPTH),
-    color: TRIM_COLOR,
+    color: PALETTE.trim,
   })
   trims.push({
     name: `${edge.name}-gap`,
     size: [sizeX, GAP_HEIGHT, sizeZ],
     position: edge.at(ROOM.height - GAP_HEIGHT / 2, TRIM_DEPTH),
-    color: GAP_COLOR,
+    color: PALETTE.gap,
   })
 }
 
