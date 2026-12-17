@@ -30,9 +30,9 @@ from artworks.models import Artwork
 
 IMAGE_SIZE = 512   # LLM 에 보낼 이미지 긴 변 (분위기 판단에는 충분, 토큰을 줄인다)
 WORKERS = 4        # 동시에 보낼 요청 수 -> 450점을 약 10분에
-# 한 번만 만드는 작업이라 서비스용 gpt-5-nano 보다 큰 모델을 쓴다
-# -> 12/11 30점 비교: nano 는 밝기를 4에 몰아 주고(1·5 없음), gpt-5-mini 는 1~5를 고르게 썼다
-MOOD_MODEL = 'gpt-5-mini'
+# fixture 의 450점은 12/11 에 gpt-5-mini 로 만들었다 (nano 는 밝기를 4에 몰아 줘서 바꿨다). 그 모델은 같은 날 종료됐다
+# -> 작품을 더 넣을 때는 점수 기준이 어긋나지 않는지 기존 작품 몇 점과 비교해 본다
+MOOD_MODEL = 'gpt-6-luna'
 HEADERS = {'User-Agent': 'gallery-meomum-student-project/0.1'}
 
 PROMPT = """이 작품 이미지를 보고 JSON으로만 답하시오.

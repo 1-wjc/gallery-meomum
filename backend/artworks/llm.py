@@ -29,10 +29,12 @@ def run_llm(prompt, image_url=None, reasoning='low', model=None):
     content = [{'type': 'input_text', 'text': prompt}]
     if image_url:
         content.append({'type': 'input_image', 'image_url': image_url})
+    # 추론 모델은 출력 토큰 대부분이 추론 -> 짧은 판단은 low 로 시간을 줄인다. 추론이 없는 모델(gpt-4.1 등)은 reasoning=None
+    options = {'reasoning': {'effort': reasoning}} if reasoning else {}
     response = get_client().responses.create(
         model=model or os.getenv('CHAT_MODEL'),
         input=[{'role': 'user', 'content': content}],
-        reasoning={'effort': reasoning},   # gpt-5 계열은 출력 토큰 대부분이 추론 -> 짧은 판단은 low 로 시간을 줄인다
+        **options,
     )
     return response.output_text, response.usage.total_tokens
 
