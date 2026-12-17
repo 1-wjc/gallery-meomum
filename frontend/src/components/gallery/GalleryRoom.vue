@@ -10,46 +10,15 @@
 
   <!-- 조명 2개 (저사양 기준 2~3개, 그림자 없음) -->
   <!-- 반구광: 위는 흰빛, 아래는 바닥에서 반사된 따뜻한 빛 // => 면마다 밝기가 조금씩 달라 입체감이 생긴다 -->
-  <TresHemisphereLight :args="['#ffffff', '#d6cfc4', 3.2]" />
-  <!-- 방향광: 앞쪽 위에서 안쪽으로 // => 천장 조명처럼 바닥과 안쪽 벽이 조금 더 밝다 -->
+  <TresHemisphereLight :args="[LIGHTING.hemisphere.sky, LIGHTING.hemisphere.ground, LIGHTING.hemisphere.intensity]" />
+  <!-- 방향광: 거의 바로 위에서 조금 앞쪽으로 기울여 // => 천장 조명처럼 바닥이 밝고, 정면 벽만 하얗게 뜨지 않는다 -->
   <TresDirectionalLight
-    :position="[0, 6, 6]"
-    :intensity="1"
+    :position="LIGHTING.directional.position"
+    :intensity="LIGHTING.directional.intensity"
   />
 
-  <!-- 방: 바닥, 천장, 벽 3면 (입구 쪽은 열려 있다) -->
-  <TresMesh
-    :position="[0, 0, ROOM.depthCenter]"
-    :rotation="[-Math.PI / 2, 0, 0]"
-  >
-    <TresPlaneGeometry :args="[ROOM.width, ROOM.depth]" />
-    <TresMeshStandardMaterial color="#c9c1b6" />
-  </TresMesh>
-  <TresMesh
-    :position="[0, ROOM.height, ROOM.depthCenter]"
-    :rotation="[Math.PI / 2, 0, 0]"
-  >
-    <TresPlaneGeometry :args="[ROOM.width, ROOM.depth]" />
-    <TresMeshStandardMaterial color="#f4f3f0" />
-  </TresMesh>
-  <TresMesh :position="[0, ROOM.height / 2, ROOM.backZ]">
-    <TresPlaneGeometry :args="[ROOM.width, ROOM.height]" />
-    <TresMeshStandardMaterial color="#efede9" />
-  </TresMesh>
-  <TresMesh
-    :position="[-ROOM.width / 2, ROOM.height / 2, ROOM.depthCenter]"
-    :rotation="[0, Math.PI / 2, 0]"
-  >
-    <TresPlaneGeometry :args="[ROOM.depth, ROOM.height]" />
-    <TresMeshStandardMaterial color="#efede9" />
-  </TresMesh>
-  <TresMesh
-    :position="[ROOM.width / 2, ROOM.height / 2, ROOM.depthCenter]"
-    :rotation="[0, -Math.PI / 2, 0]"
-  >
-    <TresPlaneGeometry :args="[ROOM.depth, ROOM.height]" />
-    <TresMeshStandardMaterial color="#efede9" />
-  </TresMesh>
+  <!-- 방 껍데기: 바닥·벽·천장, 걸레받이, 천장 레일 조명, 벤치 -->
+  <RoomShell />
 
   <!-- 작품 액자 5점: 걸리는 순서(position)대로 정해 둔 벽 자리에 건다 -->
   <ArtworkFrame
@@ -65,23 +34,17 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
-import { useLoop } from '@tresjs/core'
-import { MathUtils, Vector3 } from 'three'
+import { computed, onBeforeUnmount, provide, ref } from 'vue'
+import { useLoop, useTres } from '@tresjs/core'
+import { MathUtils, PMREMGenerator, Vector3 } from 'three'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import ArtworkFrame from '@/components/gallery/ArtworkFrame.vue'
+import RoomShell from '@/components/gallery/RoomShell.vue'
+import { ART_HEIGHT, ROOM, WALL_SLOTS } from '@/components/gallery/room'
+import { LIGHTING } from '@/look'
 
-// 방 크기 (3D 단위 1 = 약 1m)
-const ROOM = {
-  width: 8,          // x: -4 ~ 4
-  depth: 12,         // z: -5 ~ 7
-  height: 3.5,
-  backZ: -5,         // 안쪽 벽 위치
-  depthCenter: 1,    // 바닥 가운데
-}
-const ART_HEIGHT = 1.6               // 작품 가운데 높이 (사람 눈높이)
-const WALL_GAP = 0.03                // 작품을 벽에서 띄우는 거리 // => 벽과 겹쳐 깜빡이지 않게
-const HOME_POSITION = [0, 1.6, 6.5]  // 처음 카메라 위치: 입구에서 양옆 벽 작품까지 다 보이게
-const HOME_LOOK = [0, 1.6, ROOM.backZ]
+const HOME_POSITION = [0, ART_HEIGHT, 6.5]  // 처음 카메라 위치: 입구에서 양옆 벽 작품까지 다 보이게
+const HOME_LOOK = [0, ART_HEIGHT, ROOM.backZ]
 const CAMERA_SPEED = 3               // 클수록 빨리 다가간다
 
 // 시야각(세로, 도) // => 세로로 긴 화면에서는 넓혀서 양옆이 덜 잘리게 한다
@@ -93,24 +56,13 @@ const MIN_HALF_HFOV = 36             // 가로 시야를 한쪽으로 최소 이
 const FOCUS_FILL = 0.75              // 액자가 '가려지지 않은 화면' 가로·세로에서 차지할 최대 비율
 const FOCUS_MIN = 1.5                // 너무 가까이 붙지 않게
 const FOCUS_MAX = 7                  // 반대편 벽(방 폭 8m)을 넘지 않게
-const DEFAULT_FRAME = { width: 2.16, height: 1.76 }   // 크기를 받기 전에 쓰는 최대 액자 크기
-
-// 걸리는 순서(1~5)별 벽 자리 // => 왼쪽 벽 공감 2점 → 오른쪽 벽 전환 2점 → 안쪽 벽 평온 1점
-// normal: 벽에서 방 안쪽을 향하는 방향. 카메라는 작품에서 이 방향으로 물러난 곳에 선다
-const LEFT_X = -ROOM.width / 2 + WALL_GAP
-const RIGHT_X = ROOM.width / 2 - WALL_GAP
-const WALL_SLOTS = {
-  1: { position: [LEFT_X, ART_HEIGHT, 0], rotation: [0, Math.PI / 2, 0], normal: [1, 0, 0] },
-  2: { position: [LEFT_X, ART_HEIGHT, -3], rotation: [0, Math.PI / 2, 0], normal: [1, 0, 0] },
-  3: { position: [RIGHT_X, ART_HEIGHT, 0], rotation: [0, -Math.PI / 2, 0], normal: [-1, 0, 0] },
-  4: { position: [RIGHT_X, ART_HEIGHT, -3], rotation: [0, -Math.PI / 2, 0], normal: [-1, 0, 0] },
-  5: { position: [0, ART_HEIGHT, ROOM.backZ + WALL_GAP], rotation: [0, 0, 0], normal: [0, 0, 1] },
-}
+const DEFAULT_FRAME = { width: 2.2, height: 1.5 }   // 크기를 받기 전에 쓰는 최대 액자 크기 (ArtworkFrame 의 MAX_WIDTH·MAX_HEIGHT)
 
 const props = defineProps({
   items: Array,         // API 응답의 items [{ position, role, commentary, artwork }]
   focusedId: Number,    // 지금 보고 있는 작품 id. null 이면 전체 보기
   apiUrl: String,       // 이미지 앞에 붙일 백엔드 주소
+  gray: Boolean,        // 회색 모드 (?look=gray) // => 방·액자를 회색 무광으로, 환경맵·빛 웅덩이를 끈다
   // 화면 위 패널·버튼이 가리는 비율 { right, bottom } (0~1) // => 작품을 가려지지 않은 쪽 가운데에 보인다
   coveredArea: {
     type: Object,
@@ -118,6 +70,30 @@ const props = defineProps({
   },
 })
 const emit = defineEmits(['select'])
+
+// 방 껍데기·액자가 회색 모드인지 알 수 있게 아래로 내려준다 // => 중간 컴포넌트마다 prop 으로 넘기지 않아도 된다
+provide('grayLook', props.gray)
+
+// ------------------------------------------------------------
+// 환경맵 // => 조명을 늘리지 않고 금속 액자·마루 바닥에 은은한 반사를 준다
+// ------------------------------------------------------------
+
+
+const { renderer, scene } = useTres()
+// three.js 에 들어 있는 '하얀 방' 장면을 한 번만 구워 텍스처로 만든다 // => 사진 파일(HDR)을 받지 않아도 된다
+const pmrem = new PMREMGenerator(renderer)
+const roomEnvironment = new RoomEnvironment()
+const envMap = pmrem.fromScene(roomEnvironment, 0.04).texture
+scene.value.environment = props.gray ? null : envMap   // 회색 모드는 반사 없이
+scene.value.environmentIntensity = LIGHTING.environment
+
+onBeforeUnmount(() => {
+  // 화면을 떠날 때 그래픽 메모리를 돌려준다
+  scene.value.environment = null
+  envMap.dispose()
+  roomEnvironment.dispose()
+  pmrem.dispose()
+})
 
 // 작품마다 걸릴 벽 자리를 붙인다 (자리가 없는 순서는 건너뛴다)
 const placedItems = computed(() => {

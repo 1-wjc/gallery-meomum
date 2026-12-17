@@ -5,7 +5,7 @@
   >
     <!-- 톤 매핑 끔 // => 기본값(ACES)은 벽과 작품 색을 탁하게 바꾼다. 정한 색 그대로 보이게 -->
     <TresCanvas
-      clear-color="#f4f3f0"
+      :clear-color="grayLook ? GRAYBOX.ceiling : PALETTE.ceiling"
       :dpr="[1, 2]"
       :tone-mapping="NoToneMapping"
     >
@@ -14,6 +14,7 @@
         :focused-id="focusedId"
         :api-url="store.API_URL"
         :covered-area="coveredArea"
+        :gray="grayLook"
         @select="selectArtwork"
       />
     </TresCanvas>
@@ -72,10 +73,11 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { TresCanvas } from '@tresjs/core'
 import { NoToneMapping } from 'three'
+import { GRAYBOX, PALETTE } from '@/look'
 import GalleryRoom from '@/components/gallery/GalleryRoom.vue'
 import ArtworkPanel from '@/components/ArtworkPanel.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
-import { MOCK_EXHIBITION } from '@/mocks/exhibition'
+import { mockExhibitionById } from '@/mocks/exhibition'
 
 const WIDE_SCREEN = '(min-width: 768px)'   // 이 폭부터 패널을 오른쪽에, 좁으면 아래에 둔다 (CSS 와 같은 값)
 
@@ -84,14 +86,19 @@ const router = useRouter()
 const store = useExhibitionStore()
 
 // 임시 데이터: API 명세 ②와 같은 모양의 전시 // => 백엔드 연동(4.8) 때 store.exhibition 으로 바꾼다
-const exhibition = MOCK_EXHIBITION
+const exhibition = mockExhibitionById(route.params.id)
+
+// 회색 모드: 주소에 ?look=gray 를 붙이면 재질·색을 끄고 구도만 본다 (점검용) // => 바꾸면 새로고침해야 반영된다
+const grayLook = route.query.look === 'gray'
 
 // 지금 보는 작품 id. 주소의 ?artwork= 에서 시작한다 // => 작품 상세에 갔다가 뒤로 오면 보던 작품 앞으로 돌아온다
 const focusedId = ref(Number(route.query.artwork) || null)
 
 // 작품을 옮길 때마다 주소도 바꾼다. replace 라서 방문 기록은 쌓이지 않는다
 watch(focusedId, id => {
-  router.replace({ query: id ? { artwork: id } : {} })
+  // 다른 쿼리(?look=gray)는 남기고 artwork 만 바꾼다
+  const query = { ...route.query, artwork: id || undefined }
+  router.replace({ query })
 })
 
 // 걸린 순서(position)대로 정렬한 작품 목록 // => 이전·다음 이동의 기준
@@ -222,7 +229,7 @@ onBeforeUnmount(() => {
   height: 36px;
   border-radius: 50%;
   border: 1px solid var(--color-line);
-  background: rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
   color: var(--color-text);
   font-size: 20px;
   line-height: 1;

@@ -79,6 +79,92 @@ export const MOCK_EXHIBITION = {
   ],
 }
 
+// 점검용 전시 (id 2): 수집한 1,000점(backend/fixtures/artworks.json) 중 모양이 극단적인 실제 작품 5점
+// => 큐레이션이 이런 작품을 고를 때 액자·캡션·카메라가 버티는지 실제 데이터 연결(4.8) 전에 본다. /exhibitions/2
+// 이미지는 Met 원본을 받아 긴 변 2048px 이하로 줄여 backend/media/artworks/ 에 둔다 (커밋하지 않음)
+export const MOCK_STRESS_EXHIBITION = {
+  id: 2,
+  title: '점검용 전시',
+  mood_keywords: ['점검'],
+  items: [
+    {
+      // 아주 세로로 긴 족자
+      position: 1,
+      role: 'empathy',
+      commentary: COMMENTARY,
+      artwork: {
+        id: 77202,
+        title: 'Poppies',
+        artist_name: 'Suzuki Kiitsu',
+        year: 'mid-19th century',
+        classification: 'Paintings',
+        image_url: '/media/artworks/77202.jpg',
+      },
+    },
+    {
+      // 아주 긴 제목 (캡션 판·패널 줄바꿈)
+      position: 2,
+      role: 'empathy',
+      commentary: COMMENTARY,
+      artwork: {
+        id: 362903,
+        title: 'Various Lamps and a vase encusted with cameos, from "Vasi, candelabri, cippi, sarcofagi, tripodi, lucerne, ed ornamenti antichi disegnati ed incisi dal Cav. Gio. Batt. Piranesi" (Vases, candelabra, grave stones, sarcophagi, tripods, lamps and ornaments designed and etched by Cavaliere Giovanni Batti',
+        artist_name: 'Giovanni Battista Piranesi',
+        year: 'ca. 1778',
+        classification: 'Prints',
+        image_url: '/media/artworks/362903.jpg',
+      },
+    },
+    {
+      // 아주 가로로 긴 두루마리, 연도 없음
+      position: 3,
+      role: 'transition',
+      commentary: COMMENTARY,
+      artwork: {
+        id: 51638,
+        title: 'The Hundred Birds',
+        artist_name: 'Dai Wan',
+        year: '',
+        classification: 'Paintings',
+        image_url: '/media/artworks/51638.jpg',
+      },
+    },
+    {
+      // 사진, 작가 미상 (artist_name 빈 문자열)
+      position: 4,
+      role: 'transition',
+      commentary: COMMENTARY,
+      artwork: {
+        id: 685417,
+        title: '[Unknown Sitter]',
+        artist_name: '',
+        year: '1860s',
+        classification: 'Photographs',
+        image_url: '/media/artworks/685417.jpg',
+      },
+    },
+    {
+      // 소묘, 작가 미상, 긴 제목
+      position: 5,
+      role: 'calm',
+      commentary: COMMENTARY,
+      artwork: {
+        id: 386986,
+        title: 'Design for Pink, Gold, Blue and White Curtains with Blue Fringes and a Gold and Wood Pediment',
+        artist_name: '',
+        year: 'early 19th century',
+        classification: 'Drawings',
+        image_url: '/media/artworks/386986.jpg',
+      },
+    },
+  ],
+}
+
+// 주소의 전시 id 로 임시 전시를 고른다 // => /exhibitions/2 는 점검용, 그 밖은 기본 임시 전시
+export const mockExhibitionById = function (id) {
+  return Number(id) === MOCK_STRESS_EXHIBITION.id ? MOCK_STRESS_EXHIBITION : MOCK_EXHIBITION
+}
+
 // ------------------------------------------------------------
 // 전시 생성 흉내: API 명세 ① POST /api/v1/exhibitions/ 와 같은 결과를 돌려준다
 // => 백엔드 연동(4.8) 때 스토어의 createExhibition 을 axios 요청으로 바꾸고 이 함수는 지운다
@@ -102,5 +188,34 @@ export const mockCreateExhibition = function (mood) {
       }
       resolve(MOCK_EXHIBITION)
     }, MOCK_DELAY_MS)
+  })
+}
+
+// ------------------------------------------------------------
+// 카드 생성 흉내: API 명세 ⑤ POST /api/v1/exhibitions/{id}/card/ 와 같은 결과를 돌려준다
+// => 카드 API(3.4)·카드 한 줄 생성(2.8)이 나오면 스토어의 createCard 를 axios 요청으로 바꾸고 이 함수는 지운다
+// ------------------------------------------------------------
+
+const MOCK_CARD_DELAY_MS = 1500
+// 카드 한 줄은 AI 가 작품 정보와 분위기 키워드로 만든다. 임시 문장은 작품에 대한 사실을 지어내지 않는다
+const MOCK_CARD_LINE = '오늘, 이 작품 앞에 잠시 머물렀다'
+
+export const mockCreateCard = function (exhibitionId, artworkId) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const exhibition = mockExhibitionById(exhibitionId)
+      const item = exhibition.items.find(each => each.artwork.id === artworkId)
+      if (!item) {
+        reject({ response: { status: 400, data: { detail: '전시에 없는 작품' } } })
+        return
+      }
+      const { id, title, artist_name, year, image_url } = item.artwork
+      resolve({
+        id: 1,
+        exhibition_title: exhibition.title,
+        line: MOCK_CARD_LINE,
+        artwork: { id, title, artist_name, year, image_url },
+      })
+    }, MOCK_CARD_DELAY_MS)
   })
 }

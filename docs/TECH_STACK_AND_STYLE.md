@@ -41,6 +41,7 @@ gallery-meomum/
 ├── frontend/                 # Vue 3 + Vite
 │   ├── .env.example          # VITE_API_URL 예시 (.env.local은 커밋하지 않음)
 │   └── src/
+│       ├── look.js           # 룩 기준표: 색·글꼴·빛·재질 (2D·카드·3D 공통)
 │       ├── api/              # 백엔드 호출
 │       ├── components/       # 화면 조각 (3D는 components/gallery/)
 │       ├── mocks/            # 백엔드 연결 전 임시 데이터 (API 명세 응답 모양, 4.8 연동 후 삭제)
@@ -48,6 +49,8 @@ gallery-meomum/
 │       ├── router/
 │       └── views/            # 화면
 ├── pipeline/                 # DB와 무관한 스크립트 (이미지 내려받기·축소 등)
+│   ├── blender/              # 3D 모델을 만드는 블렌더 스크립트 (blender -b -P 로 실행 -> frontend/public/models/*.glb)
+│   └── textures/             # 3D 텍스처를 가공하는 스크립트 (-> frontend/public/textures/)
 ├── experiments/              # 실험 .py (데이터 탐색, 검색 테스트)
 └── docs/
 ```
@@ -493,9 +496,11 @@ onMounted(() => {
 - 함수는 `const 이름 = function () {}`. 콜백은 화살표 함수(`res => {}`).
 - `const`가 기본, 다시 할당할 때만 `let`.
 - 설명 주석은 한 줄로, 이유는 `// =>`로 이어 적는다.
+- 색·글꼴·빛·재질 값은 코드에 직접 적지 않고 `src/look.js`에서 가져온다. CSS는 `var(--color-text)`처럼 변수로, JS(canvas·3D)는 `import { PALETTE } from '@/look'`로 쓴다. 새 색이 필요하면 `look.js`에 이름을 붙여 추가한다.
 
 ### 6-5. 3D (TresJS)
 - 3D 컴포넌트는 `components/gallery/`에 모은다 (`GalleryRoom.vue`, `ArtworkFrame.vue` 등). 스타일은 다른 컴포넌트와 같다.
+- 조명 세기·재질 값도 `src/look.js`의 `LIGHTING`, `MATERIALS`, `FRAMES`에서 가져온다.
 - 텍스처 2048px 이하, 조명 2~3개, 그림자 최소화.
 - 작품 이미지는 Django `MEDIA_URL`로 우리 서버에서 제공한다.
 
