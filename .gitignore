@@ -21,6 +21,7 @@ dist/
 # 데이터·이미지 산출물 (용량이 커서 커밋하지 않음)
 data/raw/
 data/images/
+experiments/output/
 
 # 외부에서 받은 참고 문서 (저장소에 올리지 않음)
 docs/PROJECT_GUIDE.md
