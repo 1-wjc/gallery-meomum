@@ -315,9 +315,22 @@ def run_llm(prompt):
     return response.output_text
 ```
 
+전시를 만들 때의 호출은 `run_llm`을 직접 부르지 않고 `exhibitions/ai.py`의 `ask_json`을 쓴다. 시간 제한(10초), 형식 확인, 한 번 더 시도, `AiLog` 기록을 함께 한다. 끝내 실패하면 `AiError`를 낸다.
+
+```python
+from .ai import ask_json
+
+result = ask_json(
+    AiLog.Feature.TITLE,
+    prompt,
+    is_valid=lambda r: isinstance(r.get('title'), str),   # 형식이 틀리면 다시 묻는다
+    to_log=lambda r: r['title'],                          # 로그에 남길 응답
+)
+```
+
 - JSON 응답은 코드블록(```` ```json ````)을 벗기고 `json.loads` 한 뒤 형식을 검사한다. 실패하면 `None`.
 - 프롬프트는 f-string 안에서 입력을 `<태그>`로 감싼다. 해설 프롬프트에는 작품 기본 정보와 작가 정보(`display_bio`, `bio_text`)만 넣는다.
-- 호출마다 `AiLog`에 기능, 모델, 토큰, 응답 시간, 성공 여부를 남긴다. 마음 해석(`interpret`)은 입력 원문이 들어 있으므로 프롬프트를 저장하지 않고 응답의 분위기 키워드만 남긴다.
+- 호출마다 `AiLog`에 기능, 모델, 토큰, 응답 시간, 성공 여부를 남긴다. 마음 해석(`interpret`)과 재선택(`select`)은 입력 원문이 들어 있으므로 프롬프트를 저장하지 않는다. 원문이 들어가는 기능을 새로 만들면 `ai.py`의 `PRIVATE_FEATURES`에 넣는다.
 
 ```python
 prompt = f"""
@@ -338,7 +351,7 @@ similarities = query_vector @ vectors.T
 top_indexes = np.argsort(similarities)[::-1][:30]
 ```
 
-- 벡터는 `artwork_embeddings` 테이블에 저장하고, 서버가 켜질 때 한 번 읽어 메모리에 둔다.
+- 벡터는 `artwork_embeddings` 테이블에 저장하고, 첫 검색 때 한 번 읽어 메모리에 둔다 (`artworks/search.py`의 `load_index`). 임베딩이나 작품을 바꾸면 서버를 다시 켠다.
 
 ---
 

@@ -1,0 +1,77 @@
+"""ai.py : 전시를 만들 때의 AI 호출 — 시간 제한, 형식 확인, 한 번 더 시도, AiLog 기록을 함께 맡는다
+
+사용 예시:
+    from exhibitions.ai import ask_json
+    ask_json(AiLog.Feature.TITLE, prompt, is_valid=lambda r: bool(r.get('title')), to_log=lambda r: r['title'])
+"""
+
+import os
+import time
+
+from openai import OpenAIError
+
+from artworks.llm import embed_texts, parse_json, run_llm
+from .models import AiLog
+
+# ------------------------------------------------------------
+# 설정
+# ------------------------------------------------------------
+
+TIMEOUT = 10   # 호출 1번을 기다리는 시간(초). 보통 2~4초 -> 전시 생성 20초 안 (NF05)
+TRIES = 2      # 실패하거나 형식이 틀리면 한 번 더
+# 프롬프트에 마음 입력 원문이 들어가는 기능 -> 프롬프트를 로그에 남기지 않는다 (NF01)
+PRIVATE_FEATURES = {AiLog.Feature.INTERPRET, AiLog.Feature.SELECT}
+
+
+class AiError(Exception):
+    """AI 응답을 끝내 받지 못했다 -> 전시 생성 API 가 503 과 시연용 전시로 안내한다"""
+
+
+def save_log(feature, model, start, ok, prompt=None, response='', tokens=None):
+    """AI 호출 1번을 AiLog 에 남긴다"""
+    AiLog.objects.create(
+        feature=feature,
+        model=model,
+        prompt=prompt,
+        response=response,
+        tokens_used=tokens,
+        latency_ms=int((time.monotonic() - start) * 1000),
+        status=AiLog.Status.SUCCESS if ok else AiLog.Status.FAIL,
+    )
+
+
+def ask_json(feature, prompt, is_valid, to_log):
+    """LLM 에 물어 is_valid 를 통과한 JSON(dict)을 돌려준다. 끝내 실패하면 AiError. to_log 는 로그에 남길 응답 요약"""
+    for _ in range(TRIES):
+        start = time.monotonic()
+        result, tokens, reason = None, None, '형식 오류'
+        try:
+            text, tokens = run_llm(prompt, timeout=TIMEOUT)
+            result = parse_json(text)
+        except OpenAIError as err:
+            reason = type(err).__name__   # 오류 내용에는 요청이 섞일 수 있어 종류만 남긴다
+        ok = isinstance(result, dict) and is_valid(result)
+        save_log(
+            feature, os.getenv('CHAT_MODEL'), start, ok,
+            prompt=None if feature in PRIVATE_FEATURES else prompt,
+            response=to_log(result) if ok else reason,
+            tokens=tokens,
+        )
+        if ok:
+            return result
+    raise AiError(feature)
+
+
+def embed(text):
+    """문장 1개를 임베딩해 벡터를 돌려준다. 끝내 실패하면 AiError"""
+    for _ in range(TRIES):
+        start = time.monotonic()
+        vector, reason = None, ''
+        try:
+            vector = embed_texts([text], timeout=TIMEOUT)[0]
+        except OpenAIError as err:
+            reason = type(err).__name__
+        save_log(AiLog.Feature.EMBED, os.getenv('EMBED_MODEL'), start, vector is not None, response=reason)
+        if vector is not None:
+            return vector
+    raise AiError(AiLog.Feature.EMBED)

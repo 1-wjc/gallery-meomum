@@ -105,9 +105,9 @@ erDiagram
     AI_LOGS {
         int id PK
         int exhibition_id FK
-        varchar feature "interpret, commentary, title, card_line, embed"
+        varchar feature "interpret, select, commentary, title, card_line, embed"
         varchar model
-        text prompt "interpret는 저장 안 함"
+        text prompt "interpret·select는 저장 안 함"
         text response
         int tokens_used
         int latency_ms

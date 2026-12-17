@@ -68,6 +68,7 @@ class AiLog(models.Model):
 
     class Feature(models.TextChoices):
         INTERPRET = 'interpret', '마음 해석'
+        SELECT = 'select', '작품 재선택'
         COMMENTARY = 'commentary', '해설'
         TITLE = 'title', '전시 제목'
         CARD_LINE = 'card_line', '카드 한 줄'
@@ -81,7 +82,7 @@ class AiLog(models.Model):
     exhibition = models.ForeignKey(Exhibition, on_delete=models.SET_NULL, null=True, blank=True, related_name='ai_logs')
     feature = models.CharField(max_length=20, choices=Feature.choices)
     model = models.CharField(max_length=50)
-    prompt = models.TextField(null=True, blank=True)   # interpret 는 입력 원문이 들어 있어 저장하지 않는다
+    prompt = models.TextField(null=True, blank=True)   # interpret·select 는 입력 원문이 들어 있어 저장하지 않는다
     response = models.TextField(blank=True)            # interpret 는 분위기 키워드만
     tokens_used = models.PositiveIntegerField(null=True, blank=True)   # 비용 계산
     latency_ms = models.PositiveIntegerField()   # 응답 시간 (밀리초)
