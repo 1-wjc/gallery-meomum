@@ -108,7 +108,7 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.AllowAny',   # 뷰마다 필요한 권한을 따로 건다
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '10/min',   # 전시 생성(LLM 7회 호출) 남용 방지
+        'anon': '10/min',   # 전시 생성(LLM 8회 호출) 남용 방지
         'user': '30/min',   # 감상 작성 남용 방지
     },
 }
@@ -257,7 +257,7 @@ class ExhibitionSerializer(serializers.ModelSerializer):
 | 앱 | 모델 (테이블) |
 |---|---|
 | `accounts` | `User` (`AbstractUser` 상속 + `nickname`) |
-| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork` (+ `medium`·`technique`·`tags`), `ArtworkEmbedding`. 기법 묶음 정의는 `artworks/techniques.py` |
+| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork` (+ `medium`·`technique`·`tags`, 분위기 정보 `mood_description`·`valence`·`arousal`·`is_sensitive`), `ArtworkEmbedding`. 기법 묶음 정의는 `artworks/techniques.py`, 임베딩 문서는 `artworks/search.py` |
 | `exhibitions` | `Exhibition` (`user` null 허용), `ExhibitionItem`, `Card` (`user` null 허용), `AiLog` |
 | `reflections` | `Reflection` (user, artwork, exhibition null 허용, content 200자), `ReflectionLike` (unique(user, reflection)) |
 | `visits` | `Visit` (회원과 연결하지 않는 익명 관람 신호) |
@@ -297,12 +297,12 @@ class Command(BaseCommand):
 ```
 GMS_KEY=
 GMS_BASE_URL=https://gms.ssafy.io/gmsapi/api.openai.com/v1
-CHAT_MODEL=gpt-5-nano
+CHAT_MODEL=gpt-6-luna
 EMBED_MODEL=text-embedding-3-small
 ```
 
 ### 4-2. LLM 호출
-`.env`를 읽고 GMS를 부르는 코드는 `llm.py` 한 파일에만 둔다.
+`.env`를 읽고 GMS를 부르는 코드는 `artworks/llm.py` 한 파일에만 둔다.
 
 ```python
 from openai import OpenAI

@@ -135,4 +135,4 @@ if __name__ == '__main__':
 # - Robert Lehman(15): 액자틀·금속공예가 섞임 -> Paintings·Drawings 만 소량
 # - Modern Art(21): 퍼블릭 도메인 0% -> 제외 / American Decorative Arts(1): 분류 없는 공예품 -> 제외
 # - 0.1초 간격에서 403(자동 접근 차단) -> 0.5초 간격 + 403 이면 3·6·12초 기다렸다 다시 시도
-# -> collect_met: 분류는 Paintings·Drawings·Prints·Photographs 만, 한 작가 최대 5점
+# -> collect_met: 모든 부서의 하이라이트 중 벽에 걸 평면 작품만 (판단 규칙은 artworks/techniques.py)
