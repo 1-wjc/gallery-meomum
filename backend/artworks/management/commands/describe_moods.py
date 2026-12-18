@@ -1,4 +1,4 @@
-"""describe_moods.py : 작품 이미지를 LLM 에 보여 분위기 정보(설명·밝기·긴장도·민감 여부)를 만들어 저장한다
+"""describe_moods.py : 작품 이미지를 LLM 에 보여 분위기 정보(설명·밝기·긴장도·민감·누드 여부)를 만들어 저장한다
 
 제안서(김현재, 12/11 '작품 분위기 정보로 감정 곡선 보강하기') 3-1.
 태그는 '무엇이 그려졌는지'만 말해 감정으로 검색하기 어렵다 -> 이미지에서 '어떤 느낌인지'를 뽑아 검색·감정 곡선에 쓴다.
@@ -32,11 +32,12 @@ IMAGE_SIZE = 512   # LLM 에 보낼 이미지 긴 변 (분위기 판단에는 �
 WORKERS = 4        # 동시에 보낼 요청 수 -> 450점을 약 10분에
 # fixture 의 450점은 12/11 에 gpt-5-mini 로 만들었다 (nano 는 밝기를 4에 몰아 줘서 바꿨다). 그 모델은 같은 날 종료됐다
 # -> 작품을 더 넣을 때는 점수 기준이 어긋나지 않는지 기존 작품 몇 점과 비교해 본다
+# 누드 여부는 12/17 에 gpt-6-luna 로 따로 판정하고 잘못 판정한 2점을 손으로 고쳤다 -> --redo 로 전부 다시 만들면 그 수정이 사라진다
 MOOD_MODEL = 'gpt-6-luna'
 HEADERS = {'User-Agent': 'gallery-meomum-student-project/0.1'}
 
 PROMPT = """이 작품 이미지를 보고 JSON으로만 답하시오.
-{{"description": "...", "valence": 1~5, "arousal": 1~5, "sensitive": true/false}}
+{{"description": "...", "valence": 1~5, "arousal": 1~5, "sensitive": true/false, "nudity": 0~2}}
 
 - description: 색, 빛, 구도, 분위기를 영어 2~3문장으로. 보이는 것과 느낌만 쓰고, 역사·작가 의도 같은 사실은 쓰지 않는다
 - valence: 작품이 주는 정서. 색이 밝거나 어두운 것과 따로 판단한다 (흑백·수묵도 정서로 본다)
@@ -45,6 +46,10 @@ PROMPT = """이 작품 이미지를 보고 JSON으로만 답하시오.
 - arousal: 화면의 움직임과 긴장
   1 멈춘 듯 고요하다 (정물, 잔잔한 물) / 2 차분하다 / 3 보통의 움직임이 있다 / 4 움직임·긴장이 강하다 / 5 격렬하다 (전투, 폭풍)
 - sensitive: 죽음, 폭력, 상처, 고통이 화면의 중심이면 true
+- nudity
+  0 벗은 몸이 없다. 또는 아기·아기 천사, 십자가의 예수, 작게 그려진 인물처럼 눈에 띄지 않는다
+  1 일부가 드러난다 (수유하는 성모, 상의를 벗은 남성, 천이 흘러내린 신화 속 인물)
+  2 성인의 벗은 몸(가슴·엉덩이·성기가 드러남)이 화면의 중심이다
 
 <작품>{title}, {artist}, {year}, {medium}</작품>"""
 
@@ -65,12 +70,13 @@ def image_data_url(artwork):
 
 
 def valid(result):
-    """LLM 응답 dict 가 형식에 맞는지 확인한다 (점수 1~5 정수, 설명 문자열, 민감 여부 bool)"""
+    """LLM 응답 dict 가 형식에 맞는지 확인한다 (점수 1~5 정수, 설명 문자열, 민감 여부 bool, 누드 0~2)"""
     return (
         isinstance(result, dict)
         and isinstance(result.get('description'), str) and result['description'].strip()
         and all(isinstance(result.get(k), int) and 1 <= result[k] <= 5 for k in ('valence', 'arousal'))
         and isinstance(result.get('sensitive'), bool)
+        and type(result.get('nudity')) is int and 0 <= result['nudity'] <= 2
     )
 
 
@@ -91,7 +97,7 @@ def describe(artwork):
 
 
 class Command(BaseCommand):
-    help = '작품 이미지로 분위기 정보(설명·밝기·긴장도·민감 여부)를 만들어 저장합니다.'
+    help = '작품 이미지로 분위기 정보(설명·밝기·긴장도·민감·누드 여부)를 만들어 저장합니다.'
 
     def add_arguments(self, parser):
         parser.add_argument('--limit', type=int, default=0, help='이번에 만들 최대 작품 수 (0 = 전부)')
@@ -121,7 +127,8 @@ class Command(BaseCommand):
                 artwork.valence = result['valence']
                 artwork.arousal = result['arousal']
                 artwork.is_sensitive = result['sensitive']
-                artwork.save(update_fields=['mood_description', 'valence', 'arousal', 'is_sensitive'])
+                artwork.is_nude = result['nudity'] == 2
+                artwork.save(update_fields=['mood_description', 'valence', 'arousal', 'is_sensitive', 'is_nude'])
                 done += 1
                 if done % 50 == 0:
                     self.stdout.write(f'  {done} / {len(artworks)}')
@@ -132,7 +139,7 @@ class Command(BaseCommand):
         arousal = Counter(described.values_list('arousal', flat=True))
         self.stdout.write(f'[밝기 valence] ' + ' / '.join(f'{k}: {valence[k]}' for k in range(1, 6)))
         self.stdout.write(f'[긴장도 arousal] ' + ' / '.join(f'{k}: {arousal[k]}' for k in range(1, 6)))
-        self.stdout.write(f'[민감] {described.filter(is_sensitive=True).count()}점')
+        self.stdout.write(f'[민감] {described.filter(is_sensitive=True).count()}점, [누드] {described.filter(is_nude=True).count()}점 -> 눈으로 한 번 확인한다')
         self.stdout.write(f'[평온 후보] valence >= 4, arousal <= 2: {described.filter(valence__gte=4, arousal__lte=2).count()}점')
         self.stdout.write(self.style.SUCCESS(
             f'완료 {done}점, 실패 {failed}점 / 토큰 {tokens_total:,}, {time.time() - start:.0f}초'
