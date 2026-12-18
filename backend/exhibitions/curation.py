@@ -1,20 +1,20 @@
 """curation.py : 마음 한 줄로 작품을 고른다 (계획서 4-6)
 
-    마음 해석(LLM) -> 후보 30점 검색(임베딩) -> 재선택(LLM) -> 감정 곡선 정렬(WBS 2.6)
+    마음 해석(LLM) -> 후보 30점 검색(임베딩) -> 재선택(LLM) -> 감정 곡선 정렬(curve.py)
 
 방식과 프롬프트는 experiments/06_search_methods.py 에서 비교해 정했다 (12/17).
 마음 입력 원문(mood)은 DB·로그·print 어디에도 남기지 않는다 (NF01).
 
 사용 예시:
-    from exhibitions.curation import find_artworks
-    found = find_artworks('오늘은 아무 말도 하고 싶지 않다')
-    found['mood_keywords']   # ['고요', '피로', '침묵']
-    found['selected']        # 마음에 어울리는 순서로 작품 5점
-    found['candidates']      # 후보 30점 (유사도 순)
+    from exhibitions.curation import curate
+    result = curate('오늘은 아무 말도 하고 싶지 않다')
+    result['mood_keywords']   # ['고요', '피로', '침묵']
+    result['items']           # [('empathy', 작품), ('empathy', 작품), ('transition', 작품), ('transition', 작품), ('calm', 작품)]
 """
 
 from artworks.search import search_artworks
 from .ai import AiError, ask_json, embed
+from .curve import CALM_SCENE, arrange_curve
 from .models import AiLog
 
 # ------------------------------------------------------------
@@ -104,19 +104,17 @@ def select_artworks(mood, candidates):
 
 
 # ------------------------------------------------------------
-# 3. 마음 -> 작품
+# 3. 마음 -> 전시에 걸 작품 5점
 # ------------------------------------------------------------
 
-def find_artworks(mood):
-    """마음 문장을 받아 {mood_keywords, selected, candidates} 를 돌려준다. 마음 해석·임베딩이 실패하면 AiError"""
+def curate(mood):
+    """마음 문장을 받아 {mood_keywords, items} 를 돌려준다. items 는 걸리는 순서대로 (역할, 작품) 5개. 마음 해석·임베딩이 실패하면 AiError"""
     interpretation = interpret_mood(mood)
-    candidates = search_artworks(
-        embed(interpretation['scene']),
-        valence=interpretation['valence'],
-        arousal=interpretation['arousal'],
-    )
+    # 평온 기준 장면도 같은 요청에 넣어 함께 임베딩한다 -> 호출이 늘지 않는다
+    scene_vector, calm_vector = embed([interpretation['scene'], CALM_SCENE])
+    candidates = search_artworks(scene_vector, valence=interpretation['valence'], arousal=interpretation['arousal'])
+    selected = select_artworks(mood, candidates)
     return {
         'mood_keywords': interpretation['mood_keywords'],
-        'selected': select_artworks(mood, candidates),
-        'candidates': candidates,
+        'items': arrange_curve(selected, candidates, scene_vector, calm_vector, arousal=interpretation['arousal']),
     }

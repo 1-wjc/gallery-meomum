@@ -62,16 +62,16 @@ def ask_json(feature, prompt, is_valid, to_log):
     raise AiError(feature)
 
 
-def embed(text):
-    """문장 1개를 임베딩해 벡터를 돌려준다. 끝내 실패하면 AiError"""
+def embed(texts):
+    """문장 목록을 한 번에 임베딩해 벡터 목록을 같은 순서로 돌려준다. 끝내 실패하면 AiError"""
     for _ in range(TRIES):
         start = time.monotonic()
-        vector, reason = None, ''
+        vectors, reason = None, ''
         try:
-            vector = embed_texts([text], timeout=TIMEOUT)[0]
+            vectors = embed_texts(texts, timeout=TIMEOUT)
         except OpenAIError as err:
             reason = type(err).__name__
-        save_log(AiLog.Feature.EMBED, os.getenv('EMBED_MODEL'), start, vector is not None, response=reason)
-        if vector is not None:
-            return vector
+        save_log(AiLog.Feature.EMBED, os.getenv('EMBED_MODEL'), start, vectors is not None, response=reason)
+        if vectors is not None:
+            return vectors
     raise AiError(AiLog.Feature.EMBED)

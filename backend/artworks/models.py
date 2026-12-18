@@ -34,7 +34,8 @@ class Artwork(models.Model):
     mood_description = models.TextField(blank=True)   # 색·빛·구도·분위기 영어 2~3문장 -> 임베딩 문서 뒤에 붙인다
     valence = models.PositiveSmallIntegerField(null=True, blank=True)   # 정서 밝기 1 무겁고 괴로움 ~ 5 밝고 따뜻함
     arousal = models.PositiveSmallIntegerField(null=True, blank=True)   # 긴장도 1 매우 고요함 ~ 5 격렬함
-    is_sensitive = models.BooleanField(default=False)   # 죽음·폭력·상처·고통이 화면 중심 -> 공감 칸에서 뺀다
+    is_sensitive = models.BooleanField(default=False)   # 죽음·폭력·상처·고통이 화면 중심 -> 전시에 걸지 않는다
+    is_nude = models.BooleanField(default=False)   # 성인의 벗은 몸이 화면 중심 -> 전시에 걸지 않는다 (작품 상세·닮은 작품에는 나온다)
     # 축소한 이미지 파일 -> media/artworks/ 에 저장. 수집 뒤 이미지를 따로 내려받으므로 비워 둘 수 있다
     image = models.ImageField(upload_to='artworks/', max_length=200, blank=True)
     source_image_url = models.URLField(max_length=500)   # 원본 이미지 URL (내려받기용, 화면에는 쓰지 않음)

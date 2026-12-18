@@ -257,7 +257,7 @@ class ExhibitionSerializer(serializers.ModelSerializer):
 | 앱 | 모델 (테이블) |
 |---|---|
 | `accounts` | `User` (`AbstractUser` 상속 + `nickname`) |
-| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork` (+ `medium`·`technique`·`tags`, 분위기 정보 `mood_description`·`valence`·`arousal`·`is_sensitive`), `ArtworkEmbedding`. 기법 묶음 정의는 `artworks/techniques.py`, 임베딩 문서는 `artworks/search.py` |
+| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork` (+ `medium`·`technique`·`tags`, 분위기 정보 `mood_description`·`valence`·`arousal`·`is_sensitive`·`is_nude`), `ArtworkEmbedding`. 기법 묶음 정의는 `artworks/techniques.py`, 임베딩 문서는 `artworks/search.py` |
 | `exhibitions` | `Exhibition` (`user` null 허용), `ExhibitionItem`, `Card` (`user` null 허용), `AiLog` |
 | `reflections` | `Reflection` (user, artwork, exhibition null 허용, content 200자), `ReflectionLike` (unique(user, reflection)) |
 | `visits` | `Visit` (회원과 연결하지 않는 익명 관람 신호) |
@@ -567,6 +567,7 @@ npm run dev                         # http://localhost:5173
 ### 확인 방법
 - API는 Django 테스트 `Client`로 요청을 보내 확인한다.
 - 감정 곡선 정렬, 같은 작가 1점 규칙 같은 로직은 pytest + pytest-django로 테스트를 만든다.
+- 테스트는 `backend/`에서 `pytest`로 한 번에 돌린다. `manage.py test`는 함수로 쓴 pytest 테스트를 건너뛴다.
 
 ---
 

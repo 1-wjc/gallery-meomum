@@ -83,7 +83,14 @@ class SearchArtworksTest(TestCase):
         self.add('2', [1, 0], is_sensitive=True)
         self.add('3', [1, 0], is_public_domain=False)
         self.add('4', [1, 0], image='')
+        self.add('5', [1, 0], is_nude=True)
         self.assertEqual(search_artworks([1, 0], valence=3, arousal=2), [shown])
+
+    def test_limits_valence_and_arousal(self):
+        self.add('1', [1, 0], valence=3, arousal=1)
+        self.add('2', [1, 0], valence=5, arousal=4)
+        calm = self.add('3', [0, 1], valence=4, arousal=2)
+        self.assertEqual(search_artworks([1, 0], valence=4, arousal=2, count=None, min_valence=4, max_arousal=2), [calm])
 
     def test_empty_index_is_an_error_and_is_not_remembered(self):
         with self.assertRaises(RuntimeError):

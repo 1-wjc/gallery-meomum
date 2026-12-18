@@ -41,13 +41,14 @@ def normalize(vectors):
 def load_index():
     """검색할 작품의 id·벡터·밝기·긴장도를 DB 에서 읽어 메모리에 둔다"""
     # 첫 검색 때 한 번만 읽는다 -> 임베딩이나 작품을 바꾸면 서버를 다시 켠다 (테스트는 load_index.cache_clear())
-    # 화면에 걸 수 있는 작품만: 퍼블릭 도메인, 이미지 있음, 민감한 장면 아님
+    # 전시에 걸 수 있는 작품만: 퍼블릭 도메인, 이미지 있음, 민감한 장면·누드 아님
     rows = list(
         ArtworkEmbedding.objects
         .filter(
             model=os.getenv('EMBED_MODEL'),
             artwork__is_public_domain=True,
             artwork__is_sensitive=False,
+            artwork__is_nude=False,
             artwork__valence__isnull=False,
             artwork__arousal__isnull=False,
         )
@@ -61,14 +62,15 @@ def load_index():
     return {'ids': ids, 'vectors': normalize(vectors), 'valence': np.array(valence), 'arousal': np.array(arousal)}
 
 
-def search_artworks(vector, valence, arousal, count=CANDIDATE_COUNT):
-    """장면 묘사 벡터와 밝기·긴장도를 받아 어울리는 순서로 작품 목록을 돌려준다"""
+def search_artworks(vector, valence, arousal, count=CANDIDATE_COUNT, min_valence=1, max_arousal=5):
+    """장면 묘사 벡터와 밝기·긴장도를 받아 어울리는 순서로 작품 목록을 돌려준다. count=None 이면 조건에 맞는 작품 전부"""
     index = load_index()
     if index is None:
         load_index.cache_clear()   # 빈 결과를 기억하지 않는다 -> 임베딩을 넣으면 바로 검색된다
         raise RuntimeError('검색할 작품이 없습니다. loaddata, download_images, embed_artworks 를 먼저 실행하세요.')
     scores = index['vectors'] @ normalize(vector)
     scores = scores - MOOD_WEIGHT * (abs(index['valence'] - valence) + abs(index['arousal'] - arousal))
-    ids = [index['ids'][i] for i in np.argsort(scores)[::-1][:count]]
+    allowed = (index['valence'] >= min_valence) & (index['arousal'] <= max_arousal)
+    ids = [index['ids'][i] for i in np.argsort(scores)[::-1] if allowed[i]][:count]
     artworks = Artwork.objects.select_related('artist').in_bulk(ids)
     return [artworks[pk] for pk in ids if pk in artworks]   # in_bulk 는 순서를 지키지 않으므로 다시 세운다
