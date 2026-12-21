@@ -1,6 +1,6 @@
 """serializers.py : 전시·카드를 API 응답(JSON) 모양으로 바꾼다
 
-    ExhibitionSerializer(exhibition).data   -> API 명세 ② 응답
+    ExhibitionSerializer(exhibition).data   -> API 명세 ①② 응답
     CardSerializer(card).data               -> API 명세 ⑤ 응답
 """
 
@@ -28,6 +28,11 @@ class ExhibitionSerializer(serializers.ModelSerializer):
         model = Exhibition
         # user·is_demo·created_at 은 화면에 필요 없고, 누가 만든 전시인지 드러내지 않는다
         fields = ('id', 'title', 'mood_keywords', 'items',)
+
+
+class ExhibitionCreateSerializer(serializers.Serializer):
+    """전시 만들기 요청 {"mood": "마음 한 줄"} 의 형식만 검사한다. 앞뒤 공백을 뺀 1~100자 (F01)"""
+    mood = serializers.CharField(max_length=100)
 
 
 class CardCreateSerializer(serializers.Serializer):

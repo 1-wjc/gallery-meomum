@@ -7,6 +7,8 @@
 
 import os
 import time
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 from openai import OpenAIError
 
@@ -23,13 +25,17 @@ TRIES = 2      # 실패하거나 형식이 틀리면 한 번 더
 PRIVATE_FEATURES = {AiLog.Feature.INTERPRET, AiLog.Feature.SELECT}
 
 
+# collect_logs() 블록 안에서 남긴 로그 id 를 담는 목록. 블록 밖에서는 None -> 모으지 않는다
+_collected_ids = ContextVar('collected_ai_log_ids', default=None)
+
+
 class AiError(Exception):
     """AI 응답을 끝내 받지 못했다 -> 전시 생성 API 가 503 과 시연용 전시로 안내한다"""
 
 
 def save_log(feature, model, start, ok, prompt=None, response='', tokens=None, exhibition=None):
     """AI 호출 1번을 AiLog 에 남긴다"""
-    AiLog.objects.create(
+    log = AiLog.objects.create(
         exhibition=exhibition,
         feature=feature,
         model=model,
@@ -39,6 +45,21 @@ def save_log(feature, model, start, ok, prompt=None, response='', tokens=None, e
         latency_ms=int((time.monotonic() - start) * 1000),
         status=AiLog.Status.SUCCESS if ok else AiLog.Status.FAIL,
     )
+    ids = _collected_ids.get()
+    if ids is not None:
+        ids.append(log.pk)
+
+
+@contextmanager
+def collect_logs():
+    """블록 안에서 남긴 AiLog 의 id 목록을 돌려준다 -> 전시를 저장한 뒤 그 전시에 연결한다"""
+    # 전시는 AI 호출이 모두 끝난 뒤에야 만들어진다. 시각으로 찾으면 같은 때 들어온 다른 요청의 로그가 섞인다 -> 요청마다 따로 모은다
+    ids = []
+    token = _collected_ids.set(ids)
+    try:
+        yield ids
+    finally:
+        _collected_ids.reset(token)
 
 
 def ask_json(feature, prompt, is_valid, to_log, exhibition=None):

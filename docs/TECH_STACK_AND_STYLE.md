@@ -106,8 +106,8 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.AllowAny',   # 뷰마다 필요한 권한을 따로 건다
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '10/min',   # 전시 생성(LLM 9회 호출) 남용 방지
-        'user': '30/min',   # 감상 작성 남용 방지
+        'anon': '10/min',   # 비회원의 전시 생성(LLM 3회)·카드 만들기(LLM 1회) 남용 방지. 같은 IP 기준
+        'user': '30/min',   # 회원의 전시 생성·카드 만들기·감상 작성 남용 방지
         'dj_rest_auth': '60/min',   # 로그인·회원가입 (같은 IP 기준)
     },
 }
@@ -193,15 +193,15 @@ def exhibition_detail(request, exhibition_pk):
 - 저장: `if serializer.is_valid(raise_exception=True):` → `serializer.save()` → `Response(serializer.data, status=status.HTTP_201_CREATED)`.
 - 조회는 `get_object_or_404`.
 - 큐레이션·LLM 호출 같은 긴 로직은 뷰에 쓰지 않고 앱 안의 별도 모듈(`curation.py`, `utils.py`)에 함수로 둔다.
-- 전시 생성 뷰에만 요청 횟수 제한을 건다.
+- LLM을 부르는 뷰(전시 생성, 카드 만들기)에 요청 횟수 제한을 건다. 비회원은 IP, 회원은 회원마다 센다.
 
 ```python
 from rest_framework.decorators import api_view, throttle_classes
-from rest_framework.throttling import AnonRateThrottle
+from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 
 
 @api_view(['POST'])
-@throttle_classes([AnonRateThrottle])
+@throttle_classes([AnonRateThrottle, UserRateThrottle])
 def exhibition_create(request):
     ...
     # 로그인 상태면 회원 기록으로 남긴다 -> 비회원은 user 없이 저장

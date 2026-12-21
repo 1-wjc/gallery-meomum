@@ -7,6 +7,7 @@ from io import StringIO
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.core.management import call_command
 from django.test import TestCase
 from openai import OpenAIError
@@ -24,6 +25,7 @@ class ExhibitionApiTest(TestCase):
 
     def setUp(self):
         self.client = APIClient()
+        cache.clear()   # 요청 횟수 제한 기록은 캐시에 남으므로 테스트마다 비운다
         # 카드 한 줄은 LLM 이 만든다 -> 테스트에서는 GMS 를 부르지 않게 실패시켜 기본 문장(DEFAULT_LINE)이 나오게 한다
         patcher = patch('exhibitions.ai.run_llm', side_effect=OpenAIError('테스트에서는 부르지 않는다'))
         patcher.start()
