@@ -119,7 +119,7 @@ const makeRoomEnvironment = function (maps) {
   return texture
 }
 
-const lightLoading = props.gray ? Promise.resolve(null) : loadLightMaps()
+const lightLoading = props.gray ? Promise.resolve(null) : loadLightMaps(renderer)
 let left = false   // 다 불러오기 전에 화면을 떠났는지
 lightLoading.then(maps => {
   if (left) {

@@ -1,5 +1,5 @@
 <template>
-  <!-- 방 껍데기: 바닥·천장·벽 3면(입구 쪽은 열려 있다), 걸레받이·웨인스코팅, 천장 레일 조명, 벤치 -->
+  <!-- 방 껍데기: 바닥·천장·벽 3면(입구 쪽은 열려 있다), 걸레받이·웨인스코팅, 천장 레일 조명, 벤치, 작품 앞 차단봉 -->
 
   <!-- 바닥: 밝은 오크 헤링본 // => 판자 색 + 노멀(판자 틈) + 거칠기 + 구운 빛 -->
   <!-- 텍스처를 다 받은 뒤에 그린다 // => 재질에 텍스처가 나중에 붙으면 셰이더를 다시 만들어야 해서 처음부터 붙여 둔다 -->
@@ -116,6 +116,12 @@
       />
     </TresMesh>
   </TresGroup>
+
+  <!-- 작품 앞 차단봉과 줄 (pipeline/blender/barrier.py) // => 그림자는 바닥의 구운 빛에 들어 있다. 못 불러오면 없이 보인다 -->
+  <primitive
+    v-if="barrierModel"
+    :object="barrierModel"
+  />
 
   <!-- 벤치: 방 가운데, 양쪽 벽을 함께 볼 수 있게 길게 놓는다 // => '머묾'의 자리 -->
   <TresGroup :position="BENCH.position">
@@ -391,7 +397,21 @@ const benchReady = woodLoading
     benchModel.value = model
   })
 
-Promise.allSettled([surfacesReady, benchReady, ...trimsReady]).then(() => emit('ready'))
+// ------------------------------------------------------------
+// 작품 앞 차단봉 (블렌더)
+// ------------------------------------------------------------
+
+const barrierModel = shallowRef(null)
+// 가는 금속은 어두운 방을 비추면 까맣게만 보인다 // => 액자와 같은 빛을 비춘다
+const metalLight = gray ? {} : { envMap: inject('frameEnvironment', null), envMapIntensity: LIGHTING.frame }
+const barrierReady = loadModel('/models/barrier.glb', {
+  steel: gray ? grayMaterial(GRAYBOX.object) : { ...MATERIALS.steel, ...metalLight },
+  cord: gray ? grayMaterial(GRAYBOX.object) : { ...MATERIALS.cord, ...metalLight },
+}).then(model => {
+  barrierModel.value = model
+})
+
+Promise.allSettled([surfacesReady, benchReady, barrierReady, ...trimsReady]).then(() => emit('ready'))
 
 // ------------------------------------------------------------
 // 걸레받이·천장 띠
@@ -465,6 +485,7 @@ onBeforeUnmount(() => {
   if (wood) textures.push(...Object.values(wood))
   for (const texture of textures) texture.dispose()
   disposeModel(benchModel.value)
+  disposeModel(barrierModel.value)
   for (const model of wallTrimModels) disposeModel(model)   // 복사본은 모양을 함께 쓰므로 원본만 돌려주면 된다
   for (const material of litMaterials) material.dispose()
 })
