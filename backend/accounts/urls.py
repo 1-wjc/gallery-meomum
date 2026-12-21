@@ -13,4 +13,5 @@ urlpatterns = [
     path('login/', LoginView.as_view(throttle_classes=[ScopedRateThrottle])),       # ⑦ -> 200 {"key": 토큰}. 요청 횟수 제한
     path('logout/', LogoutView.as_view(permission_classes=[IsAuthenticated])),      # ⑧ 토큰 폐기. 토큰 없이 부르면 401
     path('user/', views.user_detail),                                               # ⑨ 내 정보 / 탈퇴
+    path('history/', views.history),                                                # ⑩ 마이페이지 날짜별 관람 기록
 ]
