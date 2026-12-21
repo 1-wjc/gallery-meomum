@@ -20,7 +20,7 @@
   <!-- 방 껍데기: 바닥·벽·천장, 걸레받이, 천장 레일 조명, 벤치 -->
   <RoomShell />
 
-  <!-- 작품 액자 5점: 걸리는 순서(position)대로 정해 둔 벽 자리에 건다 -->
+  <!-- 작품 액자 6점: 걸리는 순서(position)대로 정해 둔 벽 자리에 건다 -->
   <ArtworkFrame
     v-for="item in placedItems"
     :key="item.artwork.id"

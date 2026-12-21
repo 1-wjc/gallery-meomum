@@ -89,7 +89,7 @@ UNKNOWN_ARTIST = re.compile(r'^(unknown|anonymous|unidentified)\b', re.IGNORECAS
 def artist_name(obj):
     """작품 상세에서 작가 이름을 꺼낸다. 'Unknown', 'Anonymous' 같은 작가 미상은 빈 문자열로 돌려준다"""
     name = (obj.get('artistDisplayName') or '').strip()
-    # 작가 미상을 한 작가로 묶으면 같은 작가 1점 규칙에 잘못 걸린다
+    # 작가 미상을 한 작가로 묶으면 서로 다른 작가의 작품이 같은 작가로 보인다
     return '' if UNKNOWN_ARTIST.match(name) else name
 
 

@@ -76,10 +76,23 @@ export const MOCK_EXHIBITION = {
         image_url: '/media/artworks/435809.jpg',
       },
     },
+    {
+      position: 6,
+      role: 'calm',
+      commentary: COMMENTARY,
+      artwork: {
+        id: 437658,
+        title: 'Study for "A Sunday on La Grande Jatte"',
+        artist_name: 'Georges Seurat',
+        year: '1884',
+        classification: 'Paintings',
+        image_url: '/media/artworks/437658.jpg',
+      },
+    },
   ],
 }
 
-// 점검용 전시 (id 2): 수집한 1,000점(backend/fixtures/artworks.json) 중 모양이 극단적인 실제 작품 5점
+// 점검용 전시 (id 2): 수집한 1,000점(backend/fixtures/artworks.json) 중 모양이 극단적인 실제 작품 6점
 // => 큐레이션이 이런 작품을 고를 때 액자·캡션·카메라가 버티는지 실제 데이터 연결(4.8) 전에 본다. /exhibitions/2
 // 이미지는 Met 원본을 받아 긴 변 2048px 이하로 줄여 backend/media/artworks/ 에 둔다 (커밋하지 않음)
 export const MOCK_STRESS_EXHIBITION = {
@@ -155,6 +168,20 @@ export const MOCK_STRESS_EXHIBITION = {
         year: 'early 19th century',
         classification: 'Drawings',
         image_url: '/media/artworks/386986.jpg',
+      },
+    },
+    {
+      // 세로로 긴 판화, 2번과 같은 작가 (한 전시에 같은 작가가 함께 걸릴 수 있다)
+      position: 6,
+      role: 'calm',
+      commentary: COMMENTARY,
+      artwork: {
+        id: 337725,
+        title: 'The Round Tower, from "Carceri d\'invenzione" (Imaginary Prisons)',
+        artist_name: 'Giovanni Battista Piranesi',
+        year: 'ca. 1749–50',
+        classification: 'Prints',
+        image_url: '/media/artworks/337725.jpg',
       },
     },
   ],

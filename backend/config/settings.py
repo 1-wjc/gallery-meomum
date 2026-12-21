@@ -150,7 +150,7 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_THROTTLE_RATES': {
         'dj_rest_auth': '60/min',   # 로그인·회원가입: 비밀번호를 마구 넣어 보는 요청을 막는다 (같은 IP 기준)
-        'anon': '10/min',   # 전시 생성(LLM 8회 호출) 남용 방지. 뷰에서 throttle_classes 로 켠다
+        'anon': '10/min',   # 전시 생성(LLM 9회 호출) 남용 방지. 뷰에서 throttle_classes 로 켠다
     },
 }
 
