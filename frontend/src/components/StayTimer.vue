@@ -13,14 +13,12 @@
         :style="{ width: `${progress * 100}%` }"
       />
     </div>
-    <p class="label">
-      <template v-if="isDone">
-        {{ minutes }}분 동안 머물렀어요
-      </template>
-      <template v-else>
-        {{ remainingText }} 남음
-      </template>
-    </p>
+    <div class="label">
+      <span v-if="isDone">{{ minutes }}분 동안 머물렀어요</span>
+      <span v-else>{{ remainingText }} 남음</span>
+      <!-- 같은 줄 오른쪽 자리 (관람자 수) // => 줄이 늘지 않아 숫자가 늦게 떠도 패널 높이가 그대로다 -->
+      <slot />
+    </div>
   </div>
 </template>
 
@@ -93,7 +91,10 @@ onBeforeUnmount(() => {
 }
 
 .label {
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
   font-size: 13px;
   color: var(--color-sub);
   font-variant-numeric: tabular-nums;   /* 숫자 폭을 같게 // => 초가 바뀔 때 글자가 흔들리지 않게 */
