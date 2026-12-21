@@ -87,8 +87,10 @@
 
 <script setup>
 import { computed, inject, onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
+import { useTres } from '@tresjs/core'
 import { ExtrudeGeometry, Path, Shape, SRGBColorSpace, TextureLoader } from 'three'
 import { buildFrame, disposeFrame, fitScale, loadFrame } from '@/components/gallery/frames'
+import { fitImage } from '@/components/gallery/quality'
 import { WALL_GAP } from '@/components/gallery/room'
 import { LABEL_SIZE, makeLabel, makeSoftShadow } from '@/components/gallery/textures'
 import { frameFor, GRAYBOX, grayMaterial, LIGHTING, MATERIALS, PALETTE, PAPER_FRAME_SCALE } from '@/look'
@@ -124,6 +126,8 @@ const props = defineProps({
   rotation: Array,     // [x, y, z] 벽을 따라 돌린 각도 (라디안)
 })
 const emit = defineEmits(['select', 'loaded'])
+
+const { renderer } = useTres()
 
 // 분류에 맞는 액자 (유화·소묘·판화·사진)
 const style = computed(() => frameFor(props.artwork.classification))
@@ -260,8 +264,10 @@ onMounted(async () => {
     if (!left) emit('loaded', null)   // 못 받은 작품을 기다리지 않게 알린다
     return
   }
+  image.image = fitImage(image.image)   // 기기 화면에 맞는 크기로
   image.colorSpace = SRGBColorSpace   // 사진 색이 바래 보이지 않게 한다
   if (model) Object.assign(model.material, frameLight)
+  renderer.initTexture(image)   // 뼈대가 보이는 동안 미리 올린다 // => 화면 밖에 걸린 작품으로 처음 갈 때 멈칫하지 않게
   frame.value = model
   texture.value = image
   // 테두리까지 포함한 액자 크기를 부모에게 알린다 // => 카메라가 액자 전체가 화면에 들어오는 거리를 계산한다

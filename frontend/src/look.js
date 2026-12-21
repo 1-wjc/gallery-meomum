@@ -29,6 +29,7 @@ export const PALETTE = {
 
   // 리퀴드 글래스 (입장 화면, GlassPanel.vue)
   glassFill: 'rgba(255, 255, 255, 0.14)',     // 유리 판 색 // => 진할수록 글자가 잘 읽히고, 옅을수록 뒤가 잘 비친다
+  glassSolid: 'rgba(226, 214, 197, 0.93)',    // 느린 기기의 유리 판 // => 흐림 없이도 글자가 읽히게, 비치던 벽 색으로
   glassInner: 'rgba(255, 255, 255, 0.28)',    // 유리 위의 입력창·감정 카드
   glassText: '#3a3a3d',                       // 유리 위의 보조 글자 // => sub 는 비치는 색 위에서 흐려 보인다
   glassLine: 'rgba(0, 0, 0, 0.14)',           // 유리 위의 가는 선
@@ -189,6 +190,7 @@ const CSS_VARIABLES = {
   '--color-sub': PALETTE.sub,
   '--color-line': PALETTE.line,
   '--glass-fill': PALETTE.glassFill,
+  '--glass-solid': PALETTE.glassSolid,
   '--glass-inner': PALETTE.glassInner,
   '--glass-text': PALETTE.glassText,
   '--glass-line': PALETTE.glassLine,
