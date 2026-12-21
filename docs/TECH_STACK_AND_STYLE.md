@@ -210,6 +210,7 @@ def exhibition_create(request):
     user = request.user if request.user.is_authenticated else None
 ```
 
+- 목록(GET)과 쓰기(POST)를 한 뷰에서 받으면 쓰기만 센다 (`reflections/views.py`의 `WriteRateThrottle`). 그냥 걸면 목록 조회까지 세어져, 여러 명이 같은 IP로 읽을 때 막힌다.
 - 인증이 필요한 뷰는 `@permission_classes`로 막는다. 목록은 누구나, 작성은 회원만인 뷰는 `IsAuthenticatedOrReadOnly`.
 - 본인만 고칠 수 있는 자원(감상 수정·삭제)은 뷰 안에서 작성자를 확인하고 아니면 `403`을 돌려준다.
 
@@ -276,6 +277,7 @@ class ExhibitionSerializer(serializers.ModelSerializer):
 
 - 컬럼 전체는 [PROJECT_PLAN.md](PROJECT_PLAN.md) 4-2 ERD를 따른다.
 - 목록용 `XxxListSerializer`(필드 튜플)와 상세용 `XxxSerializer`(`'__all__'`)를 짝으로 만든다.
+- 작품 이미지 주소는 `artworks/serializers.py`의 `public_image_url(artwork)`로 만든다. 퍼블릭 도메인이 아니거나 내려받지 않은 이미지는 빈 문자열이 된다 (NF02).
 - 클래스 사이는 빈 줄 2개.
 - 초기 데이터와 시연용 전시는 `fixtures/*.json` + `python manage.py loaddata`로 넣는다.
 
@@ -483,7 +485,11 @@ axios({
 })
 ```
 
-- 로그인이 필요한 화면(`MyPageView`)은 라우터 `beforeEach`에서 `isLogin`을 확인해 로그인 화면으로 보낸다.
+- 인증 헤더는 `accountStore.authHeaders`를 쓴다 (비회원이면 빈 객체). 로그인해도 되고 안 해도 되는 요청(전시·카드 만들기)에도 그대로 붙인다.
+- 다른 스토어를 쓰는 스토어는 `useXxxStore()`를 함수 안에서 부른다. 두 스토어가 서로를 만들 때(setup) 부르면 한쪽이 덜 만들어진 채로 넘어온다.
+- `401` 응답은 `main.js`의 axios 응답 처리기가 받아 저장한 토큰을 지운다. 화면마다 따로 처리하지 않는다.
+- 로그인이 필요한 화면(`MyPageView`)은 라우트에 `meta: { requiresAuth: true }`를 달고, 라우터 `beforeEach`에서 `isLogin`을 확인해 로그인 화면으로 보낸다.
+- 비밀번호가 들어간 요청은 실패해도 에러를 `console.log`로 찍지 않는다.
 
 ### 6-3. 컴포넌트
 

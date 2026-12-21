@@ -1,0 +1,1410 @@
+[
+  {
+    "model": "accounts.user",
+    "fields": {
+      "password": "!sample-account-cannot-log-in",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "sample01",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-14T09:00:00+09:00",
+      "nickname": "달빛산책",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "fields": {
+      "password": "!sample-account-cannot-log-in",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "sample02",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-14T12:00:00+09:00",
+      "nickname": "느린걸음",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "fields": {
+      "password": "!sample-account-cannot-log-in",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "sample03",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-14T15:00:00+09:00",
+      "nickname": "창가자리",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "fields": {
+      "password": "!sample-account-cannot-log-in",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "sample04",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-14T18:00:00+09:00",
+      "nickname": "보리차",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "fields": {
+      "password": "!sample-account-cannot-log-in",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "sample05",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-14T21:00:00+09:00",
+      "nickname": "새벽네시",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "fields": {
+      "password": "!sample-account-cannot-log-in",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "sample06",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-15T00:00:00+09:00",
+      "nickname": "고요한오후",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 1,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "artwork": 1337,
+      "exhibition": null,
+      "content": "구름이 밀밭보다 더 바쁘게 움직이는 것 같다. 한참 올려다봤다.",
+      "created_at": "2026-12-15T16:39:00+09:00",
+      "updated_at": "2026-12-15T16:39:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 2,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "artwork": 1337,
+      "exhibition": null,
+      "content": "사이프러스만 혼자 까맣게 서 있는 게 자꾸 눈에 걸린다.",
+      "created_at": "2026-12-21T07:45:00+09:00",
+      "updated_at": "2026-12-21T07:45:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 3,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "artwork": 1337,
+      "exhibition": null,
+      "content": "바람 부는 날 창문을 열어 둔 기분.",
+      "created_at": "2026-12-15T11:52:00+09:00",
+      "updated_at": "2026-12-15T11:52:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 4,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "artwork": 1335,
+      "exhibition": null,
+      "content": "꽃이 한쪽으로 쏟아질 것 같은데 이상하게 편안하다.",
+      "created_at": "2026-12-19T23:09:00+09:00",
+      "updated_at": "2026-12-19T23:09:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 5,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "artwork": 1335,
+      "exhibition": null,
+      "content": "배경이 이렇게 조용할 수 있구나.",
+      "created_at": "2026-12-16T03:54:00+09:00",
+      "updated_at": "2026-12-16T03:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 6,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "artwork": 1389,
+      "exhibition": null,
+      "content": "창으로 들어오는 빛만 보고 있어도 시간이 간다.",
+      "created_at": "2026-12-15T22:12:00+09:00",
+      "updated_at": "2026-12-15T22:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 7,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "artwork": 1389,
+      "exhibition": null,
+      "content": "아침에 창문 여는 소리가 들리는 것 같다.",
+      "created_at": "2026-12-16T08:47:00+09:00",
+      "updated_at": "2026-12-16T08:47:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 8,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "artwork": 1389,
+      "exhibition": null,
+      "content": "아무 일도 일어나지 않는 그림이라서 좋다.",
+      "created_at": "2026-12-15T06:06:00+09:00",
+      "updated_at": "2026-12-15T06:06:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 9,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "artwork": 1512,
+      "exhibition": null,
+      "content": "파도 끝이 손가락처럼 생겼다. 무서운데 계속 보게 된다.",
+      "created_at": "2026-12-20T15:14:00+09:00",
+      "updated_at": "2026-12-20T15:14:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 10,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "artwork": 1512,
+      "exhibition": null,
+      "content": "저 멀리 산은 꿈쩍도 안 한다. 오늘 내 하루 같아서 웃었다.",
+      "created_at": "2026-12-17T06:43:00+09:00",
+      "updated_at": "2026-12-17T06:43:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 11,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "artwork": 1512,
+      "exhibition": null,
+      "content": "배에 탄 사람들이 다 몸을 숙이고 있다는 걸 오늘 처음 봤다.",
+      "created_at": "2026-12-19T12:17:00+09:00",
+      "updated_at": "2026-12-19T12:17:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 12,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "artwork": 1395,
+      "exhibition": null,
+      "content": "둘이서 아무 말 없이 달을 보는 사이. 부럽다.",
+      "created_at": "2026-12-16T20:01:00+09:00",
+      "updated_at": "2026-12-16T20:01:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 13,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "artwork": 1395,
+      "exhibition": null,
+      "content": "퇴근길에 달 한번 올려다봐야겠다.",
+      "created_at": "2026-12-16T14:03:00+09:00",
+      "updated_at": "2026-12-16T14:03:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 14,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "artwork": 1316,
+      "exhibition": null,
+      "content": "사과가 굴러떨어질 것 같은데 안 떨어진다.",
+      "created_at": "2026-12-21T01:42:00+09:00",
+      "updated_at": "2026-12-21T01:42:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 15,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "artwork": 1316,
+      "exhibition": null,
+      "content": "식탁 위가 이렇게 오래 볼 일인가 싶었는데 오래 봤다.",
+      "created_at": "2026-12-17T23:02:00+09:00",
+      "updated_at": "2026-12-17T23:02:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 16,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "artwork": 1452,
+      "exhibition": null,
+      "content": "물인지 하늘인지 모르겠는 그 경계가 좋다.",
+      "created_at": "2026-12-18T20:27:00+09:00",
+      "updated_at": "2026-12-18T20:27:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 17,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "artwork": 1452,
+      "exhibition": null,
+      "content": "새벽 공기가 차가울 것 같은 색.",
+      "created_at": "2026-12-18T14:54:00+09:00",
+      "updated_at": "2026-12-18T14:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 18,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "artwork": 1307,
+      "exhibition": null,
+      "content": "나무 아래서 자는 사람이 제일 부럽다.",
+      "created_at": "2026-12-19T01:12:00+09:00",
+      "updated_at": "2026-12-19T01:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 19,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "artwork": 1307,
+      "exhibition": null,
+      "content": "일하다 먹는 점심이 제일 맛있지.",
+      "created_at": "2026-12-19T18:10:00+09:00",
+      "updated_at": "2026-12-19T18:10:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 20,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "artwork": 1307,
+      "exhibition": null,
+      "content": "멀리까지 다 보여서 숨이 트인다.",
+      "created_at": "2026-12-20T10:13:00+09:00",
+      "updated_at": "2026-12-20T10:13:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 21,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "artwork": 1399,
+      "exhibition": null,
+      "content": "연습이 끝나길 기다리는 뒷모습들에 더 눈이 간다.",
+      "created_at": "2026-12-17T01:24:00+09:00",
+      "updated_at": "2026-12-17T01:24:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 22,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "artwork": 1399,
+      "exhibition": null,
+      "content": "다들 딴짓하는 게 우리 교실 같다.",
+      "created_at": "2026-12-18T03:56:00+09:00",
+      "updated_at": "2026-12-18T03:56:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 23,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "artwork": 1605,
+      "exhibition": null,
+      "content": "둘이 같은 악보를 보는 그 거리가 따뜻하다.",
+      "created_at": "2026-12-19T06:51:00+09:00",
+      "updated_at": "2026-12-19T06:51:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 24,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "artwork": 1369,
+      "exhibition": null,
+      "content": "눈을 피하지 않는 얼굴. 나도 가만히 마주 봤다.",
+      "created_at": "2026-12-17T12:04:00+09:00",
+      "updated_at": "2026-12-17T12:04:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 25,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "artwork": 1369,
+      "exhibition": null,
+      "content": "나이 든 얼굴을 숨기지 않고 그린 게 멋있다.",
+      "created_at": "2026-12-17T16:57:00+09:00",
+      "updated_at": "2026-12-17T16:57:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 26,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "artwork": 1354,
+      "exhibition": null,
+      "content": "물빛이 다 했다. 여름이 그립다.",
+      "created_at": "2026-12-20T04:54:00+09:00",
+      "updated_at": "2026-12-20T04:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 27,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "artwork": 1446,
+      "exhibition": null,
+      "content": "선 몇 개로 집이 서 있다. 덜어 낸다는 게 이런 건가.",
+      "created_at": "2026-12-20T20:31:00+09:00",
+      "updated_at": "2026-12-20T20:31:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 28,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "artwork": 1363,
+      "exhibition": null,
+      "content": "저 길 따라 천천히 걸어 내려가고 싶다.",
+      "created_at": "2026-12-18T09:26:00+09:00",
+      "updated_at": "2026-12-18T09:26:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 29,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "artwork": 1363,
+      "exhibition": null,
+      "content": "초록이 이렇게 여러 가지인 줄 몰랐다.",
+      "created_at": "2026-12-14T19:38:00+09:00",
+      "updated_at": "2026-12-14T19:38:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflection",
+    "pk": 30,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "artwork": 1363,
+      "exhibition": null,
+      "content": "멀리 보이는 집들까지 걸어가면 얼마나 걸릴까.",
+      "created_at": "2026-12-15T00:49:00+09:00",
+      "updated_at": "2026-12-15T00:49:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 1,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 1,
+      "created_at": "2026-12-15T18:39:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 2,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 2,
+      "created_at": "2026-12-21T09:45:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 3,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 3,
+      "created_at": "2026-12-15T13:52:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 4,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 3,
+      "created_at": "2026-12-15T18:52:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 5,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 5,
+      "created_at": "2026-12-16T05:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 6,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 6,
+      "created_at": "2026-12-16T00:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 7,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 6,
+      "created_at": "2026-12-16T05:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 8,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 6,
+      "created_at": "2026-12-16T10:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 9,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 6,
+      "created_at": "2026-12-16T15:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 10,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 7,
+      "created_at": "2026-12-16T10:47:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 11,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 7,
+      "created_at": "2026-12-16T15:47:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 12,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 7,
+      "created_at": "2026-12-16T20:47:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 13,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 7,
+      "created_at": "2026-12-17T01:47:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 14,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 7,
+      "created_at": "2026-12-17T06:47:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 15,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 8,
+      "created_at": "2026-12-15T08:06:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 16,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 8,
+      "created_at": "2026-12-15T13:06:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 17,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 9,
+      "created_at": "2026-12-20T17:14:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 18,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 9,
+      "created_at": "2026-12-20T22:14:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 19,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 9,
+      "created_at": "2026-12-21T03:14:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 20,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 9,
+      "created_at": "2026-12-21T08:14:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 21,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 9,
+      "created_at": "2026-12-21T13:14:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 22,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 10,
+      "created_at": "2026-12-17T08:43:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 23,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 11,
+      "created_at": "2026-12-19T14:17:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 24,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 11,
+      "created_at": "2026-12-19T19:17:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 25,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 11,
+      "created_at": "2026-12-20T00:17:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 26,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 11,
+      "created_at": "2026-12-20T05:17:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 27,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 12,
+      "created_at": "2026-12-16T22:01:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 28,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 12,
+      "created_at": "2026-12-17T03:01:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 29,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 13,
+      "created_at": "2026-12-16T16:03:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 30,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 13,
+      "created_at": "2026-12-16T21:03:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 31,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 14,
+      "created_at": "2026-12-21T03:42:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 32,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 14,
+      "created_at": "2026-12-21T08:42:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 33,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 15,
+      "created_at": "2026-12-18T01:02:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 34,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 15,
+      "created_at": "2026-12-18T06:02:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 35,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 15,
+      "created_at": "2026-12-18T11:02:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 36,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 16,
+      "created_at": "2026-12-18T22:27:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 37,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 16,
+      "created_at": "2026-12-19T03:27:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 38,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 16,
+      "created_at": "2026-12-19T08:27:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 39,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 16,
+      "created_at": "2026-12-19T13:27:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 40,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 17,
+      "created_at": "2026-12-18T16:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 41,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 17,
+      "created_at": "2026-12-18T21:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 42,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 17,
+      "created_at": "2026-12-19T02:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 43,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 17,
+      "created_at": "2026-12-19T07:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 44,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 18,
+      "created_at": "2026-12-19T03:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 45,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 18,
+      "created_at": "2026-12-19T08:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 46,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 18,
+      "created_at": "2026-12-19T13:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 47,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 18,
+      "created_at": "2026-12-19T18:12:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 48,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 19,
+      "created_at": "2026-12-19T20:10:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 49,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 19,
+      "created_at": "2026-12-20T01:10:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 50,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 19,
+      "created_at": "2026-12-20T06:10:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 51,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 19,
+      "created_at": "2026-12-20T11:10:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 52,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 19,
+      "created_at": "2026-12-20T16:10:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 53,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 20,
+      "created_at": "2026-12-20T12:13:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 54,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 21,
+      "created_at": "2026-12-17T03:24:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 55,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 21,
+      "created_at": "2026-12-17T08:24:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 56,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 21,
+      "created_at": "2026-12-17T13:24:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 57,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 21,
+      "created_at": "2026-12-17T18:24:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 58,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 22,
+      "created_at": "2026-12-18T05:56:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 59,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 22,
+      "created_at": "2026-12-18T10:56:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 60,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 23,
+      "created_at": "2026-12-19T08:51:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 61,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 23,
+      "created_at": "2026-12-19T13:51:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 62,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 25,
+      "created_at": "2026-12-17T18:57:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 63,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 25,
+      "created_at": "2026-12-17T23:57:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 64,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 25,
+      "created_at": "2026-12-18T04:57:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 65,
+    "fields": {
+      "user": [
+        "sample03"
+      ],
+      "reflection": 26,
+      "created_at": "2026-12-20T06:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 66,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 26,
+      "created_at": "2026-12-20T11:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 67,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 26,
+      "created_at": "2026-12-20T16:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 68,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 26,
+      "created_at": "2026-12-20T21:54:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 69,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 27,
+      "created_at": "2026-12-20T22:31:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 70,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 27,
+      "created_at": "2026-12-21T03:31:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 71,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 27,
+      "created_at": "2026-12-21T08:31:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 72,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 28,
+      "created_at": "2026-12-18T11:26:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 73,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 29,
+      "created_at": "2026-12-14T21:38:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 74,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 29,
+      "created_at": "2026-12-15T02:38:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 75,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 29,
+      "created_at": "2026-12-15T07:38:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 76,
+    "fields": {
+      "user": [
+        "sample05"
+      ],
+      "reflection": 29,
+      "created_at": "2026-12-15T12:38:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 77,
+    "fields": {
+      "user": [
+        "sample06"
+      ],
+      "reflection": 29,
+      "created_at": "2026-12-15T17:38:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 78,
+    "fields": {
+      "user": [
+        "sample01"
+      ],
+      "reflection": 30,
+      "created_at": "2026-12-15T02:49:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 79,
+    "fields": {
+      "user": [
+        "sample02"
+      ],
+      "reflection": 30,
+      "created_at": "2026-12-15T07:49:00+09:00"
+    }
+  },
+  {
+    "model": "reflections.reflectionlike",
+    "pk": 80,
+    "fields": {
+      "user": [
+        "sample04"
+      ],
+      "reflection": 30,
+      "created_at": "2026-12-15T12:49:00+09:00"
+    }
+  }
+]
