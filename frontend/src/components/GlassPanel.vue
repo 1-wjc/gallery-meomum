@@ -173,6 +173,16 @@ onBeforeUnmount(() => {
   height: 0;
 }
 
+/* 느린 기기(gallery/quality.js 가 재서 정한다)에서는 흐림 없이 반투명한 판으로 */
+html.slow-device .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.slow-device .glass:not(.plain) {
+  background: var(--glass-solid);
+}
+
 /* 기기에서 투명도 줄이기를 켰으면 거의 불투명한 흰 판으로 */
 @media (prefers-reduced-transparency: reduce) {
   .glass,

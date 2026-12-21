@@ -43,10 +43,11 @@
 <script setup>
 import { computed, onBeforeUnmount, provide, ref, shallowRef } from 'vue'
 import { useLoop, useTres } from '@tresjs/core'
-import { MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, PMREMGenerator, Scene, Vector3 } from 'three'
+import { MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, PMREMGenerator, Scene, Vector2, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import ArtworkFrame from '@/components/gallery/ArtworkFrame.vue'
 import { assignFrames } from '@/components/gallery/frames'
+import { fullRatio, makeSpeedWatch, movingScale } from '@/components/gallery/quality'
 import RoomShell from '@/components/gallery/RoomShell.vue'
 import { ART_HEIGHT, BASE_FOV, fovForAspect, HOME_POSITION, ROOM, WALL_SLOTS } from '@/components/gallery/room'
 import { loadLightMaps } from '@/components/gallery/textures'
@@ -82,7 +83,7 @@ provide('grayLook', props.gray)
 // 빛: 구운 빛 이미지 + 환경맵 2장 (방에 비치는 것, 액자를 밝히는 것)
 // ------------------------------------------------------------
 
-const { renderer, scene } = useTres()
+const { renderer, scene, invalidate } = useTres()
 // three.js 에 들어 있는 '하얀 방' 장면을 한 번만 구워 텍스처로 만든다 // => 사진 파일(HDR)을 받지 않아도 된다
 const pmrem = new PMREMGenerator(renderer)
 const roomEnvironment = new RoomEnvironment()
@@ -134,6 +135,7 @@ lightLoading.then(maps => {
     scene.value.environmentIntensity = LIGHTING.environment
   }
   lightMaps.value = maps
+  invalidate()
 })
 
 onBeforeUnmount(() => {
@@ -172,10 +174,10 @@ const saveFrameSize = function (item, size) {
 const targetPosition = new Vector3(...HOME_POSITION)
 const targetLook = new Vector3(...HOME_LOOK)
 const currentLook = new Vector3(...HOME_LOOK)
-// 매 프레임 새로 만들지 않고 다시 쓴다
-const normal = new Vector3()             // 벽에서 방 안쪽 방향
-const screenRight = new Vector3()        // 작품을 바라볼 때 화면 오른쪽 방향
-const WORLD_UP = new Vector3(0, 1, 0)
+// 화면을 오른쪽·아래로 미는 비율 (화면 크기 기준) // => 작품이 패널이 가리지 않은 왼쪽·위쪽에 보인다
+const targetShift = new Vector2()
+const currentShift = new Vector2()
+const normal = new Vector3()             // 벽에서 방 안쪽 방향 // => 매 프레임 새로 만들지 않고 다시 쓴다
 
 // 지금 보는 작품에 맞춰 카메라가 갈 곳과 바라볼 곳을 정한다
 const updateTarget = function (camera) {
@@ -183,6 +185,7 @@ const updateTarget = function (camera) {
   if (!item) {
     targetPosition.set(...HOME_POSITION)
     targetLook.set(...HOME_LOOK)
+    targetShift.set(0, 0)
     return
   }
   // 패널이 가리지 않은 부분의 비율
@@ -197,41 +200,78 @@ const updateTarget = function (camera) {
   const byWidth = frame.width / 2 / (tanHalf * camera.aspect * FOCUS_FILL * openWidth)
   const distance = MathUtils.clamp(Math.max(byHeight, byWidth), FOCUS_MIN, FOCUS_MAX)
 
-  // 그 거리에서 화면에 보이는 크기(3D 단위)
-  const viewHeight = 2 * distance * tanHalf
-  const viewWidth = viewHeight * camera.aspect
-
-  // 카메라와 바라보는 점을 함께 오른쪽·아래로 옮긴다 (고개는 돌리지 않는다)
-  // => 작품이 화면 왼쪽·위쪽, 즉 패널이 가리지 않은 곳의 가운데에 보인다
+  // 카메라는 작품 정면, 눈높이에 그대로 두고 화면만 민다
+  // => 카메라를 내리면 휴대폰에서는 벤치보다 낮아져 벤치가 작품을 가린다
   normal.set(...item.slot.normal)
-  screenRight.crossVectors(WORLD_UP, normal)   // 벽을 바라볼 때의 오른쪽 = 위 × 안쪽 (안쪽 벽이면 +x)
   targetLook.set(...item.slot.position)
-  targetLook.addScaledVector(screenRight, viewWidth * right / 2)
-  targetLook.y -= viewHeight * bottom / 2
   targetPosition.copy(targetLook).addScaledVector(normal, distance)
+  targetShift.set(right / 2, bottom / 2)
+}
+
+// 렌즈만 옮기듯 화면을 민다. 방향은 그대로라 벽과 액자가 기울어지지 않는다
+const applyShift = function (camera) {
+  const { aspect } = camera
+  camera.setViewOffset(aspect, 1, currentShift.x * aspect, currentShift.y, aspect, 1)
 }
 
 const { onBeforeRender } = useLoop()
 
+const SETTLED = 0.001   // 갈 곳까지 이만큼(m) 남으면 다 온 것으로 본다
+const speed = makeSpeedWatch()
+let wasMoving = false
+let lastAspect = 0
+let hasLooked = false   // 처음 한 번은 움직이지 않아도 바라보는 방향을 정한다
+
+// 그리는 해상도를 바꾼다 // => 바꾸면 화면이 지워지므로 반드시 바로 뒤에 다시 그린다 (invalidate)
+const setScale = function (scale) {
+  const ratio = fullRatio() * scale
+  if (Math.abs(renderer.getPixelRatio() - ratio) > 0.01) renderer.setPixelRatio(ratio)
+}
+
+// 매 프레임 불리지만, invalidate 를 부른 때만 실제로 그린다 (GalleryCanvas 의 on-demand)
 onBeforeRender(({ delta }) => {
   const camera = cameraRef.value
   if (!camera) return
 
-  // 창 크기가 바뀌면 시야각을 다시 맞춘다
+  // 창 크기가 바뀌면 시야각과 화면을 민 정도를 다시 맞춘다
   const fov = fovForAspect(camera.aspect)
-  if (Math.abs(camera.fov - fov) > 0.01) {
+  if (Math.abs(camera.fov - fov) > 0.01 || Math.abs(camera.aspect - lastAspect) > 0.001) {
     camera.fov = fov
-    camera.updateProjectionMatrix()
+    lastAspect = camera.aspect
+    applyShift(camera)
+    invalidate()
   }
 
   // 매 프레임 목표를 다시 계산한다 // => 창 크기가 바뀌거나 액자 크기가 늦게 와도 바로 반영된다
   updateTarget(camera)
+  const isMoving = camera.position.distanceTo(targetPosition) > SETTLED
+    || currentLook.distanceTo(targetLook) > SETTLED
+    || currentShift.distanceTo(targetShift) > SETTLED
 
-  // 프레임 간격(delta)을 반영해 기기 속도와 상관없이 같은 빠르기로 움직인다
-  const t = 1 - Math.exp(-delta * CAMERA_SPEED)
-  camera.position.lerp(targetPosition, t)
-  currentLook.lerp(targetLook, t)
+  if (isMoving) {
+    // 느린 기기에서는 움직이는 동안만 해상도를 낮춘다
+    if (wasMoving) speed.add(delta)
+    else speed.reset()
+    setScale(movingScale())
+    // 프레임 간격(delta)을 반영해 기기 속도와 상관없이 같은 빠르기로 움직인다
+    const t = 1 - Math.exp(-delta * CAMERA_SPEED)
+    camera.position.lerp(targetPosition, t)
+    currentLook.lerp(targetLook, t)
+    currentShift.lerp(targetShift, t)
+  } else if (wasMoving || !hasLooked) {
+    // 다 왔으면 원래 해상도로 선명하게 한 번 그리고 쉰다
+    setScale(1)
+    camera.position.copy(targetPosition)
+    currentLook.copy(targetLook)
+    currentShift.copy(targetShift)
+    hasLooked = true
+  } else {
+    return
+  }
+  wasMoving = isMoving
   camera.lookAt(currentLook)
+  applyShift(camera)
+  invalidate()
 })
 </script>
 
