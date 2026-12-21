@@ -37,6 +37,7 @@
         :item="focusedItem"
         :index="focusedIndex"
         :total="orderedItems.length"
+        :exhibition-id="exhibition.id"
         @close="goHome"
       />
     </Transition>
