@@ -42,6 +42,7 @@ gallery-meomum/
 │   ├── .env.example          # VITE_API_URL 예시 (.env.local은 커밋하지 않음)
 │   └── src/
 │       ├── look.js           # 룩 기준표: 색·글꼴·빛·재질 (2D·카드·3D 공통)
+│       ├── format.js         # 화면에 보이는 글자 만들기 (날짜, 작가 · 연도)
 │       ├── api/              # 백엔드 호출
 │       ├── components/       # 화면 조각 (3D는 components/gallery/)
 │       ├── stores/           # Pinia
@@ -450,6 +451,7 @@ export const useExhibitionStore = defineStore('exhibition', () => {
   - Vite `.env`의 `VITE_` 값은 브라우저에 그대로 노출된다. 비밀값(API 키)은 프론트에 두지 않는다.
 - 파일 첫 줄에 `// stores/파일명.js` 주석.
 - 스토어 이름은 `useXxxStore`, 정의는 `defineStore('xxx', () => { ... })`.
+- 목록처럼 화면마다 따로 갖는 값은 스토어에 담지 않고, 스토어 함수가 Promise로 돌려준 것을 화면이 `ref`에 둔다 (`stores/reflections.js`, `stores/artworks.js`).
 - `persist: true`는 새로고침 뒤에도 남아야 하는 값(로그인 토큰, 현재 전시 id 등)에만 쓴다. 마음 입력 원문은 persist하지 않는다.
 - axios는 `axios({ method, url, data })` + `.then().catch()` 형태.
 - 로그인 토큰은 `stores/accounts.js`에 두고, 인증이 필요한 요청에는 헤더를 붙인다.
