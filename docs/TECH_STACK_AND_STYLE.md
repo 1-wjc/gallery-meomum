@@ -484,7 +484,11 @@ axios({
 })
 ```
 
-- 로그인이 필요한 화면(`MyPageView`)은 라우터 `beforeEach`에서 `isLogin`을 확인해 로그인 화면으로 보낸다.
+- 인증 헤더는 `accountStore.authHeaders`를 쓴다 (비회원이면 빈 객체). 로그인해도 되고 안 해도 되는 요청(전시·카드 만들기)에도 그대로 붙인다.
+- 다른 스토어를 쓰는 스토어는 `useXxxStore()`를 함수 안에서 부른다. 두 스토어가 서로를 만들 때(setup) 부르면 한쪽이 덜 만들어진 채로 넘어온다.
+- `401` 응답은 `main.js`의 axios 응답 처리기가 받아 저장한 토큰을 지운다. 화면마다 따로 처리하지 않는다.
+- 로그인이 필요한 화면(`MyPageView`)은 라우트에 `meta: { requiresAuth: true }`를 달고, 라우터 `beforeEach`에서 `isLogin`을 확인해 로그인 화면으로 보낸다.
+- 비밀번호가 들어간 요청은 실패해도 에러를 `console.log`로 찍지 않는다.
 
 ### 6-3. 컴포넌트
 
