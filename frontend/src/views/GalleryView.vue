@@ -1,5 +1,11 @@
 <template>
+  <ExhibitionNotice
+    v-if="!exhibition"
+    :error="store.loadError"
+    @retry="loadExhibition"
+  />
   <main
+    v-else
     class="gallery"
     :style="{ '--covered-right': `${coveredPx.right}px`, '--covered-bottom': `${coveredPx.bottom}px` }"
   >
@@ -76,8 +82,8 @@ import { NoToneMapping } from 'three'
 import { GRAYBOX, PALETTE } from '@/look'
 import GalleryRoom from '@/components/gallery/GalleryRoom.vue'
 import ArtworkPanel from '@/components/ArtworkPanel.vue'
+import ExhibitionNotice from '@/components/ExhibitionNotice.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
-import { mockExhibitionById } from '@/mocks/exhibition'
 
 const WIDE_SCREEN = '(min-width: 768px)'   // 이 폭부터 패널을 오른쪽에, 좁으면 아래에 둔다 (CSS 와 같은 값)
 
@@ -85,8 +91,15 @@ const route = useRoute()
 const router = useRouter()
 const store = useExhibitionStore()
 
-// 임시 데이터: API 명세 ②와 같은 모양의 전시 // => 백엔드 연동(4.8) 때 store.exhibition 으로 바꾼다
-const exhibition = mockExhibitionById(route.params.id)
+// 지금 주소의 전시 (API 명세 ②). 아직 못 불러왔으면 null // => 스토어에 남은 다른 전시를 보여 주지 않게 id 를 확인한다
+const exhibition = computed(() => {
+  const stored = store.exhibition
+  return stored && stored.id === Number(route.params.id) ? stored : null
+})
+
+const loadExhibition = function () {
+  store.getExhibition(route.params.id)
+}
 
 // 회색 모드: 주소에 ?look=gray 를 붙이면 재질·색을 끄고 구도만 본다 (점검용) // => 바꾸면 새로고침해야 반영된다
 const grayLook = route.query.look === 'gray'
@@ -103,7 +116,8 @@ watch(focusedId, id => {
 
 // 걸린 순서(position)대로 정렬한 작품 목록 // => 이전·다음 이동의 기준
 const orderedItems = computed(() => {
-  return [...exhibition.items].sort((a, b) => a.position - b.position)
+  if (!exhibition.value) return []
+  return [...exhibition.value.items].sort((a, b) => a.position - b.position)
 })
 
 // 지금 보는 작품이 몇 번째인지. 전체 보기면 -1
@@ -176,6 +190,7 @@ watch(panelRef, panel => {
 }, { flush: 'post' })
 
 onMounted(() => {
+  loadExhibition()
   window.addEventListener('keydown', handleKeydown)
   window.addEventListener('resize', measureCovered)
   observer = new ResizeObserver(measureCovered)

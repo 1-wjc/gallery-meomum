@@ -1,5 +1,13 @@
 <template>
-  <main class="page">
+  <ExhibitionNotice
+    v-if="!exhibition"
+    :error="store.loadError"
+    @retry="loadExhibition"
+  />
+  <main
+    v-else
+    class="page"
+  >
     <!-- 1. 고르기: 전시 작품 6점 중 1점 -->
     <form
       v-if="!card"
@@ -106,24 +114,30 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import ExhibitionNotice from '@/components/ExhibitionNotice.vue'
 import TodayCard from '@/components/TodayCard.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
-import { mockExhibitionById } from '@/mocks/exhibition'
 
 const route = useRoute()
 const store = useExhibitionStore()
 
-// 전시: 입장 화면에서 만든 같은 id 의 전시가 스토어에 있으면 그것, 없으면(새로고침, 점검용 전시) 임시 데이터
-// => 백엔드 연동(4.8) 때 store.getExhibition(route.params.id) 로 불러온다
+// 지금 주소의 전시 (API 명세 ②). 아직 못 불러왔으면 null // => 스토어에 남은 다른 전시를 보여 주지 않게 id 를 확인한다
 const exhibition = computed(() => {
   const stored = store.exhibition
-  if (stored && stored.id === Number(route.params.id)) return stored
-  return mockExhibitionById(route.params.id)
+  return stored && stored.id === Number(route.params.id) ? stored : null
 })
 
+// 전시실에서 넘어오면 이미 스토어에 있고, 새로고침하면 다시 불러온다
+const loadExhibition = function () {
+  store.getExhibition(route.params.id)
+}
+
+onMounted(loadExhibition)
+
 const orderedItems = computed(() => {
+  if (!exhibition.value) return []
   return [...exhibition.value.items].sort((a, b) => a.position - b.position)
 })
 

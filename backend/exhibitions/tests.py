@@ -3,7 +3,10 @@
     python manage.py test exhibitions
 """
 
+from io import StringIO
+
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.test import TestCase
 from rest_framework.test import APIClient
 
@@ -123,3 +126,14 @@ class ExhibitionApiTest(TestCase):
     def test_card_exhibition_not_found(self):
         response = self.client.post(self.card_url(999), {'artwork_id': self.artworks[0].pk}, format='json')
         self.assertEqual(response.status_code, 404)
+
+
+class CreateTestExhibitionsTest(TestCase):
+    fixtures = ['fixtures/artworks.json']
+
+    def test_creates_two_exhibitions_once(self):
+        for _ in range(2):   # 두 번 실행해도 늘어나지 않는다
+            call_command('create_test_exhibitions', stdout=StringIO())
+        self.assertEqual(Exhibition.objects.count(), 2)
+        for exhibition in Exhibition.objects.all():
+            self.assertEqual([item.role for item in exhibition.items.all()], ROLES)
