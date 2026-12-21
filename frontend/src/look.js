@@ -11,6 +11,10 @@
 // 애플 기기는 시스템 글꼴, 그 밖은 Pretendard·Noto Sans KR
 export const FONT_FAMILY = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif"
 
+// 입장 화면, 전시실 뼈대, 오늘의 한 점의 제목·안내·버튼은 HS활공굴림 보통 (제목의 '갤러리'와 같은 글꼴, style.css 의 @font-face)
+// => 작품·작가 이름에는 쓰지 않는다. é, ö 같은 글자가 없어 그 글자만 다른 글꼴로 보인다
+export const ENTRANCE_FONT_FAMILY = `'HS Hwalgong Gulim', ${FONT_FAMILY}`
+
 // ------------------------------------------------------------
 // 팔레트
 // ------------------------------------------------------------
@@ -23,33 +27,71 @@ export const PALETTE = {
   sub: '#6e6e73',         // 보조 글자
   line: '#e5e5e7',        // 선, 테두리
 
+  // 리퀴드 글래스 (입장 화면, GlassPanel.vue)
+  glassFill: 'rgba(255, 255, 255, 0.14)',     // 유리 판 색 // => 진할수록 글자가 잘 읽히고, 옅을수록 뒤가 잘 비친다
+  glassInner: 'rgba(255, 255, 255, 0.28)',    // 유리 위의 입력창·감정 카드
+  glassText: '#3a3a3d',                       // 유리 위의 보조 글자 // => sub 는 비치는 색 위에서 흐려 보인다
+  glassLine: 'rgba(0, 0, 0, 0.14)',           // 유리 위의 가는 선
+  glassRim: 'rgba(255, 255, 255, 0.95)',      // 빛을 받은 가장자리
+  glassGlow: 'rgba(255, 255, 255, 0.28)',     // 가장자리 안쪽에 번지는 빛
+  glassShadow: 'rgba(20, 40, 70, 0.16)',      // 유리 아래 그림자
+  // 흰 화면 위의 유리 (오늘의 한 점 버튼) // => 비칠 것이 없어 두께를 그려 준다
+  glassTop: 'rgba(250, 251, 253, 0.9)',
+  glassBottom: 'rgba(222, 228, 236, 0.75)',
+  glassEdge: 'rgba(60, 80, 110, 0.13)',       // 바깥 테두리
+  glassDepth: 'rgba(60, 85, 120, 0.3)',       // 안쪽 그늘
+
   // 3D 전시실 (메트로폴리탄 미술관 전시실 참고: 아이보리 벽, 그레이지 판넬, 밝은 오크 헤링본, 짙은 회색 조명기구)
   wall: '#ece6d6',        // 벽: 따뜻한 아이보리
-  ceiling: '#f3efe6',     // 천장 = 3D 화면 바탕 (방 밖이 보여도 튀지 않게)
+  ceiling: '#f3efe6',     // 천장
+  dim: '#54483b',         // 3D 화면 바탕: 조명 켜진 천장의 어두운 색 // => 방을 불러오는 동안 밝은 바탕이 번쩍이지 않게
   floorTint: '#ffffff',   // 바닥 텍스처(밝은 오크 판자 색)에 곱하는 색 // => 흰색이면 텍스처 색 그대로
   trim: '#d6cebd',        // 웨인스코팅·걸레받이: 벽보다 한 톤 어두운 그레이지
   gap: '#c9c0ad',         // 천장과 벽 사이 띠: 그레이지 몰딩
   fixture: '#2b2b2d',     // 천장 레일·조명 머리·벤치 다리
   wood: '#3e2c23',        // 벤치 (짙은 호두나무색, 메트 전시실 벤치 참고)
-  warmLight: '#fff1dc',   // 할로겐 빛: 빛 웅덩이, 조명 렌즈
+  warmLight: '#fff1dc',   // 할로겐 빛: 조명 렌즈
   paper: '#fbfaf7',       // 캡션 판
   mat: '#f3f1ea',         // 액자 매트 종이
   shadow: '#000000',      // 그림자 (투명도로 세기를 정한다)
 }
 
+// 전시실 뼈대 (GallerySkeleton.vue): 3D 전시실을 불러오는 동안 같은 자리에 보이는 면
+// [밝을 때, 어두울 때] // => 햇살 드는 입장 화면에서 어두운 전시실로 넘어가도록, 기다리는 동안 왼쪽 색에서 오른쪽 색으로 바뀐다
+export const SKELETON = {
+  ceiling: ['#fbf7ef', '#3f362c'],
+  back: ['#f7f0e4', '#55493d'],
+  side: ['#f1e8d9', '#4d4237'],
+  trim: ['#e9dfcd', '#463c32'],        // 벽 아래 판넬, 천장 몰딩
+  floor: ['#e3d5be', '#392f26'],
+  frame: ['#cdbda3', '#efe6d6'],       // 액자·캡션 자리 // => 어두워지면 흰빛으로 뒤집혀 그림이 걸릴 곳만 남는다
+  frameDim: ['#ddd0ba', '#b9ad9b'],    // 깜빡일 때 frame 과 오가는 색
+  bench: ['#cdbda3', '#8c7f6e'],       // 벤치 윗면, 천장 레일
+  benchDark: ['#bcab90', '#716556'],   // 벤치 앞면·다리
+  text: [PALETTE.text, '#f3ebdd'],
+  shade: '#75695a',                    // 작품 조명이 켜지기 전의 벽 // => 구운 빛에서 조명이 안 닿은 벽의 색과 맞춘다
+}
+
 // ------------------------------------------------------------
-// 빛 (3D) // => 조명은 2개(반구광 + 방향광), 그림자 계산 없음. 나머지 빛은 환경맵과 그려 넣은 빛 웅덩이
+// 빛 (3D) // => 방은 블렌더로 미리 계산한 빛 이미지(textures/light_*.webp)로 밝힌다. 웹에서 켜는 조명은 없다
+// 조명 위치·세기는 pipeline/blender/gallery_light.py 에서 바꾸고 다시 굽는다
 // ------------------------------------------------------------
 
 export const LIGHTING = {
+  // 구운 빛의 세기 // => 1 이면 조명 바로 아래 벽이 PALETTE 색 그대로. 방 전체를 밝히거나 어둡게 할 때 바꾼다
+  baked: 1,
+  bench: 1.6,   // 벤치만 더 밝게 // => 짙은 나무라 그대로 두면 까맣게 뭉쳐 결이 안 보인다
+  // 구운 방을 비추는 반사 세기 (바닥·벤치의 은은한 광택)
+  reflection: 0.5,
+  // 액자가 받는 빛 // => 액자는 전시마다 달라 빛을 구울 수 없어서 환경맵으로 밝힌다
+  frame: 0.6,
+
+  // 아래는 회색 모드와, 구운 빛을 불러오지 못했을 때만 쓴다
   // 반구광: 위는 흰빛, 아래는 바닥에서 반사된 따뜻한 빛
   hemisphere: { sky: '#ffffff', ground: '#d6cfc4', intensity: 2.0 },
   // 방향광: 거의 바로 위에서 조금 앞쪽으로 기울여 // => 정면 벽만 하얗게 뜨지 않게
   directional: { position: [0, 8, 3], intensity: 0.6 },
-  // 환경맵 세기 // => 세면 벽이 하얗게 뜨고 바닥이 거울처럼 번들거린다
-  environment: 0.25,
-  // 작품 둘레 빛 웅덩이
-  pool: { color: PALETTE.warmLight, opacity: 0.34 },
+  environment: 0.25,   // 환경맵 세기
 }
 
 // ------------------------------------------------------------
@@ -63,9 +105,9 @@ export const MATERIALS = {
   trim: { roughness: 0.7 },   // 칠한 나무 판넬
   fixture: { color: PALETTE.fixture, roughness: 0.5, metalness: 0.4 },
   wood: { color: PALETTE.wood, roughness: 0.45 },   // 칠한 원목처럼 은은한 광택
-  paper: { color: PALETTE.paper, roughness: 0.9 },
-  // 매트는 빛 웅덩이(벽에 붙은 평면)보다 앞에 있어 그 빛을 못 받는다 -> 스스로 조금 빛나게 (emissive)
-  mat: { color: PALETTE.mat, roughness: 0.95, glow: 0.3 },
+  paper: { color: PALETTE.paper, roughness: 0.9, shade: '#d2ccc0' },   // shade: 어두운 방에서 캡션만 하얗게 뜨지 않게 곱하는 색
+  // 매트는 구운 빛을 받지 못한다 -> glow 만큼 스스로 빛나게 (1 이면 종이 색 그대로)
+  mat: { color: PALETTE.mat, roughness: 0.95, glow: 0.72 },
 }
 
 // 작품 분류(classification)별 액자 // => 실제 미술관처럼 유화는 두꺼운 테두리, 종이 작품은 얇은 테두리 + 흰 매트
@@ -140,11 +182,23 @@ export const frameFor = function (classification) {
 // CSS 에서 쓰는 이름 -> 값 // => 컴포넌트 <style> 은 var(--color-text) 처럼 쓴다
 const CSS_VARIABLES = {
   '--font-family': FONT_FAMILY,
+  '--font-family-entrance': ENTRANCE_FONT_FAMILY,
   '--color-bg': PALETTE.bg,
   '--color-surface': PALETTE.surface,
   '--color-text': PALETTE.text,
   '--color-sub': PALETTE.sub,
   '--color-line': PALETTE.line,
+  '--glass-fill': PALETTE.glassFill,
+  '--glass-inner': PALETTE.glassInner,
+  '--glass-text': PALETTE.glassText,
+  '--glass-line': PALETTE.glassLine,
+  '--glass-rim': PALETTE.glassRim,
+  '--glass-glow': PALETTE.glassGlow,
+  '--glass-shadow': PALETTE.glassShadow,
+  '--glass-top': PALETTE.glassTop,
+  '--glass-bottom': PALETTE.glassBottom,
+  '--glass-edge': PALETTE.glassEdge,
+  '--glass-depth': PALETTE.glassDepth,
 }
 
 // 앱을 시작할 때 한 번 부른다 (main.js) // => <html> 에 변수를 넣어 모든 화면이 같은 값을 쓴다
