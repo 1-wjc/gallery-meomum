@@ -124,6 +124,7 @@ ACCOUNT_EMAIL_VERIFICATION = 'none'
 
 - `INSTALLED_APPS` 순서: 우리 앱 → 서드파티 → Django 기본 앱.
 - `SECRET_KEY`, `GMS_KEY`, DB 비밀번호는 `.env`에서 읽는다.
+- SQLite는 `DATABASES`의 `OPTIONS`에 `'transaction_mode': 'IMMEDIATE'`를 둔다 (Django 5.1 이상). 기본값은 읽은 뒤 쓰는 트랜잭션(`get_or_create`, `update_or_create`)이 동시에 들어오면 기다리지 않고 `database is locked`로 실패한다.
 - allauth는 버전마다 이메일 관련 설정 이름이 다르다. 버전을 올리면 설치한 버전의 소스에서 이름을 다시 확인한다. allauth 65부터 `django.contrib.sites`와 `SITE_ID`는 필요 없다.
 - 닉네임은 dj-rest-auth의 회원가입 시리얼라이저를 상속해 받는다 (`accounts/serializers.py`의 `SignupSerializer`). 이 시리얼라이저는 이메일 칸을 없애고, 회원 저장을 직접 한다. 라이브러리 기본 동작은 가입할 때 세션을 만들어 쿠키를 내려보내기 때문이다.
 

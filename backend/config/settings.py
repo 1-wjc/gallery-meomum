@@ -94,6 +94,9 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        # 트랜잭션을 처음부터 쓰기로 시작한다 -> 여러 요청이 동시에 써도 차례를 기다린다
+        # 기본값(읽기로 시작)은 읽은 뒤 쓰려는 순간 다른 쓰기가 있으면 기다리지 않고 'database is locked' 로 실패한다
+        'OPTIONS': {'transaction_mode': 'IMMEDIATE'},
     }
 }
 
