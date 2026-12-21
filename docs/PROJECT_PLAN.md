@@ -394,7 +394,7 @@ main ──●────────────●─────────
 | | mood_description | TEXT | blank | 분위기 설명 (영어, AI 생성. 검색용이라 화면·해설에는 쓰지 않음) |
 | | valence | SMALLINT | null | 밝기 1(무겁고 괴로움)~5(밝고 따뜻함) |
 | | arousal | SMALLINT | null | 긴장도 1(고요함)~5(격렬함) |
-| | is_sensitive | BOOL | default False | 죽음·폭력·고통이 화면 중심인 작품. 전시에 걸지 않음 |
+| | is_sensitive | BOOL | default False | 죽음·폭력·고통이 화면 중심인 작품. 전시에 걸지 않고 닮은 작품에도 나오지 않음 (작품 상세는 열 수 있음) |
 | | is_nude | BOOL | default False | 성인의 벗은 몸이 화면 중심인 작품. 전시에 걸지 않음 (작품 상세·닮은 작품에는 나옴) |
 | | image | VARCHAR(200) | | 축소한 이미지 경로 (`media/`) |
 | | source_image_url | VARCHAR(500) | | 원본 이미지 URL |
@@ -451,6 +451,7 @@ main ──●────────────●─────────
 - 관람자 수는 `visits`에서 `artwork_id`가 같고 `last_seen_at`이 최근 30초 안인 행을 센다. heartbeat는 회원과 연결하지 않는 익명 신호다.
 - 관람 기록(마이페이지)은 `exhibitions`·`cards`·`reflections`의 `user_id`와 `created_at`으로 날짜별로 묶는다.
 - 회원 탈퇴 시 그 회원의 `exhibitions`(+`exhibition_items`)·`cards`·`reflections`·`reflection_likes`를 함께 삭제한다 (`on_delete=CASCADE`). 로그인 토큰도 함께 지워진다. 다른 회원의 전시, 비회원 전시, 작품은 남는다 (테스트로 확인, 3.6).
+- 전시가 지워져도(전시를 만든 회원의 탈퇴) 그 전시에서 다른 회원이 남긴 감상은 남는다. `reflections.exhibition_id`만 비운다 (`on_delete=SET_NULL`, 3.7).
 - 사용자 모델은 처음부터 `accounts.User`로 두고 `AUTH_USER_MODEL`을 설정한다. 이미 만든 첫 마이그레이션은 데이터가 쌓이기 전에 다시 만든다 (WBS 3.5).
 - `ai_logs`로 기능별 호출 수, 토큰, 실패율을 보고 프롬프트를 고친다.
 - 그림 원본: [images/src/erd.mmd](images/src/erd.mmd)
@@ -710,13 +711,28 @@ main ──●────────────●─────────
 #### ⑪·⑫ 작품 상세·닮은 작품
 - ⑪ `200 OK` `{ "id": 345, "title": "...", "artist_name": "...", "artist_bio": "...", "year": "1889", "classification": "Paintings", "image_url": "..." }`. 에러 `404`
 - ⑫ `200 OK` 작품 5점 목록 (⑪ 형식에서 `artist_bio` 제외), 같은 작품 제외, 임베딩 유사도 순. 에러 `404`
+- 구현 (3.8, `artworks/`): 뷰 `artwork_detail`(⑪), `artwork_similar`(⑫). 닮은 작품은 `search.py`의 `similar_artworks(artwork)`가 고른다
+  - `artist_bio`는 Met의 작가 기본 정보(`display_bio`) 원문이다. 작자 미상이거나 정보가 없으면 빈 문자열. AI가 만든 분위기 설명·밝기·긴장도는 내보내지 않는다 (NF08)
+  - 닮은 작품 후보는 화면에 보일 수 있는 작품(퍼블릭 도메인, 이미지 있음) 408점이다. 누드 작품은 나오고, 민감한 장면(죽음·폭력·고통)은 먼저 권하지 않으려고 뺐다. 민감한 작품의 상세에서도 닮은 작품은 보인다
+  - 임베딩이 없는 작품이면 빈 목록(`200`)을 돌려준다. 후보 벡터는 첫 요청 때 한 번 읽어 메모리에 두고, 계산은 1~2ms
+  - 확인 (12/21, 실제 작품): 호쿠사이 「가나가와 해변의 높은 파도 아래」 → 오가타 고린 「거친 파도」, 르 그레의 파도 사진 / 고흐 「사이프러스가 있는 밀밭」 → 라위스달 「밀밭」, 고흐의 다른 작품 3점
 
 #### ⑬~⑯ 감상·공감
 - ⑬ `GET` → `200 OK` `[ { "id": 31, "nickname": "...", "content": "...", "likes": 4, "liked": true, "is_mine": false, "created_at": "..." } ]`
 - ⑬ `POST` 요청 `{ "content": "1~200자", "exhibition_id": 12 }` (`exhibition_id`는 선택) → `201 Created`. 에러 `400` (길이), `401`, `429`
 - ⑭ `PUT` 요청 `{ "content": "..." }` → `200 OK` / `DELETE` → `204 No Content`. 에러 `401`, `403` (본인 아님), `404`
-- ⑮ `200 OK` 감상 목록 (⑬ 형식 + `artwork_id`, `artwork_title`, `image_url`), 페이지당 20개
+- ⑮ `200 OK` `{ "count": 25, "next": "...?page=2", "previous": null, "results": [감상 목록] }`. 감상 1개는 ⑬ 형식 + `artwork_id`, `artwork_title`, `image_url`. 페이지당 20개, 다음 쪽은 `?page=2`
 - ⑯ `POST` → `201 Created` `{ "likes": 5, "liked": true }` / `DELETE` → `200 OK` `{ "likes": 4, "liked": false }`. 에러 `401`, `404`
+- 구현 (3.7, `reflections/`): 뷰 `artwork_reflections`(⑬), `reflection_detail`(⑭), `reflection_list`(⑮), `reflection_likes`(⑯)
+  - 목록은 최근 글이 먼저다. 글쓴이는 닉네임만 내보내고 아이디는 내보내지 않는다. `liked`·`is_mine`은 비회원이면 늘 `false`
+  - 감상을 쓰거나 고치면 목록의 감상 1개와 같은 모양을 돌려준다 → 화면이 목록을 다시 부르지 않고 끼워 넣을 수 있다
+  - `content`는 앞뒤 공백을 뺀 1~200자. `400` 응답은 `{ "content": ["감상은 200자까지 쓸 수 있어요."] }` 모양
+  - `exhibition_id`는 그 전시에 이 작품이 걸려 있을 때만 적는다. 없는 전시, 걸리지 않은 작품이면 비워 두고 감상은 저장한다 (숫자가 아니면 `400`)
+  - 쓰기(⑬ `POST`)만 요청 횟수를 센다: 회원마다 1분 30번, 전시 생성·카드 만들기와 합쳐서. 같은 주소의 목록 조회는 세지 않는다
+  - ⑭는 글만 바꾼다. 남의 감상이면 `403`, 감상을 지우면 달린 공감도 함께 지워진다
+  - ⑮는 `ordering=likes`면 공감 많은 순(같으면 최근 글 먼저), 그 밖의 값은 최근순
+  - ⑯은 이미 공감한 감상에 다시 `POST`하면 새로 만들지 않고 `200`, 공감한 적 없는 감상에 `DELETE`해도 `200`. 내 감상에도 공감할 수 있다
+  - 감상이 늘어도 목록의 쿼리 수는 늘지 않는다 (공감 수는 DB에서 세고 글쓴이·작품은 함께 불러온다, 테스트로 확인)
 
 - 명세는 두 사람이 합의하고, 바꿀 때는 이 명세부터 고친다.
 - 프론트는 명세의 응답 예시로 임시 데이터를 만들어 백엔드 완성 전에 화면을 만든다.
@@ -885,7 +901,7 @@ main ──●────────────●─────────
 | 3.4 | 전시 조회·카드 API (회원 기록) | 김현재 | 12-21 | 12-21 | 3.1, 3.5 | 완료 (12-11, 카드 한 줄은 2.8에서 LLM 생성으로 바꿈) |
 | 3.5 | `accounts` 앱·사용자 모델(User) 추가, 마이그레이션 다시 만들기 | 최원준 | 12-11 | 12-11 | 3.1 | 완료 |
 | 3.6 | 회원 API (dj-rest-auth: 가입·로그인·로그아웃·탈퇴) | 최원준 | 12-17 | 12-17 | 3.5 | 완료 (12-18) |
-| 3.7 | 감상·공감 모델·API, 감상 모음 API | 최원준 | 12-18 | 12-18 | 3.6 | |
+| 3.7 | 감상·공감 모델·API, 감상 모음 API | 최원준 | 12-18 | 12-18 | 3.6 | 완료 (12-21) |
 | 3.8 | 작품 상세·닮은 작품·마이페이지 API, 커뮤니티 fixture | 최원준 | 12-21 | 12-21 | 3.7, 2.3 | |
 | 4.0 | **Phase 4. 프론트엔드·3D 개발** | | 12-11 | 12-22 | | |
 | 4.1 | Vue 프로젝트 생성, 라우터·스토어, CORS 연결 | 김현재 | 12-11 | 12-11 | 3.1 | 완료 |
@@ -953,6 +969,7 @@ python manage.py migrate
 python manage.py loaddata fixtures/artworks.json          # 작품 450점 + 분위기 정보
 python manage.py loaddata fixtures/embeddings.json.gz     # 임베딩 450점 (압축 파일을 그대로 읽는다. GMS 키 없이 된다)
 python manage.py download_images                          # 이미지 450장 (약 1.4GB 받아 265MB 저장)
+python manage.py loaddata fixtures/community.json         # 샘플 회원 6명, 감상 30개, 공감 80개 (작품을 넣은 뒤에)
 python manage.py create_test_exhibitions                  # 시험용 전시 2개 (AI 호출 없음)
 ```
 
@@ -961,6 +978,9 @@ python manage.py create_test_exhibitions                  # 시험용 전시 2�
 - 임베딩도 fixture로 공유한다 (12/21). 같은 문서를 다시 임베딩하면 거의 같지만 똑같지는 않다 (5점 비교: 코사인 0.999999, 값 차이 최대 0.0002) → 두 사람과 채점 환경이 같은 벡터를 써야 같은 마음에 같은 후보가 나온다
   - 작품이나 임베딩 문서를 바꾸면: `python manage.py embed_artworks --redo` → `python manage.py dumpdata artworks.ArtworkEmbedding -o fixtures/embeddings.json.gz` → 커밋
   - 전에 `embed_artworks`로 만든 임베딩이 있어도 `loaddata`가 같은 번호를 덮어쓴다. 번호가 달라 오류가 나면 `ArtworkEmbedding`을 지우고 다시 넣는다
+- 커뮤니티 샘플(`community.json`, 12/21)은 직접 쓴 감상이다 (명세서 NF1304). 작품 14점에 감상 30개라 감상 모음의 쪽 넘기기와 공감순을 볼 수 있다
+  - 샘플 회원 `sample01`~`sample06`은 비밀번호가 없어 로그인할 수 없다. 회원은 번호 없이 아이디로 넣으므로 먼저 가입한 회원을 덮어쓰지 않는다
+  - 감상 1~30번, 공감 1~80번은 번호로 넣는다 → 다시 넣어도 늘지 않지만, 같은 번호로 이미 쓴 감상이 있으면 덮어쓴다. DB를 처음 만들 때 넣는다
 - `.env`의 `CHAT_MODEL`은 `.env.example`과 같은 값으로 맞춘다
 - 프론트는 `frontend/.env.example`을 `.env.local`로 복사해야 백엔드를 부를 수 있다
 
@@ -1031,7 +1051,7 @@ python manage.py create_test_exhibitions                  # 시험용 전시 2�
 - [x] 페이지 수 → 8개 (12/11)
 - [x] 인증 → dj-rest-auth 토큰 인증, 회원가입·마이페이지 추가 (12/11)
 - [ ] **GitLab `13-pjt` 이전**: 팀 대표 계정, 이전 시점, GitHub 처리 (명세서 필수, 제출 전까지)
-- [x] 회원 탈퇴 세부 처리 → 토큰 확인 뒤 즉시 삭제, 회원의 전시·카드·토큰 함께 삭제 (12/18). 감상·공감은 3.7에서 같은 방식으로 잇는다
+- [x] 회원 탈퇴 세부 처리 → 토큰 확인 뒤 즉시 삭제, 회원의 전시·카드·토큰 함께 삭제 (12/18). 감상·공감도 함께 삭제 (12/21, 3.7)
 - [x] 이미지 임베딩(CLIP) 추가 여부 → 추가하지 않음. 분위기 설명 + LLM 재선택으로 기준 통과 (12/17)
 - [ ] 작가 정보 크롤링 대상 사이트 (여유 시, robots.txt·이용약관 확인)
 - [ ] **작품 500점 이상 채우기** (명세서 NF1303): 현재 하이라이트 450점. 나머지 50점 이상을 어떤 기준으로 채울지 결정. 검색 테스트에서 작품이 부족했던 마음(화, 설렘, 새로운 시작, 겨울)을 채우는 방안 검토

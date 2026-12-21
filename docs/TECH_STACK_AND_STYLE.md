@@ -209,6 +209,7 @@ def exhibition_create(request):
     user = request.user if request.user.is_authenticated else None
 ```
 
+- 목록(GET)과 쓰기(POST)를 한 뷰에서 받으면 쓰기만 센다 (`reflections/views.py`의 `WriteRateThrottle`). 그냥 걸면 목록 조회까지 세어져, 여러 명이 같은 IP로 읽을 때 막힌다.
 - 인증이 필요한 뷰는 `@permission_classes`로 막는다. 목록은 누구나, 작성은 회원만인 뷰는 `IsAuthenticatedOrReadOnly`.
 - 본인만 고칠 수 있는 자원(감상 수정·삭제)은 뷰 안에서 작성자를 확인하고 아니면 `403`을 돌려준다.
 
@@ -275,6 +276,7 @@ class ExhibitionSerializer(serializers.ModelSerializer):
 
 - 컬럼 전체는 [PROJECT_PLAN.md](PROJECT_PLAN.md) 4-2 ERD를 따른다.
 - 목록용 `XxxListSerializer`(필드 튜플)와 상세용 `XxxSerializer`(`'__all__'`)를 짝으로 만든다.
+- 작품 이미지 주소는 `artworks/serializers.py`의 `public_image_url(artwork)`로 만든다. 퍼블릭 도메인이 아니거나 내려받지 않은 이미지는 빈 문자열이 된다 (NF02).
 - 클래스 사이는 빈 줄 2개.
 - 초기 데이터와 시연용 전시는 `fixtures/*.json` + `python manage.py loaddata`로 넣는다.
 

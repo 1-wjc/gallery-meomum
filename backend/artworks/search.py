@@ -3,6 +3,9 @@
 사용 예시:
     from artworks.search import search_artworks
     search_artworks(vector, valence=2, arousal=1)   # 장면 묘사 벡터 -> 어울리는 순서로 작품 30점
+
+    from artworks.search import similar_artworks
+    similar_artworks(artwork)                       # 작품 -> 임베딩이 가까운 다른 작품 5점
 """
 
 import os
@@ -18,6 +21,7 @@ from .models import Artwork, ArtworkEmbedding
 
 CANDIDATE_COUNT = 30   # 뽑을 후보 수 (계획서 4-6)
 MOOD_WEIGHT = 0.04     # 밝기·긴장도가 1 다를 때마다 유사도에서 뺄 값 (experiments/06_search_methods.py)
+SIMILAR_COUNT = 5      # 작품 상세에 보이는 닮은 작품 수 (F35)
 
 
 def embedding_document(artwork):
@@ -72,5 +76,47 @@ def search_artworks(vector, valence, arousal, count=CANDIDATE_COUNT, min_valence
     scores = scores - MOOD_WEIGHT * (abs(index['valence'] - valence) + abs(index['arousal'] - arousal))
     allowed = (index['valence'] >= min_valence) & (index['arousal'] <= max_arousal)
     ids = [index['ids'][i] for i in np.argsort(scores)[::-1] if allowed[i]][:count]
+    artworks = Artwork.objects.select_related('artist').in_bulk(ids)
+    return [artworks[pk] for pk in ids if pk in artworks]   # in_bulk 는 순서를 지키지 않으므로 다시 세운다
+
+
+# ------------------------------------------------------------
+# 닮은 작품 (작품 상세)
+# ------------------------------------------------------------
+
+@lru_cache(maxsize=1)
+def load_similar_index():
+    """닮은 작품으로 보일 수 있는 작품의 id·벡터를 DB 에서 읽어 메모리에 둔다"""
+    # 전시용(load_index)과 달리 누드 작품도 넣는다 (계획서 4-2). 민감한 장면은 먼저 권하지 않으므로 뺀다
+    rows = list(
+        ArtworkEmbedding.objects
+        .filter(model=os.getenv('EMBED_MODEL'), artwork__is_public_domain=True, artwork__is_sensitive=False)
+        .exclude(artwork__image='')
+        .order_by('artwork_id')
+        .values_list('artwork_id', 'vector')
+    )
+    if not rows:
+        return None
+    ids, vectors = zip(*rows)
+    return {'ids': ids, 'vectors': normalize(vectors)}
+
+
+def similar_artworks(artwork, count=SIMILAR_COUNT):
+    """작품을 받아 임베딩이 가까운 순서로 다른 작품 목록을 돌려준다. 임베딩이 없으면 빈 목록"""
+    index = load_similar_index()
+    if index is None:
+        load_similar_index.cache_clear()   # 빈 결과를 기억하지 않는다 -> 임베딩을 넣으면 바로 나온다
+        return []
+    # 이 작품의 벡터는 DB 에서 읽는다 -> 민감한 장면이라 목록에 없는 작품의 상세에서도 닮은 작품을 보일 수 있다
+    vector = (
+        ArtworkEmbedding.objects
+        .filter(artwork=artwork, model=os.getenv('EMBED_MODEL'))
+        .values_list('vector', flat=True)
+        .first()
+    )
+    if vector is None:
+        return []
+    scores = index['vectors'] @ normalize(vector)
+    ids = [index['ids'][i] for i in np.argsort(scores)[::-1] if index['ids'][i] != artwork.pk][:count]
     artworks = Artwork.objects.select_related('artist').in_bulk(ids)
     return [artworks[pk] for pk in ids if pk in artworks]   # in_bulk 는 순서를 지키지 않으므로 다시 세운다

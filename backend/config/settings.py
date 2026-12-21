@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'accounts',
     'artworks',
     'exhibitions',
+    'reflections',
     'visits',
     'rest_framework',
     'rest_framework.authtoken',   # 로그인 토큰
@@ -155,7 +156,7 @@ REST_FRAMEWORK = {
         'dj_rest_auth': '60/min',   # 로그인·회원가입: 비밀번호를 마구 넣어 보는 요청을 막는다 (같은 IP 기준)
         # 전시 생성(LLM 3회)·카드 만들기(LLM 1회) 남용 방지. 뷰에서 throttle_classes 로 켠다
         'anon': '10/min',   # 비회원: 같은 IP 기준
-        'user': '30/min',   # 회원: 회원마다
+        'user': '30/min',   # 회원: 회원마다. 감상 쓰기도 여기에 합쳐서 센다
     },
 }
 
