@@ -381,7 +381,7 @@ const rails = [
   { name: 'back', size: [RAIL_X * 2, RAIL_SIZE, RAIL_SIZE], position: [0, RAIL_Y, RAIL_BACK_Z] },
 ]
 
-// 작품 자리마다 레일 위 어디에 조명을 달지: 옆 벽 작품은 가까운 세로 레일, 안쪽 벽 작품은 가로 레일 가운데
+// 작품 자리마다 레일 위 어디에 조명을 달지: 옆 벽 작품은 가까운 세로 레일, 안쪽 벽 작품은 가로 레일
 const mountFor = function (slot) {
   const [x, , z] = slot.position
   if (slot.normal[0] === 1) return [-RAIL_X, z]

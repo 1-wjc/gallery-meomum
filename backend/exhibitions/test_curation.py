@@ -52,7 +52,7 @@ class CurateTest(TestCase):
     def test_llm_picks_hang_first(self):
         result = self.run_curate(INTERPRETATION, {'picks': [3, 1, 7, 2, 5]})
         self.assertEqual(result['mood_keywords'], ['고요', '피로', '침묵'])
-        self.assertEqual([role for role, _ in result['items']], ['empathy', 'empathy', 'transition', 'transition', 'calm'])
+        self.assertEqual([role for role, _ in result['items']], ['empathy', 'empathy', 'transition', 'transition', 'calm', 'calm'])
         self.assertEqual(self.empathy(result), [self.artworks[2], self.artworks[0]])
         # 임베딩하는 것은 입력 원문이 아니라 장면 묘사와 평온 기준 장면이다
         self.assertEqual(self.embed_texts.call_args.args[0], ['A dim quiet room.', CALM_SCENE])

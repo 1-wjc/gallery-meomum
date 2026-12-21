@@ -20,8 +20,8 @@ class ExhibitionItemSerializer(serializers.ModelSerializer):
 
 
 class ExhibitionSerializer(serializers.ModelSerializer):
-    """전시 1개와 작품 5점 (API 명세 ①② 응답)"""
-    # related_name='items' + Meta.ordering=['position'] -> 걸리는 순서대로 5점
+    """전시 1개와 작품 6점 (API 명세 ①② 응답)"""
+    # related_name='items' + Meta.ordering=['position'] -> 걸리는 순서대로 6점
     items = ExhibitionItemSerializer(many=True, read_only=True)
 
     class Meta:
