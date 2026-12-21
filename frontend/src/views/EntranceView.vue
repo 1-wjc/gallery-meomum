@@ -29,6 +29,12 @@
       />
 
       <div class="stage">
+        <!-- 상단 메뉴: 스크롤을 다 내린 뒤에 나타난다 // => 처음에는 제목만 조용히 보인다 -->
+        <NavBar
+          v-if="arrived"
+          glass
+        />
+
         <!-- 배경: 블렌더로 만든 미술관 복도 (pipeline/blender/entrance_hall.py) -->
         <!-- 앞 아치 벽(front)을 뒤(back)보다 빨리 키운다 // => 스크롤하면 문을 지나 안으로 걸어 들어간다 -->
         <div
@@ -159,6 +165,7 @@ import { RouterLink, useRouter } from 'vue-router'
 import EmotionCards from '@/components/EmotionCards.vue'
 import GallerySkeleton from '@/components/GallerySkeleton.vue'
 import GlassPanel from '@/components/GlassPanel.vue'
+import NavBar from '@/components/NavBar.vue'
 import TitleLogo from '@/components/TitleLogo.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
 
