@@ -1,13 +1,22 @@
 <template>
-  <!-- 액자 1점. 이미지를 다 불러온 뒤에 그린다 -->
+  <!-- 액자 1점. 이미지와 액자 모델을 다 불러온 뒤에 그린다 -->
   <!-- 앞에서부터: 테두리 → 작품 → 매트 → 벽에 붙은 빛 웅덩이·그림자, 옆에 캡션 판 -->
   <TresGroup
-    v-if="texture"
+    v-if="texture && frame !== undefined"
     :position="position"
     :rotation="rotation"
   >
-    <!-- 테두리: 가운데가 뚫린 사각 고리를 앞으로 뽑고 모서리를 깎았다 // => 비스듬히 보면 안쪽 경사면이 보인다 -->
+    <!-- 테두리: 블렌더로 만든 액자를 작품 크기에 맞게 조립한 것 -->
     <TresMesh
+      v-if="frame"
+      :geometry="ringGeometry"
+      :material="frame.material"
+      v-on="pointerHandlers"
+    />
+
+    <!-- 모델을 못 불러왔을 때·회색 모드의 테두리: 가운데가 뚫린 사각 고리를 앞으로 뽑고 모서리를 깎았다 // => 비스듬히 보면 안쪽 경사면이 보인다 -->
+    <TresMesh
+      v-else
       :geometry="ringGeometry"
       :position="[0, 0, ringBevel]"
       v-on="pointerHandlers"
@@ -94,9 +103,10 @@
 <script setup>
 import { computed, inject, onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
 import { AdditiveBlending, ExtrudeGeometry, Path, Shape, SRGBColorSpace, TextureLoader } from 'three'
+import { buildFrame, disposeFrame, fitScale, loadFrame } from '@/components/gallery/frames'
 import { WALL_GAP } from '@/components/gallery/room'
 import { LABEL_SIZE, makeLabel, makeLightPool, makeSoftShadow } from '@/components/gallery/textures'
-import { frameFor, GRAYBOX, grayMaterial, LIGHTING, MATERIALS, PALETTE } from '@/look'
+import { frameFor, GRAYBOX, grayMaterial, LIGHTING, MATERIALS, PALETTE, PAPER_FRAME_SCALE } from '@/look'
 
 // 액자 바깥(테두리까지)의 최대 크기 (3D 단위, 약 m)
 // => 가운데 높이 1.6m 기준으로 아래 끝이 0.85m 이상 -> 웨인스코팅(0.8m, room.js)에 걸리지 않는다
@@ -127,6 +137,7 @@ const LABEL_DEPTH = 0.006
 const props = defineProps({
   artwork: Object,     // API 응답의 artwork { id, title, artist_name, year, classification, ... }
   imageUrl: String,    // 서버 주소까지 붙인 이미지 주소
+  frameName: String,   // 블렌더 액자 이름 (look.js 의 FRAME_MODELS)
   position: Array,     // [x, y, z] 액자 가운데
   rotation: Array,     // [x, y, z] 벽을 따라 돌린 각도 (라디안)
 })
@@ -151,20 +162,35 @@ const matMaterial = gray
 
 // 텍스처는 크고 바뀔 일이 없어 shallowRef 로 둔다 // => Vue 가 안쪽까지 감시하지 않아 가볍다
 const texture = shallowRef(null)
+// 블렌더 액자. undefined: 불러오는 중, null: 실패·회색 모드 -> 단순한 테두리
+const frame = shallowRef(undefined)
 // canvas 로 그리는 텍스처 (작품마다 하나씩, 작아서 부담이 없다)
 const shadowTexture = makeSoftShadow()
 const poolTexture = makeLightPool()
 const labelTexture = makeLabel(props.artwork)
 
-// 그림 크기: 이미지 비율을 지키면서, 매트·테두리까지 더한 바깥 크기가 최대 가로·세로 안에 들어가게 줄인다
-const size = computed(() => {
-  const edge = (style.value.mat + style.value.border) * 2   // 그림 바깥에 붙는 매트·테두리 폭 (양쪽)
+// 테두리 폭이 border 일 때의 그림 크기: 이미지 비율을 지키면서, 매트·테두리까지 더한 바깥 크기가 최대 가로·세로 안에 들어가게 줄인다
+const pictureSize = function (border) {
+  const edge = (style.value.mat + border) * 2   // 그림 바깥에 붙는 매트·테두리 폭 (양쪽)
   const room = { width: MAX_WIDTH - edge, height: MAX_HEIGHT - edge }
   if (!texture.value) return room
   const { width, height } = texture.value.image
   const scale = Math.min(room.width / width, room.height / height)
   return { width: width * scale, height: height * scale }
+}
+
+// 블렌더 액자의 단면 배율 // => 아주 길쭉한 작품은 짧은 변에 모서리 장식이 들어가게 액자를 더 가늘게 한다
+const frameScale = computed(() => {
+  if (!frame.value) return 1
+  const { parts } = frame.value
+  const base = style.value.mat > 0 ? PAPER_FRAME_SCALE : 1
+  const { width, height } = pictureSize(parts.width * base)
+  return Math.min(base, fitScale(parts, Math.min(width, height) + style.value.mat * 2))
 })
+
+// 테두리 폭
+const border = computed(() => frame.value ? frame.value.parts.width * frameScale.value : style.value.border)
+const size = computed(() => pictureSize(border.value))
 
 // 매트까지 포함한 크기 (테두리 안쪽)
 const inner = computed(() => ({
@@ -174,8 +200,8 @@ const inner = computed(() => ({
 
 // 테두리까지 포함한 바깥 크기
 const outer = computed(() => ({
-  width: inner.value.width + style.value.border * 2,
-  height: inner.value.height + style.value.border * 2,
+  width: inner.value.width + border.value * 2,
+  height: inner.value.height + border.value * 2,
 }))
 
 // 모서리를 깎는 크기 // => 얇은 테두리는 덜 깎아야 모양이 무너지지 않는다
@@ -184,6 +210,8 @@ const ringBevel = computed(() => Math.min(style.value.border * 0.3, 0.012))
 // 테두리 고리 모양 (바깥 사각형 - 안쪽 구멍)
 // => bevel 은 모양을 바깥으로 bevel 만큼 키우고 앞뒤로도 bevel 만큼 두껍게 한다. 그만큼 미리 줄여서 그린다
 const ringGeometry = computed(() => {
+  if (frame.value) return buildFrame(frame.value.parts, outer.value.width, outer.value.height, frameScale.value)
+
   const bevel = ringBevel.value
   const halfOuterW = outer.value.width / 2 - bevel
   const halfOuterH = outer.value.height / 2 - bevel
@@ -234,21 +262,32 @@ const pointerHandlers = {
   pointerleave: () => setCursor('auto'),
 }
 
-onMounted(() => {
-  const loader = new TextureLoader()
-  loader.load(props.imageUrl, loaded => {
-    loaded.colorSpace = SRGBColorSpace   // 사진 색이 바래 보이지 않게 한다
-    texture.value = loaded
-    // 테두리까지 포함한 액자 크기를 부모에게 알린다 // => 카메라가 액자 전체가 화면에 들어오는 거리를 계산한다
-    emit('loaded', {
-      id: props.artwork.id,
-      width: outer.value.width,
-      height: outer.value.height,
-    })
+let left = false   // 다 불러오기 전에 화면을 떠났는지
+
+onMounted(async () => {
+  // 이미지와 액자 모델을 함께 받는다 // => 단순한 테두리가 보였다가 바뀌며 깜빡이지 않는다
+  const [image, model] = await Promise.all([
+    new TextureLoader().loadAsync(props.imageUrl).catch(() => null),
+    gray ? null : loadFrame(props.frameName),
+  ])
+  if (left || !image) {
+    if (image) image.dispose()
+    if (model) disposeFrame(model)
+    return
+  }
+  image.colorSpace = SRGBColorSpace   // 사진 색이 바래 보이지 않게 한다
+  frame.value = model
+  texture.value = image
+  // 테두리까지 포함한 액자 크기를 부모에게 알린다 // => 카메라가 액자 전체가 화면에 들어오는 거리를 계산한다
+  emit('loaded', {
+    id: props.artwork.id,
+    width: outer.value.width,
+    height: outer.value.height,
   })
 })
 
 onBeforeUnmount(() => {
+  left = true
   setCursor('auto')
   // 화면을 떠날 때 그래픽 메모리를 돌려준다 // => 저사양 기기에서 쌓이지 않게
   if (texture.value) texture.value.dispose()
@@ -256,6 +295,7 @@ onBeforeUnmount(() => {
   poolTexture.dispose()
   labelTexture.dispose()
   ringGeometry.value.dispose()
+  if (frame.value) disposeFrame(frame.value)
 })
 </script>
 

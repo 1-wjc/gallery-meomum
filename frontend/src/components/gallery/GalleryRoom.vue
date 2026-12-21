@@ -26,6 +26,7 @@
     :key="item.artwork.id"
     :artwork="item.artwork"
     :image-url="`${apiUrl}${item.artwork.image_url}`"
+    :frame-name="frameNames.get(item.artwork.id)"
     :position="item.slot.position"
     :rotation="item.slot.rotation"
     @select="id => emit('select', id)"
@@ -39,6 +40,7 @@ import { useLoop, useTres } from '@tresjs/core'
 import { MathUtils, PMREMGenerator, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import ArtworkFrame from '@/components/gallery/ArtworkFrame.vue'
+import { assignFrames } from '@/components/gallery/frames'
 import RoomShell from '@/components/gallery/RoomShell.vue'
 import { ART_HEIGHT, ROOM, WALL_SLOTS } from '@/components/gallery/room'
 import { LIGHTING } from '@/look'
@@ -60,6 +62,7 @@ const DEFAULT_FRAME = { width: 2.2, height: 1.5 }   // 크기를 받기 전에 �
 
 const props = defineProps({
   items: Array,         // API 응답의 items [{ position, role, commentary, artwork }]
+  exhibitionId: Number, // 전시마다 액자 구성을 다르게 고르는 데 쓴다
   focusedId: Number,    // 지금 보고 있는 작품 id. null 이면 전체 보기
   apiUrl: String,       // 이미지 앞에 붙일 백엔드 주소
   gray: Boolean,        // 회색 모드 (?look=gray) // => 방·액자를 회색 무광으로, 환경맵·빛 웅덩이를 끈다
@@ -101,6 +104,9 @@ const placedItems = computed(() => {
     .filter(item => WALL_SLOTS[item.position])
     .map(item => ({ ...item, slot: WALL_SLOTS[item.position] }))
 })
+
+// 작품마다 걸 액자 (한 전시 안에서 겹치지 않는다)
+const frameNames = computed(() => assignFrames(placedItems.value, props.exhibitionId))
 
 const cameraRef = ref(null)
 
