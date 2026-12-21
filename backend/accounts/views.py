@@ -34,6 +34,6 @@ def user_detail(request):
         serializer = UserSerializer(request.user)
         return Response(serializer.data)
     elif request.method == 'DELETE':
-        # 회원을 지우면 토큰과 그 회원의 전시·카드도 함께 지워진다 (모델의 on_delete=CASCADE)
+        # 회원을 지우면 토큰과 그 회원의 전시·카드·감상·공감도 함께 지워진다 (모델의 on_delete=CASCADE)
         request.user.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

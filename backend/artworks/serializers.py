@@ -10,6 +10,14 @@ from rest_framework import serializers
 from .models import Artwork
 
 
+def public_image_url(artwork):
+    """작품을 받아 화면에 써도 되는 이미지 주소를 돌려준다. 쓸 수 없으면 빈 문자열"""
+    # 퍼블릭 도메인이 아니거나 아직 내려받지 않은 이미지는 주지 않는다 (NF02)
+    if not artwork.is_public_domain or not artwork.image:
+        return ''
+    return artwork.image.url   # '/media/artworks/345.jpg' -> 프론트가 API 주소를 앞에 붙인다
+
+
 class ArtworkListSerializer(serializers.ModelSerializer):
     """전시·카드 안에 들어가는 작품 1점 (API 명세 ①②의 artwork)"""
     # 작가는 FK 라 이름만 꺼낸다. 작자 미상이면 빈 문자열
@@ -24,10 +32,7 @@ class ArtworkListSerializer(serializers.ModelSerializer):
         return obj.artist.name if obj.artist else ''
 
     def get_image_url(self, obj):
-        # 퍼블릭 도메인이 아니거나 아직 내려받지 않은 이미지는 주지 않는다 (NF02)
-        if not obj.is_public_domain or not obj.image:
-            return ''
-        return obj.image.url   # '/media/artworks/345.jpg' -> 프론트가 API 주소를 앞에 붙인다
+        return public_image_url(obj)
 
 
 class CardArtworkSerializer(ArtworkListSerializer):
