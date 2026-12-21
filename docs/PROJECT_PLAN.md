@@ -394,7 +394,7 @@ main ──●────────────●─────────
 | | mood_description | TEXT | blank | 분위기 설명 (영어, AI 생성. 검색용이라 화면·해설에는 쓰지 않음) |
 | | valence | SMALLINT | null | 밝기 1(무겁고 괴로움)~5(밝고 따뜻함) |
 | | arousal | SMALLINT | null | 긴장도 1(고요함)~5(격렬함) |
-| | is_sensitive | BOOL | default False | 죽음·폭력·고통이 화면 중심인 작품. 전시에 걸지 않음 |
+| | is_sensitive | BOOL | default False | 죽음·폭력·고통이 화면 중심인 작품. 전시에 걸지 않고 닮은 작품에도 나오지 않음 (작품 상세는 열 수 있음) |
 | | is_nude | BOOL | default False | 성인의 벗은 몸이 화면 중심인 작품. 전시에 걸지 않음 (작품 상세·닮은 작품에는 나옴) |
 | | image | VARCHAR(200) | | 축소한 이미지 경로 (`media/`) |
 | | source_image_url | VARCHAR(500) | | 원본 이미지 URL |
@@ -711,6 +711,11 @@ main ──●────────────●─────────
 #### ⑪·⑫ 작품 상세·닮은 작품
 - ⑪ `200 OK` `{ "id": 345, "title": "...", "artist_name": "...", "artist_bio": "...", "year": "1889", "classification": "Paintings", "image_url": "..." }`. 에러 `404`
 - ⑫ `200 OK` 작품 5점 목록 (⑪ 형식에서 `artist_bio` 제외), 같은 작품 제외, 임베딩 유사도 순. 에러 `404`
+- 구현 (3.8, `artworks/`): 뷰 `artwork_detail`(⑪), `artwork_similar`(⑫). 닮은 작품은 `search.py`의 `similar_artworks(artwork)`가 고른다
+  - `artist_bio`는 Met의 작가 기본 정보(`display_bio`) 원문이다. 작자 미상이거나 정보가 없으면 빈 문자열. AI가 만든 분위기 설명·밝기·긴장도는 내보내지 않는다 (NF08)
+  - 닮은 작품 후보는 화면에 보일 수 있는 작품(퍼블릭 도메인, 이미지 있음) 408점이다. 누드 작품은 나오고, 민감한 장면(죽음·폭력·고통)은 먼저 권하지 않으려고 뺐다. 민감한 작품의 상세에서도 닮은 작품은 보인다
+  - 임베딩이 없는 작품이면 빈 목록(`200`)을 돌려준다. 후보 벡터는 첫 요청 때 한 번 읽어 메모리에 두고, 계산은 1~2ms
+  - 확인 (12/21, 실제 작품): 호쿠사이 「가나가와 해변의 높은 파도 아래」 → 오가타 고린 「거친 파도」, 르 그레의 파도 사진 / 고흐 「사이프러스가 있는 밀밭」 → 라위스달 「밀밭」, 고흐의 다른 작품 3점
 
 #### ⑬~⑯ 감상·공감
 - ⑬ `GET` → `200 OK` `[ { "id": 31, "nickname": "...", "content": "...", "likes": 4, "liked": true, "is_mine": false, "created_at": "..." } ]`
@@ -964,6 +969,7 @@ python manage.py migrate
 python manage.py loaddata fixtures/artworks.json          # 작품 450점 + 분위기 정보
 python manage.py loaddata fixtures/embeddings.json.gz     # 임베딩 450점 (압축 파일을 그대로 읽는다. GMS 키 없이 된다)
 python manage.py download_images                          # 이미지 450장 (약 1.4GB 받아 265MB 저장)
+python manage.py loaddata fixtures/community.json         # 샘플 회원 6명, 감상 30개, 공감 80개 (작품을 넣은 뒤에)
 python manage.py create_test_exhibitions                  # 시험용 전시 2개 (AI 호출 없음)
 ```
 
@@ -972,6 +978,9 @@ python manage.py create_test_exhibitions                  # 시험용 전시 2�
 - 임베딩도 fixture로 공유한다 (12/21). 같은 문서를 다시 임베딩하면 거의 같지만 똑같지는 않다 (5점 비교: 코사인 0.999999, 값 차이 최대 0.0002) → 두 사람과 채점 환경이 같은 벡터를 써야 같은 마음에 같은 후보가 나온다
   - 작품이나 임베딩 문서를 바꾸면: `python manage.py embed_artworks --redo` → `python manage.py dumpdata artworks.ArtworkEmbedding -o fixtures/embeddings.json.gz` → 커밋
   - 전에 `embed_artworks`로 만든 임베딩이 있어도 `loaddata`가 같은 번호를 덮어쓴다. 번호가 달라 오류가 나면 `ArtworkEmbedding`을 지우고 다시 넣는다
+- 커뮤니티 샘플(`community.json`, 12/21)은 직접 쓴 감상이다 (명세서 NF1304). 작품 14점에 감상 30개라 감상 모음의 쪽 넘기기와 공감순을 볼 수 있다
+  - 샘플 회원 `sample01`~`sample06`은 비밀번호가 없어 로그인할 수 없다. 회원은 번호 없이 아이디로 넣으므로 먼저 가입한 회원을 덮어쓰지 않는다
+  - 감상 1~30번, 공감 1~80번은 번호로 넣는다 → 다시 넣어도 늘지 않지만, 같은 번호로 이미 쓴 감상이 있으면 덮어쓴다. DB를 처음 만들 때 넣는다
 - `.env`의 `CHAT_MODEL`은 `.env.example`과 같은 값으로 맞춘다
 - 프론트는 `frontend/.env.example`을 `.env.local`로 복사해야 백엔드를 부를 수 있다
 

@@ -35,4 +35,5 @@
 | 12/21 | 최원준 | Claude Code | 개발 | 전시 생성 API(`views.exhibition_create`, `builder.py`)와 테스트 작성, 카드 API에 요청 횟수 제한 추가 | API 명세 ①대로 만들게 함. 실제 서버에 요청을 보내 응답·걸린 시간(12초)·원문 미저장을 확인하는 시험은 Claude Code가 실행 |
 | 12/21 | 최원준 | Claude Code | 개발 | 관람 신호·관람자 수 API(`visits/views.py`)와 테스트 작성, 20명 동시 접속 시험 | API 명세 ③④대로 만들게 함. 동시 접속 시험에서 `database is locked`가 나온 것을 Claude Code가 서버 로그로 찾아 SQLite 트랜잭션 설정을 바꿨고, 바꾼 뒤 수치를 다시 재어 확인 |
 | 12/21 | 최원준 | Claude Code | 개발 | 감상·공감 모델과 API(`reflections/`), 테스트 작성 | API 명세 ⑬~⑯대로 만들게 함. 지워진 전시 번호가 와도 감상은 저장하는 것, 쓰기만 요청 횟수를 세는 것은 Claude Code가 제안. 실제 서버에서 가입 → 작성 → 공감 → 수정 → 탈퇴 흐름을 돌리는 시험도 Claude Code가 실행 |
+| 12/21 | 최원준 | Claude Code | 개발·데이터 | 작품 상세·닮은 작품 API(`artworks/views.py`, `search.similar_artworks`)와 테스트, 커뮤니티 샘플 fixture(`community.json`) 작성 | API 명세 ⑪⑫대로 만들게 함. 닮은 작품에서 민감한 장면을 빼는 것, 샘플 회원을 로그인할 수 없게 하는 것은 Claude Code가 제안. 샘플 감상 30개의 문장도 Claude Code가 썼으므로 5.1에서 직접 읽고 고친다 |
 | | | | | | |

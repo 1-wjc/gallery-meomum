@@ -3,6 +3,8 @@
     ArtworkListSerializer(artwork).data
     -> {'id': 345, 'title': '...', 'artist_name': '...', 'year': '1889',
         'classification': 'Paintings', 'image_url': '/media/artworks/345.jpg'}
+
+    ArtworkSerializer(artwork).data   -> 위에 'artist_bio' 를 더한 작품 상세 (API 명세 ⑪)
 """
 
 from rest_framework import serializers
@@ -33,6 +35,19 @@ class ArtworkListSerializer(serializers.ModelSerializer):
 
     def get_image_url(self, obj):
         return public_image_url(obj)
+
+
+class ArtworkSerializer(ArtworkListSerializer):
+    """작품 상세 (API 명세 ⑪). 목록의 작품에 작가 기본 정보를 더한다"""
+    # Met 가 적은 작가 기본 정보 (국적·생몰년). 작자 미상이거나 정보가 없으면 빈 문자열
+    artist_bio = serializers.SerializerMethodField()
+
+    class Meta(ArtworkListSerializer.Meta):
+        # AI 가 만든 분위기 설명·밝기·긴장도는 검색용이라 내보내지 않는다 (NF08)
+        fields = ('id', 'title', 'artist_name', 'artist_bio', 'year', 'classification', 'image_url',)
+
+    def get_artist_bio(self, obj):
+        return (obj.artist.display_bio or '') if obj.artist else ''
 
 
 class CardArtworkSerializer(ArtworkListSerializer):
