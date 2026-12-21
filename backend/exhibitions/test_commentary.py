@@ -63,13 +63,18 @@ class ExhibitionTextsTest(WritingTestCase):
         return self.ask(lambda: write_exhibition_texts(self.artworks[:count], KEYWORDS), *answers)
 
     def texts(self, count=6, title='말이 멎은 자리'):
-        return {'title': title, 'commentaries': [f'{number}번 작품 해설입니다.' for number in range(1, count + 1)]}
+        return {'title': title, 'commentaries': [[f'{number}번 재료.', f'{number}번 작가.'] for number in range(1, count + 1)]}
 
     def test_returns_title_and_commentaries_in_order(self):
         result = self.write(self.texts())
         self.assertEqual(result['title'], '말이 멎은 자리')
-        self.assertEqual(result['commentaries'], [f'{number}번 작품 해설입니다.' for number in range(1, 7)])
+        # 구절마다 줄바꿈으로 이어 붙인다
+        self.assertEqual(result['commentaries'], [f'{number}번 재료.\n{number}번 작가.' for number in range(1, 7)])
         self.assertEqual(self.run_llm.call_count, 1)   # 해설 6개와 제목을 호출 1번으로
+
+    def test_commas_are_normalized(self):
+        texts = {**self.texts(), 'commentaries': [['실내、여성、지도를 담은 회화.']] * 6}
+        self.assertEqual(self.write(texts)['commentaries'][0], '실내, 여성, 지도를 담은 회화.')
 
     def test_works_for_five_artworks(self):
         result = self.write(self.texts(count=5), count=5)
@@ -91,14 +96,17 @@ class ExhibitionTextsTest(WritingTestCase):
         log = AiLog.objects.get()
         self.assertEqual((log.feature, log.status, log.model), ('commentary', 'success', 'test-chat'))
         self.assertIn('<작품 6>', log.prompt)   # 입력 원문이 없는 프롬프트라 남긴다
-        self.assertTrue(log.response.startswith('말이 멎은 자리\n1번 작품 해설입니다.'))
+        self.assertTrue(log.response.startswith('말이 멎은 자리\n1번 재료. 1번 작가.'))
 
     def test_retries_when_format_is_wrong(self):
         wrong = [
             self.texts(count=5),                       # 해설이 하나 모자람
             self.texts(title='치유의 방'),               # 금지어
             self.texts(title='열여섯 글자를 넘기는 아주 긴 전시 제목'),
-            {**self.texts(), 'commentaries': ['가' * 301] * 6},   # 너무 긴 해설
+            {**self.texts(), 'commentaries': [['가' * 201]] * 6},   # 너무 긴 해설
+            {**self.texts(), 'commentaries': ['구절 목록이 아니라 글 하나'] * 6},
+            {**self.texts(), 'commentaries': [['펜과 갈색 잉크; 펜과 갈색 잉크 테두리선.']] * 6},   # 재료 원문의 덧붙임을 그대로 옮김
+            {**self.texts(), 'commentaries': [['하나.', '둘.', '셋.', '넷.']] * 6},   # 구절이 너무 많음
         ]
         for bad in wrong:
             result = self.write(bad, self.texts())
@@ -108,9 +116,9 @@ class ExhibitionTextsTest(WritingTestCase):
     def test_falls_back_to_facts_when_llm_fails(self):
         result = self.write(OpenAIError('시간 초과'), '죄송합니다')
         self.assertEqual(result['title'], '고요 · 피로 · 침묵')
-        self.assertEqual(result['commentaries'][0], 'Auguste Renoir · 1878 · Oil on canvas')
-        self.assertEqual(result['commentaries'][1], '작가 미상 · 1878 · Oil on canvas')
-        self.assertEqual(result['commentaries'][5], '작가 미상')
+        self.assertEqual(result['commentaries'][0], 'Oil on canvas\nFrench, Limoges 1841–1919 Cagnes-sur-Mer')
+        self.assertEqual(result['commentaries'][1], 'Oil on canvas')
+        self.assertEqual(result['commentaries'][5], '')   # 정보가 없으면 지어내지 않고 비워 둔다
         self.assertEqual(list(AiLog.objects.values_list('status', flat=True)), ['fail', 'fail'])
 
 
