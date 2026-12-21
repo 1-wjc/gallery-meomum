@@ -30,8 +30,13 @@
       {{ item.commentary }}
     </p>
 
-    <!-- 작품이 바뀌면 key 가 바뀌어 타이머가 새로 시작된다 -->
-    <StayTimer :key="item.artwork.id" />
+    <!-- 작품이 바뀌면 key 가 바뀌어 타이머와 관람 신호가 새로 시작된다 -->
+    <StayTimer :key="item.artwork.id">
+      <ViewerCount
+        :exhibition-id="exhibitionId"
+        :artwork-id="item.artwork.id"
+      />
+    </StayTimer>
 
     <RouterLink
       class="action"
@@ -45,6 +50,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import StayTimer from '@/components/StayTimer.vue'
+import ViewerCount from '@/components/ViewerCount.vue'
 
 // 감정 곡선 역할 -> 화면에 보이는 이름
 const ROLE_LABELS = {
@@ -57,6 +63,7 @@ defineProps({
   item: Object,     // 전시 작품 1점 { position, role, commentary, artwork }
   index: Number,    // 걸린 순서 중 몇 번째인지 (0부터)
   total: Number,    // 전체 작품 수
+  exhibitionId: Number,   // 관람 신호에 함께 보낸다
 })
 const emit = defineEmits(['close'])
 
