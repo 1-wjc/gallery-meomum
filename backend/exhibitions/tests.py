@@ -4,10 +4,12 @@
 """
 
 from io import StringIO
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import TestCase
+from openai import OpenAIError
 from rest_framework.test import APIClient
 
 from artworks.models import Artist, Artwork
@@ -22,6 +24,10 @@ class ExhibitionApiTest(TestCase):
 
     def setUp(self):
         self.client = APIClient()
+        # 카드 한 줄은 LLM 이 만든다 -> 테스트에서는 GMS 를 부르지 않게 실패시켜 기본 문장(DEFAULT_LINE)이 나오게 한다
+        patcher = patch('exhibitions.ai.run_llm', side_effect=OpenAIError('테스트에서는 부르지 않는다'))
+        patcher.start()
+        self.addCleanup(patcher.stop)
         artist = Artist.objects.create(name='Vincent van Gogh')
         # 일부러 6 -> 1 순서로 만든다 -> 응답이 position 순서로 정렬되는지 본다
         self.artworks = []

@@ -336,6 +336,8 @@ result = ask_json(
 )
 ```
 
+- 해설과 전시 제목은 `exhibitions/commentary.py`의 `write_exhibition_texts`가 호출 1번으로 만들고, 카드 한 줄은 `exhibitions/card_line.py`의 `make_card_line`이 만든다. 둘 다 LLM이 끝내 실패하면 작품 기본 정보·고정 문장으로 채워 돌려준다 (`AiError`를 밖으로 내지 않는다).
+- 프롬프트에 넣는 작품 정보는 `commentary.py`의 `artwork_facts(artwork)` 한 곳에서 만든다. AI가 만든 분위기 설명(`mood_description`)은 넣지 않는다.
 - JSON 응답은 코드블록(```` ```json ````)을 벗기고 `json.loads` 한 뒤 형식을 검사한다. 실패하면 `None`.
 - 프롬프트는 f-string 안에서 입력을 `<태그>`로 감싼다. 해설 프롬프트에는 작품 기본 정보와 작가 정보(`display_bio`, `bio_text`)만 넣는다.
 - 호출마다 `AiLog`에 기능, 모델, 토큰, 응답 시간, 성공 여부를 남긴다. 마음 해석(`interpret`)과 재선택(`select`)은 입력 원문이 들어 있으므로 프롬프트를 저장하지 않는다. 원문이 들어가는 기능을 새로 만들면 `ai.py`의 `PRIVATE_FEATURES`에 넣는다.

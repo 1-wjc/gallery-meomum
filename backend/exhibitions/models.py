@@ -33,7 +33,7 @@ class ExhibitionItem(models.Model):
     artwork = models.ForeignKey('artworks.Artwork', on_delete=models.CASCADE)
     position = models.PositiveSmallIntegerField()   # 1~6, 벽에 걸리는 순서
     role = models.CharField(max_length=20, choices=Role.choices)
-    commentary = models.TextField()   # 해설 2~3문장
+    commentary = models.TextField()   # 해설: 사실만 적은 짧은 구절 1~3개
 
     class Meta:
         db_table = 'exhibition_items'
