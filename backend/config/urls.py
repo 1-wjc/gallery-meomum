@@ -7,6 +7,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/v1/accounts/', include('accounts.urls')),
     path('api/v1/', include('exhibitions.urls')),
     # API 를 만들 때 아래 줄의 주석을 풀고 각 앱에 urls.py 를 만든다
     # path('api/v1/', include('artworks.urls')),
