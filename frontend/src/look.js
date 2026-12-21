@@ -69,6 +69,7 @@ export const MATERIALS = {
 }
 
 // 작품 분류(classification)별 액자 // => 실제 미술관처럼 유화는 두꺼운 테두리, 종이 작품은 얇은 테두리 + 흰 매트
+// 블렌더 액자(아래 FRAME_MODELS)를 못 불러왔을 때와 회색 모드의 단순한 테두리에도 쓴다
 // border: 테두리 폭(m), depth: 벽에서 튀어나온 두께, mat: 그림 둘레 매트 폭 (0이면 없음)
 export const FRAMES = {
   // 유화: 차분한 금박 테두리, 매트 없음
@@ -80,6 +81,30 @@ export const FRAMES = {
   // 사진: 얇은 검정 금속 + 매트
   Photographs: { border: 0.022, depth: 0.035, mat: 0.1, color: PALETTE.text, metalness: 0.5, roughness: 0.4 },
 }
+
+// 블렌더 액자 10종 (pipeline/blender/frames.py) // => 색은 텍스처에 들어 있고 tint 를 곱한다. '#ffffff' = 텍스처 색 그대로
+export const FRAME_MODELS = {
+  leaf: { tint: '#ffffff', normalScale: 1 },           // 넓은 잎 조각 금박
+  ogee: { tint: '#ffffff', normalScale: 1 },           // 덩굴 조각 + 모서리 장식 금박
+  swept: { tint: '#ffffff', normalScale: 1 },          // 조개 모서리, 물결 외곽선
+  neoclassical: { tint: '#ffffff', normalScale: 1 },   // 잎 띠 + 구슬 줄
+  cassetta: { tint: '#ffffff', normalScale: 1 },       // 꼬인 끈 두 줄 + 평평한 띠
+  salvator: { tint: '#ffffff', normalScale: 1 },       // 갈색 몰딩 + 금빛 안쪽
+  ripple: { tint: '#ffffff', normalScale: 1 },         // 흑단 잔물결 + 거북 등딱지 무늬
+  ebony: { tint: '#ffffff', normalScale: 1 },          // 검은 흑단 + 금빛 안쪽 테두리
+  astragal: { tint: '#ffffff', normalScale: 1 },       // 긴 구슬·짧은 구슬의 가는 금빛
+  biedermeier: { tint: '#ffffff', normalScale: 1 },    // 단풍나무 무늬목
+}
+
+// 작품 종류별로 어울리는 액자 // => 종류마다 6종 이상이라 같은 종류로만 6점이 걸려도 겹치지 않는다
+const PAPER_FRAMES = ['biedermeier', 'astragal', 'ebony', 'cassetta', 'ripple', 'salvator']
+export const FRAME_CHOICES = {
+  Paintings: ['swept', 'salvator', 'leaf', 'ripple', 'ogee', 'ebony', 'neoclassical', 'cassetta'],
+  Drawings: PAPER_FRAMES,
+  Prints: PAPER_FRAMES,
+  Photographs: PAPER_FRAMES,
+}
+export const PAPER_FRAME_SCALE = 0.6   // 매트가 있는 종이 작품은 테두리를 가늘게
 
 // 회색 모드 (/exhibitions/:id?look=gray) // => 재질·색·그려 넣은 빛을 끄고 구도와 가독성만 본다. 작품 그림은 그대로
 export const GRAYBOX = {
@@ -96,9 +121,16 @@ export const grayMaterial = function (color) {
   return { color, roughness: 1, metalness: 0 }
 }
 
-// 분류에 맞는 액자를 돌려준다. 모르는 분류는 판화와 같게
+// 작품 분류를 액자 종류로 바꾼다. 모르는 분류는 판화와 같게
+// => Met 는 미국 유화의 분류를 비워 둔다. 패널화도 유화와 같은 액자를 쓴다
+export const frameKind = function (classification) {
+  if (!classification || classification === 'Paintings-Panels') return 'Paintings'
+  return FRAMES[classification] ? classification : 'Prints'
+}
+
+// 분류에 맞는 액자를 돌려준다
 export const frameFor = function (classification) {
-  return FRAMES[classification] || FRAMES.Prints
+  return FRAMES[frameKind(classification)]
 }
 
 // ------------------------------------------------------------

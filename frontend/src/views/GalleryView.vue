@@ -17,6 +17,7 @@
     >
       <GalleryRoom
         :items="exhibition.items"
+        :exhibition-id="exhibition.id"
         :focused-id="focusedId"
         :api-url="store.API_URL"
         :covered-area="coveredArea"
