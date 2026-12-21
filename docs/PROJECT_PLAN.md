@@ -296,7 +296,7 @@ main ──●────────────●─────────
 | 작가 기본 정보 | 작가 국적, 생몰년 등 (`artistDisplayBio`, `artistNationality`, `artistBeginDate`, `artistEndDate`) | Met Collection API (작품 상세 응답) | REST API → `artists.display_bio` 저장 | 해설 근거 | 12/11 |
 | 작가 상세 정보 | 작가 생애·활동 사실 정보 | 크롤링 대상 사이트 확정 필요 | requests + BeautifulSoup 크롤링 (robots.txt·이용약관 확인 후) → `artists.bio_text` | 해설 근거 보강 | 여유 시 |
 | 작품 분위기 정보 | 이미지를 보고 만든 분위기 설명(영어 2~3문장), 밝기(valence)·긴장도(arousal) 1~5, 민감·누드 여부. **AI가 만든 값이라 검색·감정 곡선에만 쓰고 화면과 해설에는 쓰지 않는다** (NF08) | SSAFY GMS (`gpt-5-mini`, 12/11 종료 전 생성) | 이미지를 512px로 줄여 요청(`describe_moods`) → DB 저장, fixture로 공유 | 임베딩 문서, 감정 곡선 정렬 | 12/11 |
-| 작품 임베딩 | 작품 정보(제목·작가·연도·분류·기법·주제 태그)와 분위기 설명을 한 문단으로 묶어 만든 벡터 | SSAFY GMS `text-embedding-3-small` | 100개씩 묶어 요청(`embed_artworks`) → DB 저장 | 후보 작품 검색, 닮은 작품 추천 (코사인 유사도) | 12/17 |
+| 작품 임베딩 | 작품 정보(제목·작가·연도·분류·기법·주제 태그)와 분위기 설명을 한 문단으로 묶어 만든 벡터 | SSAFY GMS `text-embedding-3-small` | 100개씩 묶어 요청(`embed_artworks`) → DB 저장, fixture(`embeddings.json.gz`)로 공유 | 후보 작품 검색, 닮은 작품 추천 (코사인 유사도) | 12/17 |
 | 시연용 전시 | 미리 생성한 전시 3개 | 직접 생성 | fixture(`.json`) → `loaddata` | AI 장애 시 시연 | 12/23 |
 | 커뮤니티 샘플 | 샘플 회원, 작품별 감상, 공감 | 직접 작성 | fixture(`.json`) → `loaddata` | 감상 목록·감상 모음·공감 시연 (명세서 NF1304) | 12/21 |
 | 국립현대미술관 저작권 만료 소장품 | 한국 근대 작품 | 공공데이터포털 | API (공공누리 1유형, 출처 표시) | Could | 여유 시 |
@@ -901,13 +901,16 @@ main ──●────────────●─────────
 ```bash
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py loaddata fixtures/artworks.json   # 작품 450점 + 분위기 정보
-python manage.py download_images                   # 이미지 450장 (약 1.4GB 받아 265MB 저장)
-python manage.py embed_artworks                    # 임베딩 450점 (GMS 키 필요)
+python manage.py loaddata fixtures/artworks.json          # 작품 450점 + 분위기 정보
+python manage.py loaddata fixtures/embeddings.json.gz     # 임베딩 450점 (압축 파일을 그대로 읽는다. GMS 키 없이 된다)
+python manage.py download_images                          # 이미지 450장 (약 1.4GB 받아 265MB 저장)
 ```
 
 - 이미 받은 적이 있어도 fixture가 바뀌면 `migrate` → `loaddata`를 다시 실행한다 (이미지와 임베딩은 있는 것을 건너뛴다)
 - 분위기 정보는 다시 만들면 값이 달라지므로 fixture로 공유한다 (`describe_moods`는 새 작품을 넣을 때만 실행)
+- 임베딩도 fixture로 공유한다 (12/21). 같은 문서를 다시 임베딩하면 거의 같지만 똑같지는 않다 (5점 비교: 코사인 0.999999, 값 차이 최대 0.0002) → 두 사람과 채점 환경이 같은 벡터를 써야 같은 마음에 같은 후보가 나온다
+  - 작품이나 임베딩 문서를 바꾸면: `python manage.py embed_artworks --redo` → `python manage.py dumpdata artworks.ArtworkEmbedding -o fixtures/embeddings.json.gz` → 커밋
+  - 전에 `embed_artworks`로 만든 임베딩이 있어도 `loaddata`가 같은 번호를 덮어쓴다. 번호가 달라 오류가 나면 `ArtworkEmbedding`을 지우고 다시 넣는다
 - `.env`의 `CHAT_MODEL`은 `.env.example`과 같은 값으로 맞춘다
 
 ---
