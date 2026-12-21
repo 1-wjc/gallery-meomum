@@ -27,9 +27,10 @@ class AiError(Exception):
     """AI 응답을 끝내 받지 못했다 -> 전시 생성 API 가 503 과 시연용 전시로 안내한다"""
 
 
-def save_log(feature, model, start, ok, prompt=None, response='', tokens=None):
+def save_log(feature, model, start, ok, prompt=None, response='', tokens=None, exhibition=None):
     """AI 호출 1번을 AiLog 에 남긴다"""
     AiLog.objects.create(
+        exhibition=exhibition,
         feature=feature,
         model=model,
         prompt=prompt,
@@ -40,8 +41,8 @@ def save_log(feature, model, start, ok, prompt=None, response='', tokens=None):
     )
 
 
-def ask_json(feature, prompt, is_valid, to_log):
-    """LLM 에 물어 is_valid 를 통과한 JSON(dict)을 돌려준다. 끝내 실패하면 AiError. to_log 는 로그에 남길 응답 요약"""
+def ask_json(feature, prompt, is_valid, to_log, exhibition=None):
+    """LLM 에 물어 is_valid 를 통과한 JSON(dict)을 돌려준다. 끝내 실패하면 AiError. to_log 는 로그에 남길 응답 요약, exhibition 은 로그에 연결할 전시"""
     for _ in range(TRIES):
         start = time.monotonic()
         result, tokens, reason = None, None, '형식 오류'
@@ -56,6 +57,7 @@ def ask_json(feature, prompt, is_valid, to_log):
             prompt=None if feature in PRIVATE_FEATURES else prompt,
             response=to_log(result) if ok else reason,
             tokens=tokens,
+            exhibition=exhibition,
         )
         if ok:
             return result

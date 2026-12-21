@@ -130,6 +130,7 @@ const metaText = function (artwork) {
   margin: 4px 0;
   font-size: 16px;
   line-height: 1.7;
+  white-space: pre-line;   /* 해설은 구절마다 줄바꿈(\n)으로 온다 */
 }
 
 .action {
