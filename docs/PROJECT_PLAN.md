@@ -72,7 +72,9 @@ main ──●────────────●─────────
 | 김현재 | `feature/entrance` | 4.6 |
 | 김현재 | `feature/card` | 3.4, 4.7 |
 | 김현재 | `feature/api-connect` | 4.8, 4.9 |
-| 최원준 | `feature/accounts` | 3.5, 3.6, 4.10 |
+| 최원준 | `feature/accounts` | 3.5 |
+| 최원준 | `feature/accounts-api` | 3.6 |
+| 최원준 | `feature/accounts-view` | 4.10 |
 | 최원준 | `feature/met-collect` | 2.1~2.3 |
 | 최원준 | `feature/curation` | 2.5, 2.6 |
 | 최원준 | `feature/commentary` | 2.8 |
@@ -296,7 +298,7 @@ main ──●────────────●─────────
 | 작가 기본 정보 | 작가 국적, 생몰년 등 (`artistDisplayBio`, `artistNationality`, `artistBeginDate`, `artistEndDate`) | Met Collection API (작품 상세 응답) | REST API → `artists.display_bio` 저장 | 해설 근거 | 12/11 |
 | 작가 상세 정보 | 작가 생애·활동 사실 정보 | 크롤링 대상 사이트 확정 필요 | requests + BeautifulSoup 크롤링 (robots.txt·이용약관 확인 후) → `artists.bio_text` | 해설 근거 보강 | 여유 시 |
 | 작품 분위기 정보 | 이미지를 보고 만든 분위기 설명(영어 2~3문장), 밝기(valence)·긴장도(arousal) 1~5, 민감·누드 여부. **AI가 만든 값이라 검색·감정 곡선에만 쓰고 화면과 해설에는 쓰지 않는다** (NF08) | SSAFY GMS (`gpt-5-mini`, 12/11 종료 전 생성) | 이미지를 512px로 줄여 요청(`describe_moods`) → DB 저장, fixture로 공유 | 임베딩 문서, 감정 곡선 정렬 | 12/11 |
-| 작품 임베딩 | 작품 정보(제목·작가·연도·분류·기법·주제 태그)와 분위기 설명을 한 문단으로 묶어 만든 벡터 | SSAFY GMS `text-embedding-3-small` | 100개씩 묶어 요청(`embed_artworks`) → DB 저장 | 후보 작품 검색, 닮은 작품 추천 (코사인 유사도) | 12/17 |
+| 작품 임베딩 | 작품 정보(제목·작가·연도·분류·기법·주제 태그)와 분위기 설명을 한 문단으로 묶어 만든 벡터 | SSAFY GMS `text-embedding-3-small` | 100개씩 묶어 요청(`embed_artworks`) → DB 저장, fixture(`embeddings.json.gz`)로 공유 | 후보 작품 검색, 닮은 작품 추천 (코사인 유사도) | 12/17 |
 | 시연용 전시 | 미리 생성한 전시 3개 | 직접 생성 | fixture(`.json`) → `loaddata` | AI 장애 시 시연 | 12/23 |
 | 커뮤니티 샘플 | 샘플 회원, 작품별 감상, 공감 | 직접 작성 | fixture(`.json`) → `loaddata` | 감상 목록·감상 모음·공감 시연 (명세서 NF1304) | 12/21 |
 | 국립현대미술관 저작권 만료 소장품 | 한국 근대 작품 | 공공데이터포털 | API (공공누리 1유형, 출처 표시) | Could | 여유 시 |
@@ -447,7 +449,7 @@ main ──●────────────●─────────
 
 - 관람자 수는 `visits`에서 `artwork_id`가 같고 `last_seen_at`이 최근 30초 안인 행을 센다. heartbeat는 회원과 연결하지 않는 익명 신호다.
 - 관람 기록(마이페이지)은 `exhibitions`·`cards`·`reflections`의 `user_id`와 `created_at`으로 날짜별로 묶는다.
-- 회원 탈퇴 시 그 회원의 `exhibitions`(+`exhibition_items`)·`cards`·`reflections`·`reflection_likes`를 함께 삭제한다 (`on_delete=CASCADE`). 세부 처리는 구현 후 구체화한다.
+- 회원 탈퇴 시 그 회원의 `exhibitions`(+`exhibition_items`)·`cards`·`reflections`·`reflection_likes`를 함께 삭제한다 (`on_delete=CASCADE`). 로그인 토큰도 함께 지워진다. 다른 회원의 전시, 비회원 전시, 작품은 남는다 (테스트로 확인, 3.6).
 - 사용자 모델은 처음부터 `accounts.User`로 두고 `AUTH_USER_MODEL`을 설정한다. 이미 만든 첫 마이그레이션은 데이터가 쌓이기 전에 다시 만든다 (WBS 3.5).
 - `ai_logs`로 기능별 호출 수, 토큰, 실패율을 보고 프롬프트를 고친다.
 - 그림 원본: [images/src/erd.mmd](images/src/erd.mmd)
@@ -653,8 +655,15 @@ main ──●────────────●─────────
 #### ⑥~⑨ 회원 (dj-rest-auth)
 - ⑥ 회원가입 요청 `{ "username": "...", "password1": "...", "password2": "...", "nickname": "..." }` → `201 Created` `{ "key": "<token>" }`. 에러 `400` (중복 아이디, 비밀번호 불일치·규칙 위반)
 - ⑦ 로그인 요청 `{ "username": "...", "password": "..." }` → `200 OK` `{ "key": "<token>" }`. 에러 `400` (아이디·비밀번호 불일치)
-- ⑧ 로그아웃 → `200 OK`
-- ⑨ `GET` → `200 OK` `{ "id": 3, "username": "...", "nickname": "..." }` / `DELETE`(탈퇴) → `204 No Content`. 에러 `401` (토큰 없음)
+- ⑧ 로그아웃 → `200 OK` `{ "detail": "..." }`. 에러 `401` (토큰 없음)
+- ⑨ `GET` → `200 OK` `{ "id": 3, "username": "...", "nickname": "..." }` / `DELETE`(탈퇴) → `204 No Content`. 에러 `401` (토큰 없음·폐기된 토큰)
+- 구현 (3.6, `accounts/`): 가입·로그인·로그아웃은 dj-rest-auth 뷰, 내 정보·탈퇴는 `views.user_detail`
+  - `400` 응답은 `{ "칸 이름": ["메시지"] }` 모양이다. 칸 하나에 묶이지 않는 오류(비밀번호 불일치, 로그인 실패)는 `non_field_errors`에 담긴다. 메시지는 한국어
+  - 닉네임은 1~20자(앞뒤 공백 제거), 아이디는 대소문자만 달라도 중복으로 본다. 이메일은 보내도 받지 않는다
+  - 가입·로그인은 같은 IP에서 합쳐서 1분에 60번까지 → 넘으면 `429`
+  - 토큰은 회원당 1개다. 다른 기기에서 로그인해도 같은 토큰을 받고, 한 곳에서 로그아웃하면 모든 기기에서 로그아웃된다
+  - 세션·쿠키는 쓰지 않는다 (응답에 쿠키 없음). 토큰이 틀리면 로그인이 필요 없는 API도 `401`을 돌려주므로, 프론트는 `401`을 받으면 저장한 토큰을 지운다 (4.10)
+  - 탈퇴는 토큰만 확인하고 바로 지운다. "정말 탈퇴할까요?" 확인은 화면(4.13)에서 한다
 
 #### ⑩ `GET /api/v1/accounts/history/` — 마이페이지
 - 응답 `200 OK` (날짜 내림차순)
@@ -836,7 +845,7 @@ main ──●────────────●─────────
 | 3.3 | heartbeat·관람자 수 API | 최원준 | 12-21 | 12-21 | 3.1 | |
 | 3.4 | 전시 조회·카드 API (회원 기록) | 김현재 | 12-21 | 12-21 | 3.1, 3.5 | 완료 (12-11, 카드 한 줄은 고정 문장) |
 | 3.5 | `accounts` 앱·사용자 모델(User) 추가, 마이그레이션 다시 만들기 | 최원준 | 12-11 | 12-11 | 3.1 | 완료 |
-| 3.6 | 회원 API (dj-rest-auth: 가입·로그인·로그아웃·탈퇴) | 최원준 | 12-17 | 12-17 | 3.5 | |
+| 3.6 | 회원 API (dj-rest-auth: 가입·로그인·로그아웃·탈퇴) | 최원준 | 12-17 | 12-17 | 3.5 | 완료 (12-18) |
 | 3.7 | 감상·공감 모델·API, 감상 모음 API | 최원준 | 12-18 | 12-18 | 3.6 | |
 | 3.8 | 작품 상세·닮은 작품·마이페이지 API, 커뮤니티 fixture | 최원준 | 12-21 | 12-21 | 3.7, 2.3 | |
 | 4.0 | **Phase 4. 프론트엔드·3D 개발** | | 12-11 | 12-22 | | |
@@ -902,14 +911,17 @@ main ──●────────────●─────────
 ```bash
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py loaddata fixtures/artworks.json   # 작품 450점 + 분위기 정보
-python manage.py download_images                   # 이미지 450장 (약 1.4GB 받아 265MB 저장)
-python manage.py embed_artworks                    # 임베딩 450점 (GMS 키 필요)
-python manage.py create_test_exhibitions           # 시험용 전시 2개 (AI 호출 없음)
+python manage.py loaddata fixtures/artworks.json          # 작품 450점 + 분위기 정보
+python manage.py loaddata fixtures/embeddings.json.gz     # 임베딩 450점 (압축 파일을 그대로 읽는다. GMS 키 없이 된다)
+python manage.py download_images                          # 이미지 450장 (약 1.4GB 받아 265MB 저장)
+python manage.py create_test_exhibitions                  # 시험용 전시 2개 (AI 호출 없음)
 ```
 
 - 이미 받은 적이 있어도 fixture가 바뀌면 `migrate` → `loaddata`를 다시 실행한다 (이미지와 임베딩은 있는 것을 건너뛴다)
 - 분위기 정보는 다시 만들면 값이 달라지므로 fixture로 공유한다 (`describe_moods`는 새 작품을 넣을 때만 실행)
+- 임베딩도 fixture로 공유한다 (12/21). 같은 문서를 다시 임베딩하면 거의 같지만 똑같지는 않다 (5점 비교: 코사인 0.999999, 값 차이 최대 0.0002) → 두 사람과 채점 환경이 같은 벡터를 써야 같은 마음에 같은 후보가 나온다
+  - 작품이나 임베딩 문서를 바꾸면: `python manage.py embed_artworks --redo` → `python manage.py dumpdata artworks.ArtworkEmbedding -o fixtures/embeddings.json.gz` → 커밋
+  - 전에 `embed_artworks`로 만든 임베딩이 있어도 `loaddata`가 같은 번호를 덮어쓴다. 번호가 달라 오류가 나면 `ArtworkEmbedding`을 지우고 다시 넣는다
 - `.env`의 `CHAT_MODEL`은 `.env.example`과 같은 값으로 맞춘다
 - 프론트는 `frontend/.env.example`을 `.env.local`로 복사해야 백엔드를 부를 수 있다
 
@@ -980,7 +992,7 @@ python manage.py create_test_exhibitions           # 시험용 전시 2개 (AI �
 - [x] 페이지 수 → 8개 (12/11)
 - [x] 인증 → dj-rest-auth 토큰 인증, 회원가입·마이페이지 추가 (12/11)
 - [ ] **GitLab `13-pjt` 이전**: 팀 대표 계정, 이전 시점, GitHub 처리 (명세서 필수, 제출 전까지)
-- [ ] 회원 탈퇴 세부 처리 (구현 후 구체화)
+- [x] 회원 탈퇴 세부 처리 → 토큰 확인 뒤 즉시 삭제, 회원의 전시·카드·토큰 함께 삭제 (12/18). 감상·공감은 3.7에서 같은 방식으로 잇는다
 - [x] 이미지 임베딩(CLIP) 추가 여부 → 추가하지 않음. 분위기 설명 + LLM 재선택으로 기준 통과 (12/17)
 - [ ] 작가 정보 크롤링 대상 사이트 (여유 시, robots.txt·이용약관 확인)
 - [ ] **작품 500점 이상 채우기** (명세서 NF1303): 현재 하이라이트 450점. 나머지 50점 이상을 어떤 기준으로 채울지 결정. 검색 테스트에서 작품이 부족했던 마음(화, 설렘, 새로운 시작, 겨울)을 채우는 방안 검토
