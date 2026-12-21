@@ -64,7 +64,7 @@ export const loadWood = function (renderer) {
 const LIGHT_NAMES = ['floor', 'ceiling', 'back', 'side', 'bench']
 
 // 빛 이미지를 모두 불러와 { floor, ceiling, back, left, right, bench } 로 돌려준다. 하나라도 실패하면 null
-export const loadLightMaps = async function () {
+export const loadLightMaps = async function (renderer) {
   try {
     const loader = new TextureLoader()
     const loaded = await Promise.all(LIGHT_NAMES.map(name => loader.loadAsync(`/textures/light_${name}.webp`)))
@@ -73,6 +73,8 @@ export const loadLightMaps = async function () {
       maps[name] = loaded[index]
       maps[name].colorSpace = SRGBColorSpace   // 어두운 단계를 촘촘히 담으려고 sRGB 로 저장했다
     })
+    // 바닥은 비스듬히 보여서 그대로 두면 차단봉의 가는 그림자가 뭉개진다
+    maps.floor.anisotropy = Math.min(MAX_ANISOTROPY, renderer.capabilities.getMaxAnisotropy())
     maps.bench.flipY = false   // glb 모델의 UV 는 위아래가 반대다
     maps.bench.channel = 1     // 첫 번째 UV 는 나뭇결, 두 번째가 빛
     // 방은 좌우가 같다 // => 왼쪽 벽 이미지를 뒤집어 오른쪽 벽에 쓴다

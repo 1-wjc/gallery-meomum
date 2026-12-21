@@ -1,6 +1,6 @@
 """gallery_light.py : 3D 전시실의 빛과 그림자를 블렌더로 미리 계산해(굽기) 이미지로 저장한다
 
-사용 예시 (저장소 맨 위 폴더에서, bench.py · wainscot.py · cornice.py 를 돌린 뒤):
+사용 예시 (저장소 맨 위 폴더에서, bench.py · wainscot.py · cornice.py · barrier.py 를 돌린 뒤):
     blender -b -P pipeline/blender/gallery_light.py                 # 완성본
     blender -b -P pipeline/blender/gallery_light.py -- 시험폴더      # 빠르게, 시험폴더에 저장
     -> frontend/public/textures/light_{floor,ceiling,back,side,bench}.webp
@@ -57,13 +57,21 @@ SPOTS = [
 LIGHT_COLOR = (1.0, 0.94, 0.86)   # 따뜻한 흰빛 -> 벽·바닥에 되튀면서 더 노래지므로 전구색보다 옅게
 LENS_RADIUS = 0.05                # 렌즈 크기 -> 클수록 그림자 가장자리가 부드럽다
 
+# 차단봉 그림자: 작품 조명은 차단봉 거의 바로 위라 그림자가 받침 밑에 숨는다
+# -> 매입등에서 옆으로 퍼진 빛이 만드는 그림자만 따로 계산해 바닥에 곱한다. 방의 밝기는 그대로다
+CAST_STRENGTH = 2.2     # 그림자의 진하기 (0 이면 없음, 1 이면 계산한 그대로) -> 가는 기둥이라 1 이면 멀리서 보이지 않는다
+CAST_RADIUS = 0.07      # 그림자용 조명의 크기 -> 클수록 가장자리가 부드럽다
+CONTACT_STRENGTH = 0.65 # 받침 둘레에 번지는 그늘의 진하기 -> 바닥에 붙어 보인다
+CONTACT_SPREAD = 0.05   # 그늘이 번지는 폭 (m)
+BASE_RADIUS = 0.11      # 받침 반지름 (barrier.py 의 PROFILE)
+
 # 이미지로 저장할 때의 밝기 -> 조명 바로 아래 벽이 거의 흰색(= 벽 색 그대로)이 되게
 EXPOSURE = 1.15
 COLOR_KEEP = 0.45       # 빛의 색을 얼마나 남길지. 1 이면 계산한 그대로 -> 마루에 되튄 빛 때문에 방 전체가 갈색이 된다
 SHOULDER = 0.7          # 이보다 밝은 곳은 하얗게 날아가지 않게 부드럽게 눌러 준다
 
 # 면 색 (look.js 의 PALETTE) -> 벽끼리 주고받는 빛의 색이 된다
-COLORS = {'wall': '#ece6d6', 'ceiling': '#f3efe6', 'floor': '#cfb08a', 'trim': '#d6cebd', 'wood': '#3e2c23', 'fixture': '#2b2b2d'}
+COLORS = {'wall': '#ece6d6', 'ceiling': '#f3efe6', 'floor': '#cfb08a', 'trim': '#d6cebd', 'wood': '#3e2c23', 'fixture': '#2b2b2d', 'steel': '#8d877d'}
 
 
 # ------------------------------------------------------------
@@ -156,6 +164,11 @@ bench.location.y += CENTER_Y   # 합친 벤치는 기준점이 다리에 있다 
 bench.data.materials.clear()
 bench.data.materials.append(materials['wood'])
 
+# 작품 앞 차단봉과 줄 -> 바닥에 그림자를 드리운다 (자리는 barrier.py 가 이미 정해 두었다)
+barrier = next(iter(load_glb('barrier').values()))
+barrier.data.materials.clear()
+barrier.data.materials.append(materials['steel'])
+
 # 4. 레일과 조명
 rail_z = HEIGHT - RAIL_SIZE / 2
 for side in (-1, 1):
@@ -232,7 +245,7 @@ def save(name, light, width, height):
 
 
 def shoot(name, visible, location, rotation, size, scale=1.0):
-    """visible 물체만 카메라에 보이게 하고 면을 정면에서 찍어 저장한다 (size: 가로·세로 m)"""
+    """visible 물체만 카메라에 보이게 하고 면을 정면에서 찍어 빛의 세기를 돌려준다 (size: 가로·세로 m)"""
     width, height = (round(length * PIXELS_PER_METER * scale) for length in size)
     scene.render.resolution_x, scene.render.resolution_y = width, height
     camera.data.ortho_scale = max(size)
@@ -247,17 +260,80 @@ def shoot(name, visible, location, rotation, size, scale=1.0):
     image = bpy.data.images.load(str(path))
     pixels = np.empty(width * height * image.channels, dtype=np.float32)
     image.pixels.foreach_get(pixels)
-    save(name, pixels.reshape(height, width, image.channels)[..., :3], width, height)
+    return pixels.reshape(height, width, image.channels)[..., :3]
+
+
+def shoot_and_save(name, *view):
+    """면을 찍어 바로 저장한다"""
+    light = shoot(name, *view)
+    save(name, light, light.shape[1], light.shape[0])
+
+
+def barrier_shade(*view):
+    """바닥에 곱할 차단봉 그늘(1 이면 그대로)을 돌려준다"""
+    # 1. 매입등 자리에 옆으로 퍼지는 빛만 켜고, 차단봉이 있을 때와 없을 때를 비교한다
+    lamps = [item for item in scene.objects if item.type == 'LIGHT']
+    for lamp in lamps:
+        lamp.hide_render = True
+    wide = []
+    for side in (-1, 1):
+        lamp = bpy.data.lights.new('wide', 'POINT')
+        lamp.energy = 100
+        lamp.shadow_soft_size = CAST_RADIUS
+        item = bpy.data.objects.new('wide', lamp)
+        item.location = (0, CENTER_Y + side * DOWNLIGHT_GAP, HEAD_Z)
+        scene.collection.objects.link(item)
+        wide.append(item)
+    bench.hide_render = True          # 벤치 그림자는 이미 바닥 빛에 들어 있다
+    bounces, scene.cycles.max_bounces = scene.cycles.max_bounces, 0   # 직접 빛만
+    lit = {}
+    for hidden in (False, True):
+        barrier.hide_render = hidden
+        lit[hidden] = shoot('barrier', *view).mean(axis=2)
+    cast = np.clip(lit[False] / np.maximum(lit[True], 1e-4), 0, 1)
+    # 2. 원래대로 돌려놓는다
+    scene.cycles.max_bounces = bounces
+    bench.hide_render = barrier.hide_render = False
+    for lamp in lamps:
+        lamp.hide_render = False
+    for item in wide:
+        bpy.data.objects.remove(item)
+    # 3. 받침 둘레의 그늘: 받침 가장자리에서 멀어질수록 옅어진다
+    height, width = cast.shape
+    x = (np.arange(width) + 0.5) / width * WIDTH - WIDTH / 2
+    y = (np.arange(height) + 0.5) / height * DEPTH - DEPTH / 2 + CENTER_Y
+    grid_x, grid_y = np.meshgrid(x, y)
+    contact = np.zeros_like(cast)
+    for post_x, post_y in barrier_posts():
+        away = np.maximum(np.hypot(grid_x - post_x, grid_y - post_y) - BASE_RADIUS, 0)
+        contact = np.maximum(contact, np.exp(-away / CONTACT_SPREAD))
+    return cast ** CAST_STRENGTH * (1 - CONTACT_STRENGTH * contact)
+
+
+def barrier_posts():
+    """차단봉 모델에서 받침이 바닥에 닿는 자리의 가운데들을 찾아 돌려준다"""
+    rim = [barrier.matrix_world @ vertex.co for vertex in barrier.data.vertices]
+    rim = {(round(point.x, 3), round(point.y, 3)) for point in rim if point.z < 0.001}
+    posts = []
+    while rim:
+        seed = next(iter(rim))
+        near = [point for point in rim if math.dist(point, seed) < BASE_RADIUS * 2.1]
+        posts.append(tuple(sum(values) / len(near) for values in zip(*near)))
+        rim -= set(near)
+    print(f'[차단봉] {len(posts)}개')
+    return posts
 
 
 # ------------------------------------------------------------
 # 6. 면마다 찍기. 방향은 웹의 PlaneGeometry UV 와 같게 맞춘다
 # ------------------------------------------------------------
 
-shoot('floor', [floor], (0, CENTER_Y, 1), (0, 0, 0), (WIDTH, DEPTH), 0.75)
-shoot('ceiling', [ceiling], (0, CENTER_Y, HEIGHT - 1), (180, 0, 0), (WIDTH, DEPTH), 0.5)
-shoot('back', [back, *trims['back']], (0, BACK_Y - 0.5, HEIGHT / 2), (90, 0, 0), (WIDTH, HEIGHT))
-shoot('side', [left, *trims['left']], (-WIDTH / 2 + 0.5, CENTER_Y, HEIGHT / 2), (90, 0, 90), (DEPTH, HEIGHT))
+floor_view = ([floor], (0, CENTER_Y, 1), (0, 0, 0), (WIDTH, DEPTH))   # 가는 차단봉의 그림자가 뭉개지지 않게 벽과 같은 해상도로
+floor_light = shoot('floor', *floor_view) * barrier_shade(*floor_view)[..., None]
+save('floor', floor_light, floor_light.shape[1], floor_light.shape[0])
+shoot_and_save('ceiling', [ceiling], (0, CENTER_Y, HEIGHT - 1), (180, 0, 0), (WIDTH, DEPTH), 0.5)
+shoot_and_save('back', [back, *trims['back']], (0, BACK_Y - 0.5, HEIGHT / 2), (90, 0, 0), (WIDTH, HEIGHT))
+shoot_and_save('side', [left, *trims['left']], (-WIDTH / 2 + 0.5, CENTER_Y, HEIGHT / 2), (90, 0, 90), (DEPTH, HEIGHT))
 
 # 벤치는 두 번째 UV 에 굽는다
 SIDE = 256 if IS_TEST else 512

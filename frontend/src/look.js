@@ -50,6 +50,8 @@ export const PALETTE = {
   trim: '#d6cebd',        // 웨인스코팅·걸레받이: 벽보다 한 톤 어두운 그레이지
   gap: '#c9c0ad',         // 천장과 벽 사이 띠: 그레이지 몰딩
   fixture: '#2b2b2d',     // 천장 레일·조명 머리·벤치 다리
+  steel: '#8a7b68',       // 작품 앞 차단봉: 방의 빛에 물든 어두운 스테인리스
+  cord: '#4a453f',        // 차단봉 사이의 가는 줄
   wood: '#3e2c23',        // 벤치 (짙은 호두나무색, 메트 전시실 벤치 참고)
   warmLight: '#fff1dc',   // 할로겐 빛: 조명 렌즈
   paper: '#fbfaf7',       // 캡션 판
@@ -105,6 +107,8 @@ export const MATERIALS = {
   ceiling: { color: PALETTE.ceiling, roughness: 1 },
   trim: { roughness: 0.7 },   // 칠한 나무 판넬
   fixture: { color: PALETTE.fixture, roughness: 0.5, metalness: 0.4 },
+  steel: { color: PALETTE.steel, roughness: 0.35, metalness: 0.9 },
+  cord: { color: PALETTE.cord, roughness: 0.9 },
   wood: { color: PALETTE.wood, roughness: 0.45 },   // 칠한 원목처럼 은은한 광택
   paper: { color: PALETTE.paper, roughness: 0.9, shade: '#d2ccc0' },   // shade: 어두운 방에서 캡션만 하얗게 뜨지 않게 곱하는 색
   // 매트는 구운 빛을 받지 못한다 -> glow 만큼 스스로 빛나게 (1 이면 종이 색 그대로)
