@@ -49,6 +49,7 @@ gallery-meomum/
 │       └── views/            # 화면
 ├── pipeline/                 # DB와 무관한 스크립트 (이미지 내려받기·축소 등)
 │   ├── blender/              # 3D 모델을 만드는 블렌더 스크립트 (blender -b -P 로 실행 -> frontend/public/models/*.glb)
+│   ├── title/                # 입장 화면 제목 글자를 SVG 경로로 뽑는 스크립트 (-> frontend/src/components/titleShapes.js)
 │   └── textures/             # 3D 텍스처를 가공하는 스크립트 (-> frontend/public/textures/)
 ├── experiments/              # 실험 .py (데이터 탐색, 검색 테스트)
 └── docs/
@@ -526,6 +527,7 @@ onMounted(() => {
 - 3D 컴포넌트는 `components/gallery/`에 모은다 (`GalleryRoom.vue`, `ArtworkFrame.vue` 등). 스타일은 다른 컴포넌트와 같다.
 - 조명 세기·재질 값도 `src/look.js`의 `LIGHTING`, `MATERIALS`, `FRAMES`에서 가져온다.
 - 텍스처 2048px 이하, 조명 2~3개, 그림자 최소화.
+- 전시실의 빛과 그림자는 블렌더로 미리 구워 `lightMap`으로 입힌다 (`pipeline/blender/gallery_light.py`). 방 치수, 레일 위치, 벤치, 벽 몰딩을 바꾸면 빛도 다시 굽는다.
 - 작품 이미지는 Django `MEDIA_URL`로 우리 서버에서 제공한다.
 
 ---
