@@ -1,6 +1,8 @@
 """embed_artworks.py : 작품 문서(기본 정보 + 분위기 설명)를 임베딩해 artwork_embeddings 에 저장한다 (WBS 2.3)
 
 이미 저장한 작품은 건너뛴다. 작품 정보나 분위기 설명을 바꿨으면 --redo 로 다시 만든다.
+만든 벡터는 fixtures/embeddings.json.gz 로 공유한다 -> 받는 쪽은 이 명령 대신 loaddata 를 쓴다.
+다시 만들었으면 fixture 도 새로 뽑아 커밋한다: python manage.py dumpdata artworks.ArtworkEmbedding -o fixtures/embeddings.json.gz
 
 사용 예시 (backend/ 에서):
     python manage.py embed_artworks

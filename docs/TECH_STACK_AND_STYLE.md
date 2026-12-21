@@ -34,7 +34,7 @@ gallery-meomum/
 │   ├── exhibitions/          # 전시·전시 작품·해설·카드, AI 호출 로그
 │   ├── reflections/          # 작품별 감상, 공감, 감상 모음
 │   ├── visits/               # heartbeat 기록, 관람자 수 조회
-│   ├── fixtures/             # 작품·시연용 전시·커뮤니티 샘플 fixture
+│   ├── fixtures/             # 작품·임베딩(.json.gz)·시연용 전시·커뮤니티 샘플 fixture
 │   ├── manage.py
 │   ├── requirements.txt
 │   └── .env.example
@@ -360,7 +360,7 @@ similarities = query_vector @ vectors.T
 top_indexes = np.argsort(similarities)[::-1][:30]
 ```
 
-- 벡터는 `artwork_embeddings` 테이블에 저장하고, 첫 검색 때 한 번 읽어 메모리에 둔다 (`artworks/search.py`의 `load_index`). 임베딩이나 작품을 바꾸면 서버를 다시 켠다.
+- 벡터는 `artwork_embeddings` 테이블에 저장하고, 첫 검색 때 한 번 읽어 메모리에 둔다 (`artworks/search.py`의 `load_index`). 임베딩이나 작품을 바꾸면 서버를 다시 켠다. 벡터는 `fixtures/embeddings.json.gz`로 공유한다 (다시 만들면 값이 조금 달라진다).
 
 ---
 
