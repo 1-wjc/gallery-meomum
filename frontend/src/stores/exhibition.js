@@ -3,6 +3,7 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import axios from 'axios'
+import { useAccountStore } from '@/stores/accounts'
 
 export const useExhibitionStore = defineStore('exhibition', () => {
   // 백엔드 주소는 이 한 곳에만 둔다. 값은 frontend/.env.local 에서 읽는다 (예시는 .env.example)
@@ -39,6 +40,8 @@ export const useExhibitionStore = defineStore('exhibition', () => {
       method: 'POST',
       url: `${API_URL}/api/v1/exhibitions/`,
       data: { mood },
+      // 로그인 상태면 토큰을 붙인다 // => 만든 전시가 마이페이지 기록으로 남는다. 비회원이면 빈 헤더
+      headers: useAccountStore().authHeaders,
     })
       .then(res => {
         exhibition.value = res.data
@@ -52,6 +55,7 @@ export const useExhibitionStore = defineStore('exhibition', () => {
       method: 'POST',
       url: `${API_URL}/api/v1/exhibitions/${exhibitionId}/card/`,
       data: { artwork_id: artworkId },
+      headers: useAccountStore().authHeaders,   // 로그인 상태면 오늘의 한 점도 마이페이지 기록으로 남는다
     })
       .then(res => res.data)
   }
