@@ -1,6 +1,19 @@
 /* style.css : 모든 화면에 공통으로 쓰는 기본 스타일 (절제, 여백, 명료한 타이포그래피) */
 
-/* 색·글꼴 변수(--color-bg, --color-surface, --color-text, --color-sub, --color-line, --font-family)는
+/* 입장 화면 글꼴. 굵기가 하나라 모든 굵기에 이 파일을 쓴다 // => 브라우저가 억지로 굵게 만들지 않게 */
+@font-face {
+  font-family: 'HS Hwalgong Gulim';
+  src: url('/fonts/HSHwalgongGulim-Regular.otf') format('opentype');
+  font-weight: 100 900;
+  size-adjust: 88%;     /* 글자 폭이 다른 글꼴보다 넓다 // => 줄여서 감정 카드가 한 줄에, 입력 예시가 휴대폰 폭에 들어가게 */
+  /* 한글이 줄 가운데에 오게 맞춘다 // => 버튼 글씨가 위나 아래로 치우치지 않게 */
+  ascent-override: 92%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+  font-display: swap;   /* 받는 동안에는 시스템 글꼴로 보인다 */
+}
+
+/* 색·글꼴 변수(--color-bg, --color-surface, --color-text, --color-sub, --color-line, --font-family, --font-family-entrance)는
    look.js 의 applyLook() 이 앱을 시작할 때 넣는다 // => 값을 바꿀 때는 look.js 만 고친다 */
 :root {
   font-family: var(--font-family);

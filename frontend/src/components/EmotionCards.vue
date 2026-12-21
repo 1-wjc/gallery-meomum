@@ -46,22 +46,31 @@ const emit = defineEmits(['select'])
 
 .card {
   padding: 8px 16px;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--glass-rim);
   border-radius: 999px;
-  background: transparent;
-  color: var(--color-sub);
+  background: var(--glass-inner);   /* 유리 판(GlassPanel) 위에 놓인다 */
+  color: var(--color-text);
   font-size: 14px;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .card:hover {
-  border-color: var(--color-sub);
-  color: var(--color-text);
+  background: var(--color-surface);
 }
 
 .card.selected {
   border-color: var(--color-text);
   background: var(--color-text);
   color: var(--color-bg);
+}
+
+@media (max-width: 767px) {
+  .cards {
+    gap: 8px 6px;
+  }
+
+  .card {
+    padding: 8px 12px;
+  }
 }
 </style>
