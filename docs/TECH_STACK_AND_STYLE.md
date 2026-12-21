@@ -44,7 +44,6 @@ gallery-meomum/
 │       ├── look.js           # 룩 기준표: 색·글꼴·빛·재질 (2D·카드·3D 공통)
 │       ├── api/              # 백엔드 호출
 │       ├── components/       # 화면 조각 (3D는 components/gallery/)
-│       ├── mocks/            # 백엔드 연결 전 임시 데이터 (API 명세 응답 모양, 4.8 연동 후 삭제)
 │       ├── stores/           # Pinia
 │       ├── router/
 │       └── views/            # 화면
@@ -409,7 +408,7 @@ import axios from 'axios'
 
 export const useExhibitionStore = defineStore('exhibition', () => {
   const exhibition = ref(null)
-  const API_URL = 'http://127.0.0.1:8000'
+  const API_URL = import.meta.env.VITE_API_URL
 
   const getExhibition = function (exhibitionId) {
     axios({
