@@ -108,7 +108,7 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.AllowAny',   # 뷰마다 필요한 권한을 따로 건다
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '10/min',   # 전시 생성(LLM 8회 호출) 남용 방지
+        'anon': '10/min',   # 전시 생성(LLM 9회 호출) 남용 방지
         'user': '30/min',   # 감상 작성 남용 방지
     },
 }
@@ -568,7 +568,7 @@ npm run dev                         # http://localhost:5173
 
 ### 확인 방법
 - API는 Django 테스트 `Client`로 요청을 보내 확인한다.
-- 감정 곡선 정렬, 같은 작가 1점 규칙 같은 로직은 pytest + pytest-django로 테스트를 만든다.
+- 감정 곡선 정렬 같은 로직은 pytest + pytest-django로 테스트를 만든다.
 - 테스트는 `backend/`에서 `pytest`로 한 번에 돌린다. `manage.py test`는 함수로 쓴 pytest 테스트를 건너뛴다.
 
 ---

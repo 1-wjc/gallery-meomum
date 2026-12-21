@@ -14,8 +14,8 @@ from artworks.models import Artist, Artwork
 from .card_line import DEFAULT_LINE
 from .models import Card, Exhibition, ExhibitionItem
 
-# 걸리는 순서대로의 역할 (공감 2 -> 전환 2 -> 평온 1)
-ROLES = ['empathy', 'empathy', 'transition', 'transition', 'calm']
+# 걸리는 순서대로의 역할 (공감 2 -> 전환 2 -> 평온 2)
+ROLES = ['empathy', 'empathy', 'transition', 'transition', 'calm', 'calm']
 
 
 class ExhibitionApiTest(TestCase):
@@ -27,9 +27,9 @@ class ExhibitionApiTest(TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         artist = Artist.objects.create(name='Vincent van Gogh')
-        # 일부러 5 -> 1 순서로 만든다 -> 응답이 position 순서로 정렬되는지 본다
+        # 일부러 6 -> 1 순서로 만든다 -> 응답이 position 순서로 정렬되는지 본다
         self.artworks = []
-        for number in range(5, 0, -1):
+        for number in range(6, 0, -1):
             self.artworks.append(Artwork.objects.create(
                 source='met',
                 source_id=str(1000 + number),
@@ -41,9 +41,9 @@ class ExhibitionApiTest(TestCase):
                 source_image_url='https://example.com/a.jpg',
                 is_public_domain=True,
             ))
-        self.artworks.reverse()   # -> [작품 1, ..., 작품 5]
+        self.artworks.reverse()   # -> [작품 1, ..., 작품 6]
         self.exhibition = Exhibition.objects.create(title='말이 멎은 자리', mood_keywords=['고요', '피로', '침묵'])
-        for position in range(5, 0, -1):
+        for position in range(6, 0, -1):
             ExhibitionItem.objects.create(
                 exhibition=self.exhibition,
                 artwork=self.artworks[position - 1],
@@ -66,8 +66,8 @@ class ExhibitionApiTest(TestCase):
         data = response.json()
         self.assertEqual(set(data), {'id', 'title', 'mood_keywords', 'items'})
         self.assertEqual(data['mood_keywords'], ['고요', '피로', '침묵'])
-        # 5점이 걸리는 순서대로, 역할도 곡선대로
-        self.assertEqual([item['position'] for item in data['items']], [1, 2, 3, 4, 5])
+        # 6점이 걸리는 순서대로, 역할도 곡선대로
+        self.assertEqual([item['position'] for item in data['items']], [1, 2, 3, 4, 5, 6])
         self.assertEqual([item['role'] for item in data['items']], ROLES)
         first = data['items'][0]['artwork']
         self.assertEqual(first, {

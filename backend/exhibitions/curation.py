@@ -9,7 +9,7 @@
     from exhibitions.curation import curate
     result = curate('오늘은 아무 말도 하고 싶지 않다')
     result['mood_keywords']   # ['고요', '피로', '침묵']
-    result['items']           # [('empathy', 작품), ('empathy', 작품), ('transition', 작품), ('transition', 작품), ('calm', 작품)]
+    result['items']           # [('empathy', 작품), ('empathy', 작품), ('transition', 작품), ('transition', 작품), ('calm', 작품), ('calm', 작품)]
 """
 
 from artworks.search import search_artworks
@@ -21,7 +21,7 @@ from .models import AiLog
 # 설정
 # ------------------------------------------------------------
 
-SELECT_COUNT = 5         # 재선택으로 고를 작품 수
+SELECT_COUNT = 5         # 재선택으로 고를 작품 수. 앞 순서 2점이 공감 자리에 걸리고 나머지는 예비
 KEYWORD_COUNT = 3        # 분위기 키워드 수
 KEYWORD_MAX_LENGTH = 12  # 키워드 길이 -> 길면 입력 문장을 그대로 옮겨 적은 것일 수 있어 받지 않는다
 
@@ -104,11 +104,11 @@ def select_artworks(mood, candidates):
 
 
 # ------------------------------------------------------------
-# 3. 마음 -> 전시에 걸 작품 5점
+# 3. 마음 -> 전시에 걸 작품 6점
 # ------------------------------------------------------------
 
 def curate(mood):
-    """마음 문장을 받아 {mood_keywords, items} 를 돌려준다. items 는 걸리는 순서대로 (역할, 작품) 5개. 마음 해석·임베딩이 실패하면 AiError"""
+    """마음 문장을 받아 {mood_keywords, items} 를 돌려준다. items 는 걸리는 순서대로 (역할, 작품) 6개. 마음 해석·임베딩이 실패하면 AiError"""
     interpretation = interpret_mood(mood)
     # 평온 기준 장면도 같은 요청에 넣어 함께 임베딩한다 -> 호출이 늘지 않는다
     scene_vector, calm_vector = embed([interpretation['scene'], CALM_SCENE])
