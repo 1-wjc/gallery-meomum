@@ -77,14 +77,13 @@ INSTALLED_APPS = [
     'dj_rest_auth.registration',
     'allauth',
     'allauth.account',
+    'allauth.socialaccount',   # 소셜 로그인은 쓰지 않지만 dj_rest_auth.registration 이 불러온다
     'corsheaders',
-    'django.contrib.sites',
     'django.contrib.admin',
     ...
 ]
 
 AUTH_USER_MODEL = 'accounts.User'   # 첫 migrate 전에 정해야 한다 -> 나중에 바꾸기 어렵다
-SITE_ID = 1                          # allauth가 요구
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -110,16 +109,24 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {
         'anon': '10/min',   # 전시 생성(LLM 8회 호출) 남용 방지
         'user': '30/min',   # 감상 작성 남용 방지
+        'dj_rest_auth': '60/min',   # 로그인·회원가입 (같은 IP 기준)
     },
 }
 
-# 회원가입은 아이디·비밀번호·닉네임만 (이메일 받지 않음)
+# 회원가입은 아이디·비밀번호·닉네임만 (이메일 받지 않음). dj-rest-auth 7.2 + allauth 65 기준
+REST_AUTH = {
+    'REGISTER_SERIALIZER': 'accounts.serializers.SignupSerializer',
+    'SESSION_LOGIN': False,   # 토큰만 쓴다
+}
+ACCOUNT_LOGIN_METHODS = {'username'}
+ACCOUNT_SIGNUP_FIELDS = ['username*', 'password1*', 'password2*']
 ACCOUNT_EMAIL_VERIFICATION = 'none'
 ```
 
 - `INSTALLED_APPS` 순서: 우리 앱 → 서드파티 → Django 기본 앱.
 - `SECRET_KEY`, `GMS_KEY`, DB 비밀번호는 `.env`에서 읽는다.
-- allauth는 버전마다 이메일 관련 설정 이름이 다르다. 설치한 버전의 문서를 보고 "이메일 없이 아이디로 가입"이 되도록 맞춘다. 닉네임은 dj-rest-auth의 회원가입 시리얼라이저를 상속해 받는다.
+- allauth는 버전마다 이메일 관련 설정 이름이 다르다. 버전을 올리면 설치한 버전의 소스에서 이름을 다시 확인한다. allauth 65부터 `django.contrib.sites`와 `SITE_ID`는 필요 없다.
+- 닉네임은 dj-rest-auth의 회원가입 시리얼라이저를 상속해 받는다 (`accounts/serializers.py`의 `SignupSerializer`). 이 시리얼라이저는 이메일 칸을 없애고, 회원 저장을 직접 한다. 라이브러리 기본 동작은 가입할 때 세션을 만들어 쿠키를 내려보내기 때문이다.
 
 ### 3-2. URL
 접두사는 `api/v1/`, 경로 끝에 `/`를 붙인다.
@@ -137,10 +144,11 @@ urlpatterns = [
 
 # accounts/urls.py
 urlpatterns = [
-    path('signup/', include('dj_rest_auth.registration.urls')),   # POST 회원가입
-    path('history/', views.history),                              # GET 마이페이지
-    path('user/', views.user_detail),                             # GET 내 정보 / DELETE 탈퇴
-    path('', include('dj_rest_auth.urls')),                       # login/, logout/
+    path('signup/', views.SignupView.as_view()),                                    # POST 회원가입
+    path('login/', LoginView.as_view(throttle_classes=[ScopedRateThrottle])),       # dj-rest-auth 뷰
+    path('logout/', LogoutView.as_view(permission_classes=[IsAuthenticated])),
+    path('user/', views.user_detail),                                               # GET 내 정보 / DELETE 탈퇴
+    path('history/', views.history),                                                # GET 마이페이지 (3.8)
 ]
 
 # exhibitions/urls.py
@@ -158,6 +166,7 @@ urlpatterns = [
 ```
 
 - URL 변수 이름은 `<int:모델_pk>`.
+- dj-rest-auth의 urls는 통째로 `include`하지 않고 쓰는 뷰만 연결한다. 통째로 넣으면 비밀번호 재설정·이메일 인증처럼 이메일이 필요한 주소가 함께 열린다.
 - 관람자 수 조회는 URL이 `artworks/`로 시작해도 `visits` 앱에 둔다. heartbeat와 같은 `Visit` 모델을 쓰기 때문이다.
 
 ### 3-3. 뷰

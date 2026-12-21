@@ -39,6 +39,12 @@ INSTALLED_APPS = [
     'exhibitions',
     'visits',
     'rest_framework',
+    'rest_framework.authtoken',   # 로그인 토큰
+    'dj_rest_auth',
+    'dj_rest_auth.registration',
+    'allauth',                    # dj-rest-auth 회원가입이 쓴다
+    'allauth.account',
+    'allauth.socialaccount',      # 소셜 로그인은 쓰지 않지만 dj_rest_auth.registration 이 불러온다
     'corsheaders',
     'django.contrib.admin',
     'django.contrib.auth',
@@ -57,6 +63,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',   # allauth 가 요구
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -97,7 +104,7 @@ AUTH_USER_MODEL = 'accounts.User'
 
 
 # ------------------------------------------------------------
-# 비밀번호 검증 (admin 계정용)
+# 비밀번호 검증 (회원가입·admin 계정)
 # ------------------------------------------------------------
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -134,10 +141,27 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # ------------------------------------------------------------
 
 REST_FRAMEWORK = {
+    # 요청의 'Authorization: Token <key>' 헤더로 회원을 알아본다. 세션·쿠키 인증은 쓰지 않는다
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',   # 뷰마다 필요한 권한을 따로 건다
+    ],
     'DEFAULT_THROTTLE_RATES': {
+        'dj_rest_auth': '60/min',   # 로그인·회원가입: 비밀번호를 마구 넣어 보는 요청을 막는다 (같은 IP 기준)
         'anon': '10/min',   # 전시 생성(LLM 8회 호출) 남용 방지. 뷰에서 throttle_classes 로 켠다
     },
 }
+
+# 회원 (dj-rest-auth + allauth 65): 아이디·비밀번호·닉네임만 받는다. 이메일은 받지 않는다 (NF14)
+REST_AUTH = {
+    'REGISTER_SERIALIZER': 'accounts.serializers.SignupSerializer',
+    'SESSION_LOGIN': False,   # 토큰만 쓴다 -> 로그인해도 세션을 만들지 않는다
+}
+ACCOUNT_LOGIN_METHODS = {'username'}
+ACCOUNT_SIGNUP_FIELDS = ['username*', 'password1*', 'password2*']
+ACCOUNT_EMAIL_VERIFICATION = 'none'
 
 # Vite 개발 서버에서 오는 요청만 허용
 CORS_ALLOWED_ORIGINS = [
