@@ -1,6 +1,6 @@
 <template>
   <main class="page">
-    <!-- 1. 고르기: 전시 작품 5점 중 1점 -->
+    <!-- 1. 고르기: 전시 작품 6점 중 1점 -->
     <form
       v-if="!card"
       class="choose"
@@ -226,10 +226,10 @@ const shareCard = function () {
   color: var(--color-sub);
 }
 
-/* 작품 5점: 넓은 화면은 한 줄, 좁은 화면은 세 칸씩 */
+/* 작품 6점: 넓은 화면은 한 줄, 좁은 화면은 세 칸씩 */
 .artworks {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 12px;
   width: 100%;
 }
@@ -334,7 +334,7 @@ const shareCard = function () {
   color: var(--color-text);
 }
 
-/* 휴대폰: 작품은 세 칸씩(3 + 2), 주 버튼은 화면 아래에 붙여 넓게 */
+/* 휴대폰: 작품은 세 칸씩(3 + 3), 주 버튼은 화면 아래에 붙여 넓게 */
 @media (max-width: 767px) {
   .artworks {
     grid-template-columns: repeat(3, 1fr);

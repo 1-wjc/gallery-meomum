@@ -21,17 +21,17 @@ class Exhibition(models.Model):
 
 
 class ExhibitionItem(models.Model):
-    """전시 벽에 걸린 작품 1점과 해설. 전시 1개에 5줄"""
+    """전시 벽에 걸린 작품 1점과 해설. 전시 1개에 6줄"""
 
     class Role(models.TextChoices):
         EMPATHY = 'empathy', '공감'          # 1~2번째
         TRANSITION = 'transition', '전환'    # 3~4번째
-        CALM = 'calm', '평온'                # 5번째
+        CALM = 'calm', '평온'                # 5~6번째
 
-    # related_name='items' -> exhibition.items.all() 로 5점을 꺼낸다
+    # related_name='items' -> exhibition.items.all() 로 6점을 꺼낸다
     exhibition = models.ForeignKey(Exhibition, on_delete=models.CASCADE, related_name='items')
     artwork = models.ForeignKey('artworks.Artwork', on_delete=models.CASCADE)
-    position = models.PositiveSmallIntegerField()   # 1~5, 벽에 걸리는 순서
+    position = models.PositiveSmallIntegerField()   # 1~6, 벽에 걸리는 순서
     role = models.CharField(max_length=20, choices=Role.choices)
     commentary = models.TextField()   # 해설 2~3문장
 
@@ -52,7 +52,7 @@ class Card(models.Model):
     # 로그인 상태로 만들면 회원 기록 (마이페이지). 비회원 카드는 비어 있다. 탈퇴하면 함께 삭제
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True, related_name='cards')
     exhibition = models.ForeignKey(Exhibition, on_delete=models.CASCADE, related_name='cards')
-    artwork = models.ForeignKey('artworks.Artwork', on_delete=models.CASCADE)   # 전시 작품 5점 중 1점
+    artwork = models.ForeignKey('artworks.Artwork', on_delete=models.CASCADE)   # 전시 작품 6점 중 1점
     line = models.CharField(max_length=100)   # LLM 이 만든 카드 한 줄
     created_at = models.DateTimeField(auto_now_add=True)
 

@@ -4,7 +4,7 @@ from .models import AiLog, Card, Exhibition, ExhibitionItem
 
 
 class ExhibitionItemInline(admin.TabularInline):
-    """전시 화면 안에서 작품 5점을 같이 보여 준다"""
+    """전시 화면 안에서 작품 6점을 같이 보여 준다"""
     model = ExhibitionItem
     extra = 0
 

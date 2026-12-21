@@ -14,7 +14,7 @@ from artworks.models import Artist, Artwork, ArtworkEmbedding
 from artworks.search import load_index, search_artworks
 from .curve import CALM_AROUSAL, COMFORT, EMPATHY_MIN_VALENCE, arrange_curve, level
 
-ROLES = ['empathy', 'empathy', 'transition', 'transition', 'calm']
+ROLES = ['empathy', 'empathy', 'transition', 'transition', 'calm', 'calm']
 SIZE = 8   # 테스트용 벡터 길이
 
 pytestmark = pytest.mark.django_db
@@ -63,13 +63,11 @@ def test_rules_hold_for_any_mood_with_real_artworks():
 
             assert [role for role, _ in items] == ROLES
             artworks = [artwork for _, artwork in items]
-            assert len({a.pk for a in artworks}) == 5
-            artists = [a.artist_id for a in artworks if a.artist_id]
-            assert len(set(artists)) == len(artists)                        # 같은 작가는 1점까지
+            assert len({a.pk for a in artworks}) == 6                 # 같은 작품은 한 번만
             levels = [level(a) for a in artworks]
             assert levels == sorted(levels)                                 # 뒤로 갈수록 어두워지지 않는다
             assert all(a.valence >= EMPATHY_MIN_VALENCE for a in artworks[:2])
-            assert artworks[4].valence >= COMFORT and artworks[4].arousal <= CALM_AROUSAL
+            assert all(a.valence >= COMFORT and a.arousal <= CALM_AROUSAL for a in artworks[4:])
             assert not any(a.is_sensitive or a.is_nude for a in artworks)   # 전시에 걸지 않는 작품
             assert artworks[2].technique != artworks[1].technique
             assert artworks[3].technique != artworks[2].technique
@@ -88,11 +86,19 @@ def test_darker_empathy_comes_first():
     assert [a for _, a in arrange([bright, dark], rest)[:2]] == [dark, bright]
 
 
-def test_empathy_is_filled_from_candidates_when_artists_overlap():
+def test_same_artist_can_hang_together():
     artist = Artist.objects.create(name='Goya')
-    first, same_artist, other = make_artwork(1, 2, artist=artist), make_artwork(2, 2, artist=artist), make_artwork(3, 2)
-    rest = [make_artwork(number, 4) for number in range(4, 8)]
-    assert [a for _, a in arrange([first, same_artist], [other, *rest])[:2]] == [first, other]
+    selected = [make_artwork(number, 2, artist=artist) for number in (1, 2)]
+    rest = [make_artwork(number, 4, artist=artist) for number in range(3, 7)]   # 딱 6점, 모두 같은 작가
+    items = arrange(selected, rest)
+    assert [a for _, a in items[:2]] == selected
+    assert {a for _, a in items} == {*selected, *rest}
+
+
+def test_empathy_is_filled_from_candidates_without_repeating():
+    first, other = make_artwork(1, 2), make_artwork(2, 2)
+    rest = [make_artwork(number, 4) for number in range(3, 7)]
+    assert [a for _, a in arrange([first], [first, other, *rest])[:2]] == [first, other]
 
 
 def test_joyful_mood_can_end_calmly():
@@ -101,7 +107,7 @@ def test_joyful_mood_can_end_calmly():
     calm = [make_artwork(number, 4) for number in range(3, 7)]
     items = arrange(joyful, calm, arousal=4)
     assert [a for _, a in items[:2]] == joyful
-    assert items[4][1] in calm
+    assert all(a in calm for _, a in items[4:])
 
 
 def test_same_mood_gives_different_exhibitions():

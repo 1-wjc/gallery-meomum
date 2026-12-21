@@ -135,7 +135,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '10/min',   # 전시 생성(LLM 8회 호출) 남용 방지. 뷰에서 throttle_classes 로 켠다
+        'anon': '10/min',   # 전시 생성(LLM 9회 호출) 남용 방지. 뷰에서 throttle_classes 로 켠다
     },
 }
 
