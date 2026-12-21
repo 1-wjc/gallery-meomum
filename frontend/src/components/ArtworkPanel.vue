@@ -40,9 +40,10 @@
       />
     </StayTimer>
 
+    <!-- 어느 전시에서 넘어갔는지 주소에 남긴다 // => 감상에 전시가 함께 기록되고, 작품 상세에서 이 작품 앞으로 돌아올 수 있다 -->
     <RouterLink
       class="action"
-      :to="{ name: 'ArtworkDetailView', params: { id: item.artwork.id } }"
+      :to="{ name: 'ArtworkDetailView', params: { id: item.artwork.id }, query: { exhibition: exhibitionId } }"
     >
       감상 남기기
     </RouterLink>
@@ -66,7 +67,7 @@ defineProps({
   item: Object,     // 전시 작품 1점 { position, role, commentary, artwork }
   index: Number,    // 걸린 순서 중 몇 번째인지 (0부터)
   total: Number,    // 전체 작품 수
-  exhibitionId: Number,   // 관람 신호에 함께 보낸다
+  exhibitionId: Number,   // 관람 신호와 '감상 남기기' 주소에 함께 보낸다
 })
 const emit = defineEmits(['close'])
 
