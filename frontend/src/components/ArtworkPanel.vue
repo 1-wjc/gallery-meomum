@@ -1,6 +1,8 @@
 <template>
-  <aside
+  <GlassPanel
+    as="aside"
     class="panel"
+    :radius="28"
     aria-live="polite"
   >
     <header class="head">
@@ -44,11 +46,12 @@
     >
       감상 남기기
     </RouterLink>
-  </aside>
+  </GlassPanel>
 </template>
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import GlassPanel from '@/components/GlassPanel.vue'
 import StayTimer from '@/components/StayTimer.vue'
 import ViewerCount from '@/components/ViewerCount.vue'
 
@@ -79,10 +82,9 @@ const metaText = function (artwork) {
   flex-direction: column;
   gap: 12px;
   padding: 24px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--color-bg) 92%, transparent);   /* 바탕색을 살짝 비치게 */
-  backdrop-filter: blur(12px);   /* 뒤 전시실이 은은하게 비친다 */
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  /* 유리 위에서도 또렷하게: 보조 글자는 더 진하게, 선은 비치게 (안쪽 타이머까지 함께 바뀐다) */
+  --color-sub: var(--glass-text);
+  --color-line: var(--glass-line);
   overflow-y: auto;
 }
 

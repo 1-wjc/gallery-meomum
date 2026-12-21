@@ -1,6 +1,7 @@
 // router/index.js
 import { createRouter, createWebHistory } from 'vue-router'
 import EntranceView from '@/views/EntranceView.vue'
+import GalleryView from '@/views/GalleryView.vue'   // 무거운 3D 부분은 이 화면이 따로 불러온다
 import CardView from '@/views/CardView.vue'
 import ArtworkDetailView from '@/views/ArtworkDetailView.vue'
 import ReflectionListView from '@/views/ReflectionListView.vue'
@@ -9,11 +10,9 @@ import LoginView from '@/views/LoginView.vue'
 import MyPageView from '@/views/MyPageView.vue'
 import { useAccountStore } from '@/stores/accounts'
 
-// 전시실은 Three.js 가 들어 있어 무겁다 // => 들어갈 때만 따로 불러와서 입장 화면을 빨리 띄운다
-const GalleryView = () => import('@/views/GalleryView.vue')
-
 // meta
 //   immersive: 감상에 집중하는 화면 -> 상단 메뉴를 숨긴다
+//   ownMenu: 상단 메뉴를 화면이 직접 띄운다 (입장 화면: 스크롤을 다 내린 뒤 유리 버튼으로)
 //   requiresAuth: 로그인해야 볼 수 있는 화면
 //   guestOnly: 로그인한 사람에게는 필요 없는 화면
 const router = createRouter({
@@ -23,6 +22,7 @@ const router = createRouter({
       path: '/',
       name: 'EntranceView',
       component: EntranceView,
+      meta: { ownMenu: true },
     },
     {
       path: '/exhibitions/:id',

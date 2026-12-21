@@ -10,7 +10,32 @@ export const ROOM = {
   depthCenter: 1,    // 바닥 가운데
 }
 
+// 천장 레일 조명 // => 작품 가운데를 수직에서 약 30도로 비추는 자리: 높이 차 1.7m × tan 30° ≒ 벽에서 1m
+// 이 값을 바꾸면 pipeline/blender/gallery_light.py 의 RAIL_ 값도 바꾸고 빛을 다시 굽는다
+export const RAIL = {
+  x: 3,              // 양옆 레일 (벽에서 1m 안쪽)
+  backZ: -4,         // 안쪽 가로 레일
+  frontZ: 6,         // 레일이 끝나는 곳 (입구 쪽)
+  size: 0.035,
+  drop: 0.14,        // 레일에서 조명 머리까지 내려온 길이
+}
+
 export const ART_HEIGHT = 1.6   // 작품 가운데 높이 (사람 눈높이)
+
+// 카메라의 처음 자리: 입구에서 안쪽 벽을 정면으로 // => 3D(GalleryRoom)와 뼈대 화면(GallerySkeleton)이 함께 써서 두 화면이 겹친다
+export const HOME_POSITION = [0, ART_HEIGHT, 6.5]   // 양옆 벽 작품까지 다 보이게
+
+// 시야각(세로, 도) // => 세로로 긴 화면에서는 넓혀서 양옆이 덜 잘리게 한다
+export const BASE_FOV = 50        // 가로로 넓은 화면의 시야각
+const MAX_FOV = 70                // 이보다 넓히면 가장자리가 휘어 보인다
+const MIN_HALF_HFOV = 36          // 가로 시야를 한쪽으로 최소 이만큼은 확보하려 한다
+
+// 화면 비율(가로 ÷ 세로)에 맞는 세로 시야각
+export const fovForAspect = function (aspect) {
+  const needed = 2 * Math.atan(Math.tan(MIN_HALF_HFOV * Math.PI / 180) / aspect) * 180 / Math.PI
+  return Math.min(Math.max(needed, BASE_FOV), MAX_FOV)
+}
+
 export const WAINSCOT_HEIGHT = 0.8   // 벽 아래 판넬(웨인스코팅) 높이 // => 액자 아래 끝(0.85m 이상)보다 낮게
 export const WALL_GAP = 0.03    // 작품을 벽에서 띄우는 거리 // => 벽과 겹쳐 깜빡이지 않게
 

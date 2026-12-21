@@ -113,6 +113,8 @@ def unwrap(obj, grain):
     # 2) 면마다 바라보는 축을 빼고 남은 두 축으로 펼친다 (상자 투영)
     #    결 축이 남아 있으면 그 축을 u(이미지 가로 = 결 방향)로 -> 결이 판을 따라 길게 흐른다
     mesh = obj.data
+    while mesh.uv_layers:   # 상자에 딸려 온 기본 UV 는 지운다 -> 합칠 때 이름이 달라 빈 UV 가 끼어들지 않게
+        mesh.uv_layers.remove(mesh.uv_layers[0])
     bm = bmesh.new()
     bm.from_mesh(mesh)
     uv_layer = bm.loops.layers.uv.verify()
@@ -126,6 +128,7 @@ def unwrap(obj, grain):
             loop[uv_layer].uv = (point[u_axis] / TILE, point[v_axis] / TILE)
     bm.to_mesh(mesh)
     bm.free()
+    mesh.uv_layers[0].name = 'grain'
 
 
 # ------------------------------------------------------------
@@ -148,7 +151,20 @@ for index, leg_y in enumerate((-LEG_Y, LEG_Y)):
     leg = add_leg(f'leg{index}', leg_y, wood)
     unwrap(leg, Z)   # 다리 결은 세로 방향 (판재를 세워 쓴 것처럼)
 
-# 4. glb 로 내보내기 (y가 위쪽인 좌표. 모디파이어는 unwrap 에서 이미 확정)
+# 4. 하나로 합치고, 구운 빛(gallery_light.py)을 입힐 두 번째 UV 를 편다
+#    나뭇결 UV 는 면끼리 겹치지만, 빛은 면마다 다르므로 겹치지 않게 따로 펴야 한다
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.object.join()
+bench = bpy.context.active_object
+bench.name = bench.data.name = 'bench'
+bench.data.uv_layers.active = bench.data.uv_layers.new(name='light')
+bpy.ops.object.mode_set(mode='EDIT')
+bpy.ops.mesh.select_all(action='SELECT')
+bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=0.012)
+bpy.ops.object.mode_set(mode='OBJECT')
+bench.data.uv_layers.active_index = 0
+
+# 5. glb 로 내보내기 (y가 위쪽인 좌표. 모디파이어는 unwrap 에서 이미 확정)
 OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 bpy.ops.export_scene.gltf(
     filepath=str(OUT_PATH),

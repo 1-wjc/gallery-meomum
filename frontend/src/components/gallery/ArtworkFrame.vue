@@ -1,6 +1,6 @@
 <template>
   <!-- 액자 1점. 이미지와 액자 모델을 다 불러온 뒤에 그린다 -->
-  <!-- 앞에서부터: 테두리 → 작품 → 매트 → 벽에 붙은 빛 웅덩이·그림자, 옆에 캡션 판 -->
+  <!-- 앞에서부터: 테두리 → 작품 → 매트 → 벽에 붙은 그림자, 옆에 캡션 판. 둘레 벽의 빛은 RoomShell 의 구운 빛에 들어 있다 -->
   <TresGroup
     v-if="texture && frame !== undefined"
     :position="position"
@@ -31,7 +31,6 @@
       v-on="pointerHandlers"
     >
       <TresPlaneGeometry :args="[inner.width, inner.height]" />
-      <!-- 매트는 빛 웅덩이(벽에 붙은 평면)보다 앞에 있어 그 빛을 못 받는다 -> 스스로 조금 빛나게 해서 조명 받은 종이처럼 -->
       <TresMeshStandardMaterial v-bind="matMaterial" />
     </TresMesh>
 
@@ -53,7 +52,7 @@
       :position="[0, -SHADOW_DROP, WALL_Z + 0.002]"
       :render-order="1"
     >
-      <TresPlaneGeometry :args="[outer.width + SHADOW_SPREAD, outer.height + SHADOW_SPREAD]" />
+      <TresPlaneGeometry :args="[outer.width * SHADOW_SCALE, outer.height * SHADOW_SCALE]" />
       <TresMeshBasicMaterial
         :map="shadowTexture"
         :color="PALETTE.shadow"
@@ -63,36 +62,22 @@
       />
     </TresMesh>
 
-    <!-- 빛 웅덩이: 천장 스포트라이트가 비추는 것처럼 액자 둘레 벽을 밝힌다 (진짜 조명은 늘리지 않는다) -->
-    <TresMesh
-      v-if="!gray"
-      :position="[0, outer.height * POOL_LIFT, WALL_Z + 0.004]"
-      :render-order="2"
+    <!-- 캡션 판: 액자 오른쪽, 눈높이보다 조금 아래. 이 작품의 해설 패널이 떠 있으면 숨긴다 // => 같은 내용이 유리 뒤로 겹쳐 보이지 않게 -->
+    <TresGroup
+      :visible="!focused"
+      :position="[outer.width / 2 + LABEL_GAP + LABEL_SIZE.width / 2, LABEL_Y, WALL_Z]"
     >
-      <TresPlaneGeometry :args="[outer.width * POOL_SCALE + POOL_PAD, outer.height * POOL_SCALE + POOL_PAD]" />
-      <TresMeshBasicMaterial
-        :map="poolTexture"
-        :color="LIGHTING.pool.color"
-        :opacity="LIGHTING.pool.opacity"
-        :transparent="true"
-        :depth-write="false"
-        :blending="AdditiveBlending"
-        :tone-mapped="false"
-      />
-    </TresMesh>
-
-    <!-- 캡션 판: 액자 오른쪽, 눈높이보다 조금 아래 -->
-    <TresGroup :position="[outer.width / 2 + LABEL_GAP + LABEL_SIZE.width / 2, LABEL_Y, WALL_Z]">
       <TresMesh :position="[0, 0, LABEL_DEPTH / 2]">
         <TresBoxGeometry :args="[LABEL_SIZE.width, LABEL_SIZE.height, LABEL_DEPTH]" />
         <TresMeshStandardMaterial
-          v-bind="MATERIALS.paper"
+          v-bind="{ color: MATERIALS.paper.color, roughness: MATERIALS.paper.roughness, ...frameLight }"
         />
       </TresMesh>
       <TresMesh :position="[0, 0, LABEL_DEPTH + 0.001]">
         <TresPlaneGeometry :args="[LABEL_SIZE.width, LABEL_SIZE.height]" />
         <TresMeshBasicMaterial
           :map="labelTexture"
+          :color="gray ? '#ffffff' : MATERIALS.paper.shade"
           :tone-mapped="false"
         />
       </TresMesh>
@@ -102,10 +87,10 @@
 
 <script setup>
 import { computed, inject, onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
-import { AdditiveBlending, ExtrudeGeometry, Path, Shape, SRGBColorSpace, TextureLoader } from 'three'
+import { ExtrudeGeometry, Path, Shape, SRGBColorSpace, TextureLoader } from 'three'
 import { buildFrame, disposeFrame, fitScale, loadFrame } from '@/components/gallery/frames'
 import { WALL_GAP } from '@/components/gallery/room'
-import { LABEL_SIZE, makeLabel, makeLightPool, makeSoftShadow } from '@/components/gallery/textures'
+import { LABEL_SIZE, makeLabel, makeSoftShadow } from '@/components/gallery/textures'
 import { frameFor, GRAYBOX, grayMaterial, LIGHTING, MATERIALS, PALETTE, PAPER_FRAME_SCALE } from '@/look'
 
 // 액자 바깥(테두리까지)의 최대 크기 (3D 단위, 약 m)
@@ -120,14 +105,10 @@ const MAT_Z = 0.004
 const PICTURE_Z = 0.006
 
 // 벽 그림자
-const SHADOW_DROP = 0.035    // 빛이 위에서 오므로 그림자가 아래로 조금 처진다
-const SHADOW_SPREAD = 0.16   // 액자보다 넓게 번지는 정도
-const SHADOW_OPACITY = 0.32
-
-// 빛 웅덩이
-const POOL_SCALE = 1.5       // 액자 크기 대비 빛 크기
-const POOL_PAD = 0.7         // 작은 작품도 빛이 너무 작아지지 않게 더하는 여유
-const POOL_LIFT = 0.12       // 빛 가운데를 액자 가운데보다 위로 // => 위에서 비추는 조명처럼
+const SHADOW_DROP = 0.09     // 조명이 수직에서 30도로 내려오므로, 벽에서 5cm 나온 액자의 그림자는 5 ÷ tan 30° ≒ 9cm 처진다
+const SHADOW_BLUR = 6         // 그림자 가장자리의 흐림 (128px 텍스처 기준)
+const SHADOW_SCALE = 128 / (128 - SHADOW_BLUR * 3)   // 텍스처의 흐린 여백만큼 키운다 // => 그림자 크기가 액자와 같아진다
+const SHADOW_OPACITY = 0.6
 
 // 캡션 판
 const LABEL_GAP = 0.14       // 액자와 캡션 사이
@@ -138,6 +119,7 @@ const props = defineProps({
   artwork: Object,     // API 응답의 artwork { id, title, artist_name, year, classification, ... }
   imageUrl: String,    // 서버 주소까지 붙인 이미지 주소
   frameName: String,   // 블렌더 액자 이름 (look.js 의 FRAME_MODELS)
+  focused: Boolean,    // 지금 이 작품을 보고 있는지
   position: Array,     // [x, y, z] 액자 가운데
   rotation: Array,     // [x, y, z] 벽을 따라 돌린 각도 (라디안)
 })
@@ -146,27 +128,29 @@ const emit = defineEmits(['select', 'loaded'])
 // 분류에 맞는 액자 (유화·소묘·판화·사진)
 const style = computed(() => frameFor(props.artwork.classification))
 
-// 회색 모드 (?look=gray) // => 테두리·매트를 회색 무광으로, 빛 웅덩이·벽 그림자를 끈다. 작품 그림과 캡션은 그대로
+// 회색 모드 (?look=gray) // => 테두리·매트를 회색 무광으로, 벽 그림자를 끈다. 작품 그림과 캡션은 그대로
 const gray = inject('grayLook', false)
+
+// 액자·매트·캡션을 밝히는 환경맵 (GalleryRoom 이 내려준다)
+const frameLight = gray ? {} : { envMap: inject('frameEnvironment', null), envMapIntensity: LIGHTING.frame }
 
 const ringMaterial = computed(() => {
   if (gray) return grayMaterial(GRAYBOX.object)
   const { color, metalness, roughness } = style.value
-  return { color, metalness, roughness }
+  return { color, metalness, roughness, ...frameLight }
 })
 
 const { color: matColor, roughness: matRoughness, glow: matGlow } = MATERIALS.mat
 const matMaterial = gray
   ? grayMaterial(GRAYBOX.mat)
-  : { color: matColor, roughness: matRoughness, emissive: matColor, emissiveIntensity: matGlow }
+  : { color: PALETTE.shadow, roughness: matRoughness, emissive: matColor, emissiveIntensity: matGlow, envMapIntensity: 0 }   // 벽마다 밝기가 달라지지 않게 환경맵은 받지 않는다
 
 // 텍스처는 크고 바뀔 일이 없어 shallowRef 로 둔다 // => Vue 가 안쪽까지 감시하지 않아 가볍다
 const texture = shallowRef(null)
 // 블렌더 액자. undefined: 불러오는 중, null: 실패·회색 모드 -> 단순한 테두리
 const frame = shallowRef(undefined)
 // canvas 로 그리는 텍스처 (작품마다 하나씩, 작아서 부담이 없다)
-const shadowTexture = makeSoftShadow()
-const poolTexture = makeLightPool()
+const shadowTexture = makeSoftShadow(SHADOW_BLUR)
 const labelTexture = makeLabel(props.artwork)
 
 // 테두리 폭이 border 일 때의 그림 크기: 이미지 비율을 지키면서, 매트·테두리까지 더한 바깥 크기가 최대 가로·세로 안에 들어가게 줄인다
@@ -273,17 +257,15 @@ onMounted(async () => {
   if (left || !image) {
     if (image) image.dispose()
     if (model) disposeFrame(model)
+    if (!left) emit('loaded', null)   // 못 받은 작품을 기다리지 않게 알린다
     return
   }
   image.colorSpace = SRGBColorSpace   // 사진 색이 바래 보이지 않게 한다
+  if (model) Object.assign(model.material, frameLight)
   frame.value = model
   texture.value = image
   // 테두리까지 포함한 액자 크기를 부모에게 알린다 // => 카메라가 액자 전체가 화면에 들어오는 거리를 계산한다
-  emit('loaded', {
-    id: props.artwork.id,
-    width: outer.value.width,
-    height: outer.value.height,
-  })
+  emit('loaded', { width: outer.value.width, height: outer.value.height })
 })
 
 onBeforeUnmount(() => {
@@ -292,7 +274,6 @@ onBeforeUnmount(() => {
   // 화면을 떠날 때 그래픽 메모리를 돌려준다 // => 저사양 기기에서 쌓이지 않게
   if (texture.value) texture.value.dispose()
   shadowTexture.dispose()
-  poolTexture.dispose()
   labelTexture.dispose()
   ringGeometry.value.dispose()
   if (frame.value) disposeFrame(frame.value)

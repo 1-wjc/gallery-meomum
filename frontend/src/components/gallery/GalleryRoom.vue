@@ -8,51 +8,52 @@
     :far="50"
   />
 
-  <!-- 조명 2개 (저사양 기준 2~3개, 그림자 없음) -->
-  <!-- 반구광: 위는 흰빛, 아래는 바닥에서 반사된 따뜻한 빛 // => 면마다 밝기가 조금씩 달라 입체감이 생긴다 -->
-  <TresHemisphereLight :args="[LIGHTING.hemisphere.sky, LIGHTING.hemisphere.ground, LIGHTING.hemisphere.intensity]" />
-  <!-- 방향광: 거의 바로 위에서 조금 앞쪽으로 기울여 // => 천장 조명처럼 바닥이 밝고, 정면 벽만 하얗게 뜨지 않는다 -->
-  <TresDirectionalLight
-    :position="LIGHTING.directional.position"
-    :intensity="LIGHTING.directional.intensity"
-  />
+  <!-- 방의 빛과 그림자는 블렌더로 미리 계산해 두었다 (pipeline/blender/gallery_light.py) // => 켜는 조명이 없어 저사양 기기에서도 가볍다 -->
+  <!-- 회색 모드이거나 구운 빛을 못 불러왔을 때만 조명 2개(반구광 + 방향광)를 켠다 -->
+  <template v-if="lightMaps === null">
+    <TresHemisphereLight :args="[LIGHTING.hemisphere.sky, LIGHTING.hemisphere.ground, LIGHTING.hemisphere.intensity]" />
+    <TresDirectionalLight
+      :position="LIGHTING.directional.position"
+      :intensity="LIGHTING.directional.intensity"
+    />
+  </template>
 
-  <!-- 방 껍데기: 바닥·벽·천장, 걸레받이, 천장 레일 조명, 벤치 -->
-  <RoomShell />
+  <!-- 방 껍데기: 바닥·벽·천장, 걸레받이, 천장 레일 조명, 벤치. 빛을 다 받은 뒤에 그린다 -->
+  <RoomShell
+    v-if="lightMaps !== undefined"
+    :light-maps="lightMaps"
+    @ready="emit('ready')"
+  />
 
   <!-- 작품 액자 6점: 걸리는 순서(position)대로 정해 둔 벽 자리에 건다 -->
   <ArtworkFrame
     v-for="item in placedItems"
     :key="item.artwork.id"
     :artwork="item.artwork"
+    :focused="item.artwork.id === focusedId"
     :image-url="`${apiUrl}${item.artwork.image_url}`"
     :frame-name="frameNames.get(item.artwork.id)"
     :position="item.slot.position"
     :rotation="item.slot.rotation"
     @select="id => emit('select', id)"
-    @loaded="saveFrameSize"
+    @loaded="size => saveFrameSize(item, size)"
   />
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, provide, ref } from 'vue'
+import { computed, onBeforeUnmount, provide, ref, shallowRef } from 'vue'
 import { useLoop, useTres } from '@tresjs/core'
-import { MathUtils, PMREMGenerator, Vector3 } from 'three'
+import { MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, PMREMGenerator, Scene, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import ArtworkFrame from '@/components/gallery/ArtworkFrame.vue'
 import { assignFrames } from '@/components/gallery/frames'
 import RoomShell from '@/components/gallery/RoomShell.vue'
-import { ART_HEIGHT, ROOM, WALL_SLOTS } from '@/components/gallery/room'
-import { LIGHTING } from '@/look'
+import { ART_HEIGHT, BASE_FOV, fovForAspect, HOME_POSITION, ROOM, WALL_SLOTS } from '@/components/gallery/room'
+import { loadLightMaps } from '@/components/gallery/textures'
+import { LIGHTING, PALETTE } from '@/look'
 
-const HOME_POSITION = [0, ART_HEIGHT, 6.5]  // 처음 카메라 위치: 입구에서 양옆 벽 작품까지 다 보이게
 const HOME_LOOK = [0, ART_HEIGHT, ROOM.backZ]
 const CAMERA_SPEED = 3               // 클수록 빨리 다가간다
-
-// 시야각(세로, 도) // => 세로로 긴 화면에서는 넓혀서 양옆이 덜 잘리게 한다
-const BASE_FOV = 50                  // 가로로 넓은 화면의 시야각
-const MAX_FOV = 70                   // 이보다 넓히면 가장자리가 휘어 보인다
-const MIN_HALF_HFOV = 36             // 가로 시야를 한쪽으로 최소 이만큼은 확보하려 한다
 
 // 작품 앞에 설 거리 // => 화면 비율과 액자 크기로 계산해 액자 전체가 들어오게 한다
 const FOCUS_FILL = 0.75              // 액자가 '가려지지 않은 화면' 가로·세로에서 차지할 최대 비율
@@ -65,35 +66,83 @@ const props = defineProps({
   exhibitionId: Number, // 전시마다 액자 구성을 다르게 고르는 데 쓴다
   focusedId: Number,    // 지금 보고 있는 작품 id. null 이면 전체 보기
   apiUrl: String,       // 이미지 앞에 붙일 백엔드 주소
-  gray: Boolean,        // 회색 모드 (?look=gray) // => 방·액자를 회색 무광으로, 환경맵·빛 웅덩이를 끈다
+  gray: Boolean,        // 회색 모드 (?look=gray) // => 방·액자를 회색 무광으로, 환경맵·구운 빛을 끈다
   // 화면 위 패널·버튼이 가리는 비율 { right, bottom } (0~1) // => 작품을 가려지지 않은 쪽 가운데에 보인다
   coveredArea: {
     type: Object,
     default: () => ({ right: 0, bottom: 0 }),
   },
 })
-const emit = defineEmits(['select'])
+const emit = defineEmits(['select', 'ready', 'loaded'])   // ready: 방이 다 준비됨, loaded: 액자 1점이 준비됨
 
 // 방 껍데기·액자가 회색 모드인지 알 수 있게 아래로 내려준다 // => 중간 컴포넌트마다 prop 으로 넘기지 않아도 된다
 provide('grayLook', props.gray)
 
 // ------------------------------------------------------------
-// 환경맵 // => 조명을 늘리지 않고 금속 액자·마루 바닥에 은은한 반사를 준다
+// 빛: 구운 빛 이미지 + 환경맵 2장 (방에 비치는 것, 액자를 밝히는 것)
 // ------------------------------------------------------------
-
 
 const { renderer, scene } = useTres()
 // three.js 에 들어 있는 '하얀 방' 장면을 한 번만 구워 텍스처로 만든다 // => 사진 파일(HDR)을 받지 않아도 된다
 const pmrem = new PMREMGenerator(renderer)
 const roomEnvironment = new RoomEnvironment()
 const envMap = pmrem.fromScene(roomEnvironment, 0.04).texture
-scene.value.environment = props.gray ? null : envMap   // 회색 모드는 반사 없이
-scene.value.environmentIntensity = LIGHTING.environment
+provide('frameEnvironment', envMap)   // 액자는 늘 이 빛을 받는다 // => 조각과 금박의 굴곡이 살아난다
+
+// 구운 빛. undefined: 불러오는 중, null: 회색 모드·실패
+const lightMaps = shallowRef(undefined)
+let roomEnvMap = null   // 바닥·벤치에 비칠 방
+
+// 구운 빛을 입힌 단순한 상자 방을 가운데에서 찍어 환경맵으로 만든다 // => 어두운 방인데 바닥에 하얀 방이 비치지 않게
+const makeRoomEnvironment = function (maps) {
+  const room = new Scene()
+  const { width, depth, height, backZ, depthCenter } = ROOM
+  const faces = [
+    ['floor', [width, depth], [0, 0, depthCenter], [-Math.PI / 2, 0, 0], PALETTE.wood],
+    ['ceiling', [width, depth], [0, height, depthCenter], [Math.PI / 2, 0, 0], PALETTE.ceiling],
+    ['back', [width, height], [0, height / 2, backZ], [0, 0, 0], PALETTE.wall],
+    ['left', [depth, height], [-width / 2, height / 2, depthCenter], [0, Math.PI / 2, 0], PALETTE.wall],
+    ['right', [depth, height], [width / 2, height / 2, depthCenter], [0, -Math.PI / 2, 0], PALETTE.wall],
+  ]
+  for (const [name, size, position, rotation, color] of faces) {
+    const face = new Mesh(new PlaneGeometry(...size), new MeshBasicMaterial({ map: maps[name], color }))
+    face.position.set(...position)
+    face.rotation.set(...rotation)
+    room.add(face)
+  }
+  const texture = pmrem.fromScene(room, 0, 0.1, 50, { position: new Vector3(0, 0.5, 0) }).texture
+  for (const face of room.children) {
+    face.geometry.dispose()
+    face.material.dispose()
+  }
+  return texture
+}
+
+const lightLoading = props.gray ? Promise.resolve(null) : loadLightMaps()
+let left = false   // 다 불러오기 전에 화면을 떠났는지
+lightLoading.then(maps => {
+  if (left) {
+    if (maps) Object.values(maps).forEach(texture => texture.dispose())
+    return
+  }
+  if (maps) {
+    roomEnvMap = makeRoomEnvironment(maps)
+    scene.value.environment = roomEnvMap
+    scene.value.environmentIntensity = LIGHTING.reflection
+  } else if (!props.gray) {
+    scene.value.environment = envMap   // 회색 모드는 반사 없이
+    scene.value.environmentIntensity = LIGHTING.environment
+  }
+  lightMaps.value = maps
+})
 
 onBeforeUnmount(() => {
   // 화면을 떠날 때 그래픽 메모리를 돌려준다
+  left = true
   scene.value.environment = null
   envMap.dispose()
+  if (roomEnvMap) roomEnvMap.dispose()
+  if (lightMaps.value) Object.values(lightMaps.value).forEach(texture => texture.dispose())
   roomEnvironment.dispose()
   pmrem.dispose()
 })
@@ -113,8 +162,10 @@ const cameraRef = ref(null)
 // 작품 id -> 테두리 포함 액자 크기 { width, height }. 액자가 이미지를 불러오면 채워진다
 const frameSizes = new Map()
 
-const saveFrameSize = function ({ id, width, height }) {
-  frameSizes.set(id, { width, height })
+// size 가 null 이면 이미지를 받지 못한 작품이다
+const saveFrameSize = function (item, size) {
+  if (size) frameSizes.set(item.artwork.id, size)
+  emit('loaded', { position: item.position, size })
 }
 
 // 카메라가 갈 곳, 바라볼 곳 // => 매 프레임 조금씩 다가가서 부드럽게 움직인다
@@ -125,12 +176,6 @@ const currentLook = new Vector3(...HOME_LOOK)
 const normal = new Vector3()             // 벽에서 방 안쪽 방향
 const screenRight = new Vector3()        // 작품을 바라볼 때 화면 오른쪽 방향
 const WORLD_UP = new Vector3(0, 1, 0)
-
-// 화면 비율(aspect)에 맞는 세로 시야각 // => 세로로 긴 화면일수록 넓히되 MAX_FOV 까지만
-const fovForAspect = function (aspect) {
-  const needed = 2 * Math.atan(Math.tan(MathUtils.degToRad(MIN_HALF_HFOV)) / aspect)
-  return MathUtils.clamp(MathUtils.radToDeg(needed), BASE_FOV, MAX_FOV)
-}
 
 // 지금 보는 작품에 맞춰 카메라가 갈 곳과 바라볼 곳을 정한다
 const updateTarget = function (camera) {

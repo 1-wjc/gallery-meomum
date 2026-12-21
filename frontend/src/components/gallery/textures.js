@@ -60,6 +60,35 @@ export const loadWood = function (renderer) {
   return loadMaps(renderer, WOOD_URL)
 }
 
+// 구운 빛 (pipeline/blender/gallery_light.py) // => 면마다 받는 빛의 세기. 색 텍스처와 달리 면 전체에 한 번만 펼친다
+const LIGHT_NAMES = ['floor', 'ceiling', 'back', 'side', 'bench']
+
+// 빛 이미지를 모두 불러와 { floor, ceiling, back, left, right, bench } 로 돌려준다. 하나라도 실패하면 null
+export const loadLightMaps = async function () {
+  try {
+    const loader = new TextureLoader()
+    const loaded = await Promise.all(LIGHT_NAMES.map(name => loader.loadAsync(`/textures/light_${name}.webp`)))
+    const maps = {}
+    LIGHT_NAMES.forEach((name, index) => {
+      maps[name] = loaded[index]
+      maps[name].colorSpace = SRGBColorSpace   // 어두운 단계를 촘촘히 담으려고 sRGB 로 저장했다
+    })
+    maps.bench.flipY = false   // glb 모델의 UV 는 위아래가 반대다
+    maps.bench.channel = 1     // 첫 번째 UV 는 나뭇결, 두 번째가 빛
+    // 방은 좌우가 같다 // => 왼쪽 벽 이미지를 뒤집어 오른쪽 벽에 쓴다
+    maps.left = maps.side
+    maps.right = maps.side.clone()
+    maps.right.wrapS = RepeatWrapping
+    maps.right.repeat.x = -1
+    maps.right.offset.x = 1
+    delete maps.side
+    return maps
+  } catch (err) {
+    console.log('[구운 빛 불러오기 실패]', err)
+    return null
+  }
+}
+
 // 면 크기(m)에 맞게 반복 횟수를 정한 복사본을 돌려준다
 // => clone 은 이미지(source)를 함께 쓰므로 그래픽 메모리에는 한 번만 올라간다
 const tiled = function (texture, width, height, tile) {
@@ -117,33 +146,17 @@ export const makeEdgeShade = function (edges, size = 0.12) {
   return new CanvasTexture(canvas)
 }
 
-// 빛 웅덩이 // => 천장 스포트라이트가 벽에 만드는 둥근 빛. 진짜 조명 대신 밝은 그라데이션을 덧그린다
-export const makeLightPool = function () {
-  const SIDE = 256
-  const canvas = makeCanvas(SIDE, SIDE)
-  const ctx = canvas.getContext('2d')
-  const center = SIDE / 2
-  const gradient = ctx.createRadialGradient(center, center, 0, center, center, center)
-  gradient.addColorStop(0, 'rgba(255, 255, 255, 1)')
-  gradient.addColorStop(0.45, 'rgba(255, 255, 255, 0.55)')
-  gradient.addColorStop(1, 'rgba(255, 255, 255, 0)')
-  ctx.fillStyle = gradient
-  ctx.fillRect(0, 0, SIDE, SIDE)
-  return new CanvasTexture(canvas)
-}
-
 // 부드러운 그림자 // => 그림자 계산(shadow map) 없이 물건 아래·뒤에 흐린 사각형을 깐다
 // 흐림은 shadowBlur 로 낸다 // => ctx.filter 는 사파리 일부 버전이 지원하지 않는다
-export const makeSoftShadow = function () {
+export const makeSoftShadow = function (blur = 18) {
   const SIDE = 128
-  const BLUR = 18
   const canvas = makeCanvas(SIDE, SIDE)
   const ctx = canvas.getContext('2d')
   // 사각형은 canvas 밖에 그리고 그림자만 안쪽으로 옮겨 온다 // => 흐린 그림자만 남는다
   ctx.shadowColor = 'rgba(0, 0, 0, 1)'
-  ctx.shadowBlur = BLUR
+  ctx.shadowBlur = blur
   ctx.shadowOffsetX = SIDE * 2
-  ctx.fillRect(BLUR * 1.5 - SIDE * 2, BLUR * 1.5, SIDE - BLUR * 3, SIDE - BLUR * 3)
+  ctx.fillRect(blur * 1.5 - SIDE * 2, blur * 1.5, SIDE - blur * 3, SIDE - blur * 3)
   return new CanvasTexture(canvas)
 }
 

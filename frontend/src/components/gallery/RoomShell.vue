@@ -1,7 +1,7 @@
 <template>
   <!-- 방 껍데기: 바닥·천장·벽 3면(입구 쪽은 열려 있다), 걸레받이·웨인스코팅, 천장 레일 조명, 벤치 -->
 
-  <!-- 바닥: 밝은 오크 헤링본 // => 흑백 판자 무늬 × look.js 색 + 노멀(판자 틈) + 거칠기, 벽 쪽 가장자리는 살짝 어둡게 -->
+  <!-- 바닥: 밝은 오크 헤링본 // => 판자 색 + 노멀(판자 틈) + 거칠기 + 구운 빛 -->
   <!-- 텍스처를 다 받은 뒤에 그린다 // => 재질에 텍스처가 나중에 붙으면 셰이더를 다시 만들어야 해서 처음부터 붙여 둔다 -->
   <!-- 회색 모드는 텍스처가 없으니 기다리지 않는다 -->
   <TresMesh
@@ -64,14 +64,14 @@
     <TresMeshStandardMaterial v-bind="fixtureMaterial" />
   </TresMesh>
 
-  <!-- 레일 조명 머리: 작품마다 하나씩 작품 쪽을 겨눈다 (빛은 내지 않는 모형. 빛은 액자의 빛 웅덩이가 맡는다) -->
+  <!-- 레일 조명 머리: 작품마다 하나씩 작품 쪽을 겨눈다 (빛은 내지 않는 모형. 빛은 이 자리 그대로 블렌더에서 계산해 구워 두었다) -->
   <TresGroup
     v-for="head in heads"
     :key="head.name"
   >
     <!-- 레일에서 내려오는 짧은 막대 -->
     <TresMesh :position="head.stem">
-      <TresBoxGeometry :args="[0.015, HEAD_DROP, 0.015]" />
+      <TresBoxGeometry :args="[0.015, RAIL.drop, 0.015]" />
       <TresMeshStandardMaterial :color="fixtureMaterial.color" />
     </TresMesh>
     <!-- 머리: 그룹의 +z 가 작품을 향한다 -->
@@ -97,6 +97,26 @@
     </TresGroup>
   </TresGroup>
 
+  <!-- 천장 매입등: 벤치 앞뒤 끝 바로 위 // => 위에서 비춰야 벤치 밑이 어두워져 바닥에 붙어 보인다 -->
+  <TresGroup
+    v-for="z in DOWNLIGHT_Z"
+    :key="z"
+    :position="[0, ROOM.height - 0.002, z]"
+    :rotation="[Math.PI / 2, 0, 0]"
+  >
+    <TresMesh>
+      <TresRingGeometry :args="[0.055, 0.075, 32]" />
+      <TresMeshStandardMaterial v-bind="fixtureMaterial" />
+    </TresMesh>
+    <TresMesh v-if="!gray">
+      <TresCircleGeometry :args="[0.055, 32]" />
+      <TresMeshBasicMaterial
+        :color="PALETTE.warmLight"
+        :tone-mapped="false"
+      />
+    </TresMesh>
+  </TresGroup>
+
   <!-- 벤치: 방 가운데, 양쪽 벽을 함께 볼 수 있게 길게 놓는다 // => '머묾'의 자리 -->
   <TresGroup :position="BENCH.position">
     <!-- 블렌더로 만든 벤치 (pipeline/blender/bench.py) -->
@@ -119,9 +139,9 @@
         <TresMeshStandardMaterial v-bind="fixtureMaterial" />
       </TresMesh>
     </template>
-    <!-- 바닥에 드리운 부드러운 그림자 -->
+    <!-- 바닥에 드리운 부드러운 그림자 // => 구운 빛에는 벤치 그림자가 이미 들어 있어, 못 불러왔을 때만 -->
     <TresMesh
-      v-if="!gray"
+      v-if="!gray && !lightMaps"
       :position="[0, 0.004, 0]"
       :rotation="[-Math.PI / 2, 0, 0]"
       :render-order="1"
@@ -141,23 +161,22 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, shallowRef } from 'vue'
 import { useTres } from '@tresjs/core'
-import { Group, Object3D } from 'three'
-import { ART_HEIGHT, ROOM, WALL_SLOTS } from '@/components/gallery/room'
+import { Float32BufferAttribute, Group, MeshStandardMaterial, Object3D, Vector3 } from 'three'
+import { ART_HEIGHT, RAIL, ROOM, WALL_SLOTS } from '@/components/gallery/room'
 import { disposeModel, loadModel } from '@/components/gallery/models'
 import { loadRoomMaps, loadWood, makeEdgeShade, makeSoftShadow, tiledFloor, tiledPlaster } from '@/components/gallery/textures'
-import { GRAYBOX, grayMaterial, MATERIALS, PALETTE } from '@/look'
+import { GRAYBOX, grayMaterial, LIGHTING, MATERIALS, PALETTE } from '@/look'
+
+const props = defineProps({
+  lightMaps: Object,   // 구운 빛 { floor, ceiling, back, left, right, bench }. 없으면(회색 모드·실패) null
+})
+
+const emit = defineEmits(['ready'])   // 바닥·몰딩·벤치를 모두 불러왔다 (일부가 실패해도 알린다)
 
 // 걸레받이·천장 띠 크기
 const TRIM_HEIGHT = 0.08
 const TRIM_DEPTH = 0.012
 const GAP_HEIGHT = 0.03
-
-// 천장 레일
-const RAIL_X = 2.6               // 레일이 지나는 x (양옆 벽에서 1.4m 안쪽)
-const RAIL_BACK_Z = -3.9         // 안쪽 가로 레일 위치
-const RAIL_FRONT_Z = 6           // 레일이 끝나는 곳 (입구 쪽)
-const RAIL_SIZE = 0.035
-const HEAD_DROP = 0.14           // 레일에서 조명 머리까지 내려온 길이
 
 // 벤치 (방 가운데에서 입구 쪽, 길이 방향이 z) // => 크기는 pipeline/blender/bench.py 와 맞춘다
 const BENCH = {
@@ -168,6 +187,7 @@ const BENCH = {
   top: 0.06,
   legZ: [-0.85, 0.85],
 }
+const DOWNLIGHT_Z = [-0.6, 2.6]   // 벤치를 비추는 천장 매입등 자리 (gallery_light.py 의 DOWNLIGHT_GAP 과 같다)
 const BENCH_MODEL_URL = '/models/bench.glb'   // 같은 크기로 블렌더에서 만든 모델
 
 const { renderer } = useTres()
@@ -178,6 +198,14 @@ const gray = inject('grayLook', false)
 // ------------------------------------------------------------
 // 텍스처
 // ------------------------------------------------------------
+
+// 구운 빛을 재질에 붙이는 값 // => 구운 빛에는 모서리 그늘이 이미 들어 있다. 없으면 그려 둔 그늘(aoMap)로 대신한다
+// 값 1(흰색)이 면의 색 그대로 나오도록 π 를 곱한다 (three.js 는 무광 면의 밝기를 π 로 나눈다)
+// dithering: 어두운 벽의 부드러운 밝기 변화가 줄무늬로 보이지 않게
+const litBy = function (name, shade = null) {
+  if (!props.lightMaps) return { aoMap: shade }
+  return { lightMap: props.lightMaps[name], lightMapIntensity: LIGHTING.baked * Math.PI, dithering: true }
+}
 
 // 면마다 어느 가장자리에 그늘이 지는지 // => 벽·바닥·천장이 맞닿는 쪽만 어둡게, 열린 입구 쪽은 그대로
 // (평면을 돌려 놓았기 때문에 canvas 의 위·아래·왼쪽·오른쪽이 방의 어느 쪽인지는 면마다 다르다)
@@ -219,7 +247,7 @@ let roomMaps = null
 
 // 회색 모드는 텍스처를 받지 않는다
 const loading = gray ? Promise.resolve(null) : loadRoomMaps(renderer)
-loading.then(loaded => {
+const surfacesReady = loading.then(loaded => {
   if (!loaded) return
   roomMaps = loaded
   // 면 크기에 맞게 반복 횟수를 정한 복사본 // => 바닥 8×12m, 벽 8·12×3.5m
@@ -252,14 +280,14 @@ const floorMaterial = computed(() => {
     normalScale: [normalScale, normalScale],
     roughnessMap: floor.roughness,
     roughness,
-    aoMap: shades.floor,
     color,
+    ...litBy('floor', shades.floor),
   }
 })
 
 const ceilingMaterial = gray
   ? grayMaterial(GRAYBOX.ceiling)
-  : { ...MATERIALS.ceiling, aoMap: shades.ceiling }
+  : { ...MATERIALS.ceiling, ...litBy('ceiling', shades.ceiling) }
 
 const wallMaterial = function (wall) {
   if (gray) return grayMaterial(GRAYBOX.wall)
@@ -269,7 +297,7 @@ const wallMaterial = function (wall) {
     roughness,
     normalMap: maps.value.walls[wall.name],
     normalScale: [normalScale, normalScale],
-    aoMap: wall.shade,
+    ...litBy(wall.name, wall.shade),
   }
 }
 
@@ -290,27 +318,46 @@ const trimMaterial = gray
   : { color: PALETTE.trim, roughness: MATERIALS.trim.roughness }
 const wallTrims = shallowRef([])
 const wallTrimModels = []
+const litMaterials = []
+
+// 몰딩에 벽과 같은 UV 를 만든다: 정면에서 벽에 대고 비춘 위치 // => 벽과 몰딩을 함께 찍은 빛 이미지 한 장을 같이 쓴다
+const projectOnWall = function (geometry, width) {
+  const { position } = geometry.attributes
+  const uv = []
+  const point = new Vector3()
+  for (let i = 0; i < position.count; i++) {
+    point.fromBufferAttribute(position, i)
+    uv.push(point.x / width + 0.5, point.y / ROOM.height)
+  }
+  geometry.setAttribute('uv', new Float32BufferAttribute(uv, 2))
+}
 
 // 한 줄을 벽 3면에 복사해 건다 // => 줄 안쪽 면(+z)이 방을 향하게 벽과 같은 위치·각도로 돌린다
 const hangOnWalls = function (model, name) {
   const group = new Group()
   for (const wall of WALLS) {
     const strip = model.getObjectByName(`${name}_${wall.width === ROOM.depth ? 'long' : 'short'}`)
-    const copy = strip.clone()   // 모양·재질은 함께 쓰고 위치만 따로 // => 그래픽 메모리는 한 벌
+    const copy = strip.clone()   // 모양은 함께 쓰고 위치만 따로 // => 그래픽 메모리는 한 벌
     copy.position.set(wall.position[0], 0, wall.position[2])
     copy.rotation.set(...wall.rotation)
+    if (props.lightMaps) {
+      // 벽마다 빛이 달라 재질은 따로 만든다
+      projectOnWall(strip.geometry, wall.width)
+      copy.material = new MeshStandardMaterial({ ...trimMaterial, ...litBy(wall.name) })
+      litMaterials.push(copy.material)
+    }
     group.add(copy)
   }
   return group
 }
 
-for (const { url, name } of WALL_TRIM_MODELS) {
-  loadModel(url, { trim: trimMaterial }).then(model => {
+const trimsReady = WALL_TRIM_MODELS.map(({ url, name }) => {
+  return loadModel(url, { trim: trimMaterial }).then(model => {
     if (!model) return
     wallTrimModels.push(model)
     wallTrims.value = [...wallTrims.value, hangOnWalls(model, name)]
   })
-}
+})
 
 // ------------------------------------------------------------
 // 벤치 모델 (블렌더)
@@ -328,11 +375,13 @@ const grainedWood = function (maps) {
     normalMap: maps.normal,
     roughnessMap: maps.roughness,
     roughness: 1,   // 거칠기 지도 값을 그대로 쓴다 (평균 약 0.55, 칠한 원목의 은은한 광택)
+    ...litBy('bench'),
+    ...(props.lightMaps && { lightMapIntensity: LIGHTING.bench * Math.PI }),
   }
 }
 
 const woodLoading = gray ? Promise.resolve(null) : loadWood(renderer)
-woodLoading
+const benchReady = woodLoading
   .then(maps => {
     wood = maps
     return loadModel(BENCH_MODEL_URL, { wood: maps ? grainedWood(maps) : woodMaterial })
@@ -341,6 +390,8 @@ woodLoading
   .then(model => {
     benchModel.value = model
   })
+
+Promise.allSettled([surfacesReady, benchReady, ...trimsReady]).then(() => emit('ready'))
 
 // ------------------------------------------------------------
 // 걸레받이·천장 띠
@@ -373,32 +424,34 @@ for (const edge of edges) {
 // 천장 레일과 조명 머리
 // ------------------------------------------------------------
 
-const RAIL_Y = ROOM.height - RAIL_SIZE / 2
-const sideRailLength = RAIL_FRONT_Z - RAIL_BACK_Z
+const RAIL_Y = ROOM.height - RAIL.size / 2
+const sideRail = { size: [RAIL.size, RAIL.size, RAIL.frontZ - RAIL.backZ], z: (RAIL.frontZ + RAIL.backZ) / 2 }
 const rails = [
-  { name: 'left', size: [RAIL_SIZE, RAIL_SIZE, sideRailLength], position: [-RAIL_X, RAIL_Y, (RAIL_FRONT_Z + RAIL_BACK_Z) / 2] },
-  { name: 'right', size: [RAIL_SIZE, RAIL_SIZE, sideRailLength], position: [RAIL_X, RAIL_Y, (RAIL_FRONT_Z + RAIL_BACK_Z) / 2] },
-  { name: 'back', size: [RAIL_X * 2, RAIL_SIZE, RAIL_SIZE], position: [0, RAIL_Y, RAIL_BACK_Z] },
+  { name: 'left', size: sideRail.size, position: [-RAIL.x, RAIL_Y, sideRail.z] },
+  { name: 'right', size: sideRail.size, position: [RAIL.x, RAIL_Y, sideRail.z] },
+  { name: 'back', size: [RAIL.x * 2, RAIL.size, RAIL.size], position: [0, RAIL_Y, RAIL.backZ] },
 ]
 
 // 작품 자리마다 레일 위 어디에 조명을 달지: 옆 벽 작품은 가까운 세로 레일, 안쪽 벽 작품은 가로 레일
 const mountFor = function (slot) {
   const [x, , z] = slot.position
-  if (slot.normal[0] === 1) return [-RAIL_X, z]
-  if (slot.normal[0] === -1) return [RAIL_X, z]
-  return [x, RAIL_BACK_Z]
+  if (slot.normal[0] === 1) return [-RAIL.x, z]
+  if (slot.normal[0] === -1) return [RAIL.x, z]
+  return [x, RAIL.backZ]
 }
 
 // 머리가 작품 가운데를 보도록 돌리는 각도 // => Object3D.lookAt 은 +z 를 목표 쪽으로 돌린다
 const aim = new Object3D()
-const heads = Object.entries(WALL_SLOTS).map(([order, slot]) => {
-  const [mountX, mountZ] = mountFor(slot)
-  const headY = ROOM.height - RAIL_SIZE - HEAD_DROP
+const headY = ROOM.height - RAIL.size - RAIL.drop
+const aims = [
+  ...Object.entries(WALL_SLOTS).map(([order, slot]) => ({ name: order, mount: mountFor(slot), target: [slot.position[0], ART_HEIGHT, slot.position[2]] })),
+]
+const heads = aims.map(({ name, mount: [mountX, mountZ], target }) => {
   aim.position.set(mountX, headY, mountZ)
-  aim.lookAt(slot.position[0], ART_HEIGHT, slot.position[2])
+  aim.lookAt(...target)
   return {
-    name: order,
-    stem: [mountX, ROOM.height - RAIL_SIZE - HEAD_DROP / 2, mountZ],
+    name,
+    stem: [mountX, ROOM.height - RAIL.size - RAIL.drop / 2, mountZ],
     position: [mountX, headY, mountZ],
     rotation: [aim.rotation.x, aim.rotation.y, aim.rotation.z],
   }
@@ -412,7 +465,8 @@ onBeforeUnmount(() => {
   if (wood) textures.push(...Object.values(wood))
   for (const texture of textures) texture.dispose()
   disposeModel(benchModel.value)
-  for (const model of wallTrimModels) disposeModel(model)   // 복사본은 모양·재질을 함께 쓰므로 원본만 돌려주면 된다
+  for (const model of wallTrimModels) disposeModel(model)   // 복사본은 모양을 함께 쓰므로 원본만 돌려주면 된다
+  for (const material of litMaterials) material.dispose()
 })
 </script>
 
