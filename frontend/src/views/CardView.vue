@@ -55,13 +55,16 @@
         {{ errorMessage }}
       </p>
 
-      <button
+      <GlassPanel
+        as="button"
+        plain
         class="primary"
         type="submit"
+        :radius="30"
         :disabled="!selectedId || isMaking"
       >
         {{ isMaking ? '카드를 만들고 있어요' : '카드 만들기' }}
-      </button>
+      </GlassPanel>
     </form>
 
     <!-- 2. 카드: 저장·공유 -->
@@ -77,13 +80,16 @@
       />
 
       <div class="actions">
-        <button
+        <GlassPanel
+          as="button"
+          plain
           class="primary"
+          :radius="30"
           :disabled="!cardBlob"
           @click="saveCard"
         >
           이미지 저장
-        </button>
+        </GlassPanel>
         <!-- 기기 공유 기능이 있을 때만 (휴대폰, 일부 PC 브라우저) -->
         <button
           v-if="canShare"
@@ -117,6 +123,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import ExhibitionNotice from '@/components/ExhibitionNotice.vue'
+import GlassPanel from '@/components/GlassPanel.vue'
 import TodayCard from '@/components/TodayCard.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
 
@@ -228,6 +235,14 @@ const shareCard = function () {
   text-align: center;
 }
 
+/* 제목·안내·버튼만 활공굴림. 작품 이름은 é 같은 글자가 없어 그대로 둔다 */
+.intro,
+.primary,
+.secondary {
+  font-family: var(--font-family-entrance);
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
 .title {
   margin: 0;
   font-size: 32px;
@@ -305,8 +320,7 @@ const shareCard = function () {
 
 .primary {
   border: none;
-  background: var(--color-text);
-  color: var(--color-bg);
+  color: var(--color-text);
 }
 
 .secondary {
@@ -317,7 +331,7 @@ const shareCard = function () {
 
 .primary:disabled,
 .secondary:disabled {
-  opacity: 0.25;
+  opacity: 0.4;
   cursor: default;
 }
 
