@@ -127,6 +127,8 @@ export const FRAMES = {
   Prints: { border: 0.035, depth: 0.04, mat: 0.12, color: '#4a3a2e', metalness: 0, roughness: 0.6 },
   // 사진: 얇은 검정 금속 + 매트
   Photographs: { border: 0.022, depth: 0.035, mat: 0.1, color: PALETTE.text, metalness: 0.5, roughness: 0.4 },
+  // 동양 족자·두루마리: 액자 없이 벽에 바로 건다 (아래 isScroll)
+  Scroll: { border: 0, depth: 0, mat: 0 },
 }
 
 // 블렌더 액자 10종 (pipeline/blender/frames.py) // => 색은 텍스처에 들어 있고 tint 를 곱한다. '#ffffff' = 텍스처 색 그대로
@@ -178,6 +180,12 @@ export const frameKind = function (classification) {
 // 분류에 맞는 액자를 돌려준다
 export const frameFor = function (classification) {
   return FRAMES[frameKind(classification)]
+}
+
+// 족자·두루마리인지 (기법·재료에 'scroll') // => 비단 표구가 이미 테두리 역할을 해서, 금박 액자를 씌우면 어색하다
+// => 분류만으로는 못 가린다: 족자도 분류가 Paintings 다
+export const isScroll = function (artwork) {
+  return /scroll/i.test(artwork.medium || '')
 }
 
 // ------------------------------------------------------------

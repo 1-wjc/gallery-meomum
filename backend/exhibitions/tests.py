@@ -80,6 +80,7 @@ class ExhibitionApiTest(TestCase):
             'artist_name': 'Vincent van Gogh',
             'year': '1889',
             'classification': 'Paintings',
+            'medium': '',
             'image_url': '/media/artworks/1001.jpg',
         })
         # 작자 미상은 빈 문자열

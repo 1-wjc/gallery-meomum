@@ -5,6 +5,7 @@
         'classification': 'Paintings', 'image_url': '/media/artworks/345.jpg'}
 
     ArtworkSerializer(artwork).data   -> 위에 'artist_bio' 를 더한 작품 상세 (API 명세 ⑪)
+    GalleryArtworkSerializer(artwork).data -> 위에 'medium' 을 더한 전시 작품 (API 명세 ①②)
 """
 
 from rest_framework import serializers
@@ -35,6 +36,14 @@ class ArtworkListSerializer(serializers.ModelSerializer):
 
     def get_image_url(self, obj):
         return public_image_url(obj)
+
+
+class GalleryArtworkSerializer(ArtworkListSerializer):
+    """전시실 벽에 거는 작품 1점 (API 명세 ①②의 artwork). 목록의 작품에 기법·재료를 더한다"""
+    # 기법·재료 원문 ('Hanging scroll; ink on silk') -> 3D 전시실이 족자·두루마리를 가려 액자 없이 건다
+
+    class Meta(ArtworkListSerializer.Meta):
+        fields = ('id', 'title', 'artist_name', 'year', 'classification', 'medium', 'image_url',)
 
 
 class ArtworkSerializer(ArtworkListSerializer):
