@@ -30,7 +30,9 @@
     v-for="item in placedItems"
     :key="item.artwork.id"
     :artwork="item.artwork"
-    :focused="item.artwork.id === focusedId"
+    :focused="hideFocusedCaption && item.artwork.id === focusedId"
+    :label-blank="!revealedIds.includes(item.artwork.id)"
+    :sharp="zoomed && item.artwork.id === focusedId"
     :image-url="`${apiUrl}${item.artwork.image_url}`"
     :frame-name="frameNames.get(item.artwork.id)"
     :position="item.slot.position"
@@ -41,7 +43,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, provide, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
 import { useLoop, useTres } from '@tresjs/core'
 import { MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry, PMREMGenerator, Scene, Vector2, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -57,8 +59,7 @@ const HOME_LOOK = [0, ART_HEIGHT, ROOM.backZ]
 const CAMERA_SPEED = 3               // 클수록 빨리 다가간다
 
 // 작품 앞에 설 거리 // => 화면 비율과 액자 크기로 계산해 액자 전체가 들어오게 한다
-const FOCUS_FILL = 0.75              // 액자가 '가려지지 않은 화면' 가로·세로에서 차지할 최대 비율
-const FOCUS_MIN = 1.5                // 너무 가까이 붙지 않게
+// 작품을 얼마나 크게 볼지는 GalleryView 가 정한다 (props.focusView) // => 해설을 볼 때, 작품만 볼 때, 크게 볼 때가 다르다
 const FOCUS_MAX = 7                  // 반대편 벽(방 폭 8m)을 넘지 않게
 const DEFAULT_FRAME = { width: 2.2, height: 1.5 }   // 크기를 받기 전에 쓰는 최대 액자 크기 (ArtworkFrame 의 MAX_WIDTH·MAX_HEIGHT)
 
@@ -68,13 +69,26 @@ const props = defineProps({
   focusedId: Number,    // 지금 보고 있는 작품 id. null 이면 전체 보기
   apiUrl: String,       // 이미지 앞에 붙일 백엔드 주소
   gray: Boolean,        // 회색 모드 (?look=gray) // => 방·액자를 회색 무광으로, 환경맵·구운 빛을 끈다
-  // 화면 위 패널·버튼이 가리는 비율 { right, bottom } (0~1) // => 작품을 가려지지 않은 쪽 가운데에 보인다
+  // 화면 위 패널·버튼이 차지하는 비율 { right, bottom } (0~1)
+  // => right: 작품은 화면 가운데에 두고 양옆을 이만큼 비운다 (오른쪽 해설 패널 자리). bottom: 가려지지 않은 위쪽 가운데에 보인다
   coveredArea: {
     type: Object,
     default: () => ({ right: 0, bottom: 0 }),
   },
+  // fill: 액자가 '가려지지 않은 화면'에서 차지할 최대 비율, min: 벽에서 가장 가까운 거리(m)
+  focusView: {
+    type: Object,
+    default: () => ({ fill: 0.75, min: 1.5 }),
+  },
+  revealedIds: {      // 처음 1분을 다 본 작품 id 목록 // => 이 작품들만 캡션 판에 글자가 보인다
+    type: Array,
+    default: () => [],
+  },
+  hideFocusedCaption: Boolean,   // 보고 있는 작품의 캡션 판을 숨길지 // => 아래 시트에 가려 유리 뒤로 겹쳐 보인다
+  zoomed: Boolean,   // 작품에 더 다가간 중 (v-model) // => 휠·두 손가락으로 다가가면 true, 원래 크기로 돌아오면 false 를 올려 보낸다
 })
-const emit = defineEmits(['select', 'ready', 'loaded'])   // ready: 방이 다 준비됨, loaded: 액자 1점이 준비됨
+// ready: 방이 다 준비됨, loaded: 액자 1점이 준비됨, focus-edge: 보는 작품 오른쪽 끝의 화면 위치(px) // => 해설 패널을 바로 옆에 둔다
+const emit = defineEmits(['select', 'ready', 'loaded', 'update:zoomed', 'focus-edge'])
 
 // 방 껍데기·액자가 회색 모드인지 알 수 있게 아래로 내려준다 // => 중간 컴포넌트마다 prop 으로 넘기지 않아도 된다
 provide('grayLook', props.gray)
@@ -178,6 +192,109 @@ const currentLook = new Vector3(...HOME_LOOK)
 const targetShift = new Vector2()
 const currentShift = new Vector2()
 const normal = new Vector3()             // 벽에서 방 안쪽 방향 // => 매 프레임 새로 만들지 않고 다시 쓴다
+const across = new Vector3()             // 벽을 따라 오른쪽 방향 (작품을 바라볼 때)
+const UP = new Vector3(0, 1, 0)
+
+// ------------------------------------------------------------
+// 크게 보기에서 더 다가가기 // => 휠·두 손가락으로 최대 3배, 끌어서 그림 위를 옮겨 본다
+// ------------------------------------------------------------
+
+const ZOOM_MAX = 3           // 서버 이미지가 1024~2048px 라 이보다 키우면 흐려진다
+const ZOOM_MIN_DISTANCE = 0.15   // 그림에 이만큼(m)보다 가까이 가지 않는다
+const WHEEL_SPEED = 0.0015   // 휠 한 칸(약 100)에 약 15%
+const DRAG_SPEED = 14        // 끌거나 확대하는 동안의 카메라 빠르기 // => 손가락을 바로 따라오게 (평소 CAMERA_SPEED 는 천천히 다가간다)
+
+const zoom = { scale: 1, pan: new Vector2() }   // pan: 작품 가운데에서 벽을 따라 옮긴 거리(m) (오른쪽, 위)
+const pointers = new Map()   // 화면을 누르고 있는 손가락·마우스 { id: { x, y } }
+let pinchStart = null        // 두 손가락을 댄 순간 { gap, scale }
+let focusDistance = 1        // 지금 작품까지의 거리 // => 끈 거리(px)를 벽 위 거리(m)로 바꾼다
+let lastInputAt = 0          // 마지막으로 끌거나 확대한 시각
+
+const DOUBLE_SCALE = 1.6   // 더블클릭으로 다가갈 배율
+
+const resetZoom = function () {
+  zoom.scale = 1
+  zoom.pan.set(0, 0)
+  pointers.clear()
+  pinchStart = null
+}
+
+// 작품을 옮기면 처음 크기로
+watch(() => props.focusedId, resetZoom)
+
+// 밖에서 확대를 끄면(작게 보기·Esc) 처음 크기로, 켜면(더블클릭) 한 번에 다가간다
+watch(() => props.zoomed, zoomed => {
+  if (!zoomed) resetZoom()
+  else if (zoom.scale === 1) setZoom(DOUBLE_SCALE)
+  invalidate()
+})
+
+const setZoom = function (scale) {
+  zoom.scale = MathUtils.clamp(scale, 1, ZOOM_MAX)
+  lastInputAt = performance.now()
+  // 다가갔는지를 화면에 알린다 // => 다가가면 버튼을 치우고, 원래 크기로 돌아오면 다시 보인다
+  const zoomed = zoom.scale > 1
+  if (zoomed !== props.zoomed) emit('update:zoomed', zoomed)
+}
+
+const pointerGap = function () {
+  const [a, b] = [...pointers.values()]
+  return Math.hypot(a.x - b.x, a.y - b.y)
+}
+
+// 작품 앞에서만 휠·두 손가락으로 다가간다 (전체 보기에서는 아무 일도 하지 않는다)
+const handleWheel = function (event) {
+  if (props.focusedId === null || props.focusedId === undefined) return
+  event.preventDefault()   // 페이지 확대·스크롤 대신 작품을 확대한다
+  setZoom(zoom.scale * Math.exp(-event.deltaY * WHEEL_SPEED))
+}
+
+const handlePointerDown = function (event) {
+  if (props.focusedId === null || props.focusedId === undefined) return
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+  if (pointers.size === 2) pinchStart = { gap: pointerGap(), scale: zoom.scale }
+}
+
+const handlePointerMove = function (event) {
+  const before = pointers.get(event.pointerId)
+  if (!before) return
+  const now = { x: event.clientX, y: event.clientY }
+  pointers.set(event.pointerId, now)
+  if (pointers.size === 2 && pinchStart) {
+    setZoom(pinchStart.scale * pointerGap() / pinchStart.gap)
+  } else if (pointers.size === 1 && zoom.scale > 1) {
+    // 그림을 손으로 미는 것처럼: 오른쪽으로 끌면 그림이 오른쪽으로 -> 보는 곳은 왼쪽으로
+    const camera = cameraRef.value
+    const metersPerPixel = 2 * Math.tan(MathUtils.degToRad(camera.fov / 2)) * focusDistance / renderer.domElement.clientHeight
+    zoom.pan.x -= (now.x - before.x) * metersPerPixel
+    zoom.pan.y += (now.y - before.y) * metersPerPixel
+    lastInputAt = performance.now()
+  }
+}
+
+const handlePointerUp = function (event) {
+  pointers.delete(event.pointerId)
+  if (pointers.size < 2) pinchStart = null
+}
+
+onMounted(() => {
+  const canvas = renderer.domElement
+  canvas.style.touchAction = 'none'   // 두 손가락·끌기를 브라우저 확대·스크롤이 가져가지 않게
+  canvas.addEventListener('wheel', handleWheel, { passive: false })
+  canvas.addEventListener('pointerdown', handlePointerDown)
+  window.addEventListener('pointermove', handlePointerMove)
+  window.addEventListener('pointerup', handlePointerUp)
+  window.addEventListener('pointercancel', handlePointerUp)
+})
+
+onBeforeUnmount(() => {
+  const canvas = renderer.domElement
+  canvas.removeEventListener('wheel', handleWheel)
+  canvas.removeEventListener('pointerdown', handlePointerDown)
+  window.removeEventListener('pointermove', handlePointerMove)
+  window.removeEventListener('pointerup', handlePointerUp)
+  window.removeEventListener('pointercancel', handlePointerUp)
+})
 
 // 지금 보는 작품에 맞춰 카메라가 갈 곳과 바라볼 곳을 정한다
 const updateTarget = function (camera) {
@@ -190,22 +307,43 @@ const updateTarget = function (camera) {
   }
   // 패널이 가리지 않은 부분의 비율
   const { right, bottom } = props.coveredArea
-  const openWidth = 1 - right
+  const openWidth = Math.max(1 - 2 * right, 0.2)   // 작품은 가운데 그대로, 양옆에 패널 자리를 비운다
   const openHeight = 1 - bottom
 
-  // 액자가 '가려지지 않은 화면'의 FOCUS_FILL 안에 들어오는 거리: 세로 기준, 가로 기준 중 더 먼 쪽
+  // 액자가 '가려지지 않은 화면'의 fill 안에 들어오는 거리: 세로 기준, 가로 기준 중 더 먼 쪽
   const frame = frameSizes.get(item.artwork.id) || DEFAULT_FRAME
   const tanHalf = Math.tan(MathUtils.degToRad(camera.fov / 2))
-  const byHeight = frame.height / 2 / (tanHalf * FOCUS_FILL * openHeight)
-  const byWidth = frame.width / 2 / (tanHalf * camera.aspect * FOCUS_FILL * openWidth)
-  const distance = MathUtils.clamp(Math.max(byHeight, byWidth), FOCUS_MIN, FOCUS_MAX)
+  const { fill, min } = props.focusView
+  const byHeight = frame.height / 2 / (tanHalf * fill * openHeight)
+  const fillWidth = right > 0 ? 1 : fill   // 패널 자리에 이미 사이 간격이 들어 있다
+  const byWidth = frame.width / 2 / (tanHalf * camera.aspect * fillWidth * openWidth)
+  const fitDistance = MathUtils.clamp(Math.max(byHeight, byWidth), min, FOCUS_MAX)
+  // 크게 보기에서 더 다가간 만큼 가까이. 옮겨 볼 수 있는 범위는 더 다가간 만큼만 // => 그림 밖 벽으로 나가지 않게
+  emitFocusEdge(frame.width / 2 / (fitDistance * tanHalf * camera.aspect))
+  const scale = zoom.scale
+  const distance = Math.max(fitDistance / scale, ZOOM_MIN_DISTANCE)
+  const reach = 1 - 1 / scale
+  zoom.pan.x = MathUtils.clamp(zoom.pan.x, -frame.width / 2 * reach, frame.width / 2 * reach)
+  zoom.pan.y = MathUtils.clamp(zoom.pan.y, -frame.height / 2 * reach, frame.height / 2 * reach)
+  focusDistance = distance
 
   // 카메라는 작품 정면, 눈높이에 그대로 두고 화면만 민다
   // => 카메라를 내리면 휴대폰에서는 벤치보다 낮아져 벤치가 작품을 가린다
   normal.set(...item.slot.normal)
-  targetLook.set(...item.slot.position)
+  across.crossVectors(UP, normal)
+  targetLook.set(...item.slot.position).addScaledVector(across, zoom.pan.x).addScaledVector(UP, zoom.pan.y)
   targetPosition.copy(targetLook).addScaledVector(normal, distance)
-  targetShift.set(right / 2, bottom / 2)
+  targetShift.set(0, bottom / 2)
+}
+
+// 작품 오른쪽 끝의 화면 위치를 알린다 (화면 반폭 대비 비율 -> px). 1px 넘게 바뀔 때만
+let lastEdge = 0
+const emitFocusEdge = function (halfRatio) {
+  const width = renderer.domElement.clientWidth
+  const edge = width / 2 * (1 + halfRatio)
+  if (Math.abs(edge - lastEdge) < 1) return
+  lastEdge = edge
+  emit('focus-edge', edge)
 }
 
 // 렌즈만 옮기듯 화면을 민다. 방향은 그대로라 벽과 액자가 기울어지지 않는다
@@ -254,7 +392,8 @@ onBeforeRender(({ delta }) => {
     else speed.reset()
     setScale(movingScale())
     // 프레임 간격(delta)을 반영해 기기 속도와 상관없이 같은 빠르기로 움직인다
-    const t = 1 - Math.exp(-delta * CAMERA_SPEED)
+    const fast = performance.now() - lastInputAt < 500   // 끌거나 확대하는 중이면 바로 따라온다
+    const t = 1 - Math.exp(-delta * (fast ? DRAG_SPEED : CAMERA_SPEED))
     camera.position.lerp(targetPosition, t)
     currentLook.lerp(targetLook, t)
     currentShift.lerp(targetShift, t)

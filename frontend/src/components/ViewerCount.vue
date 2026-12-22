@@ -1,7 +1,8 @@
 <template>
   <!-- 숫자를 모르면 아무것도 보이지 않는다 // => 없어도 감상에 지장이 없는 정보라 에러를 알리지 않는다 -->
+  <!-- quiet: 숫자는 숨기고 신호만 보낸다 // => 작품만 보는 동안에도 '지금 이 작품 앞'에 함께 센다 -->
   <span
-    v-if="viewers !== null"
+    v-if="viewers !== null && !quiet"
     class="viewers"
     aria-live="off"
   >
@@ -18,6 +19,7 @@ const BEAT_MS = 5000   // 신호를 보내고 인원을 다시 묻는 간격 (AP
 const props = defineProps({
   exhibitionId: Number,
   artworkId: Number,
+  quiet: Boolean,
 })
 
 const store = useVisitStore()

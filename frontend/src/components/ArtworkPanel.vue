@@ -5,12 +5,10 @@
     :radius="28"
     aria-live="polite"
   >
+    <!-- 몇 번째·감정 곡선 단계는 보이지 않는다 // => 감상하기 전에 선입견을 주지 않게 -->
     <header class="head">
-      <p class="step">
-        {{ index + 1 }} / {{ total }} · {{ ROLE_LABELS[item.role] }}
-      </p>
       <button
-        class="close"
+        class="text-button"
         @click="emit('close')"
       >
         돌아가기
@@ -32,13 +30,14 @@
       {{ item.commentary }}
     </p>
 
-    <!-- 작품이 바뀌면 key 가 바뀌어 타이머와 관람 신호가 새로 시작된다 -->
-    <StayTimer :key="item.artwork.id">
+    <!-- 작품이 바뀌면 key 가 바뀌어 관람 신호가 새로 시작된다 -->
+    <p class="viewers">
       <ViewerCount
+        :key="item.artwork.id"
         :exhibition-id="exhibitionId"
         :artwork-id="item.artwork.id"
       />
-    </StayTimer>
+    </p>
 
     <!-- 어느 전시에서 넘어갔는지 주소에 남긴다 // => 감상에 전시가 함께 기록되고, 작품 상세에서 이 작품 앞으로 돌아올 수 있다 -->
     <RouterLink
@@ -53,20 +52,10 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import GlassPanel from '@/components/GlassPanel.vue'
-import StayTimer from '@/components/StayTimer.vue'
 import ViewerCount from '@/components/ViewerCount.vue'
-
-// 감정 곡선 역할 -> 화면에 보이는 이름
-const ROLE_LABELS = {
-  empathy: '공감',
-  transition: '전환',
-  calm: '평온',
-}
 
 defineProps({
   item: Object,     // 전시 작품 1점 { position, role, commentary, artwork }
-  index: Number,    // 걸린 순서 중 몇 번째인지 (0부터)
-  total: Number,    // 전체 작품 수
   exhibitionId: Number,   // 관람 신호와 '감상 남기기' 주소에 함께 보낸다
 })
 const emit = defineEmits(['close'])
@@ -91,17 +80,11 @@ const metaText = function (artwork) {
 
 .head {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
 }
 
-.step {
-  margin: 0;
-  font-size: 13px;
-  color: var(--color-sub);
-}
-
-.close {
+.text-button {
   padding: 4px 0;
   border: none;
   background: none;
@@ -127,6 +110,16 @@ const metaText = function (artwork) {
   margin: -6px 0 0;
   font-size: 14px;
   color: var(--color-sub);
+}
+
+.viewers {
+  min-height: 1.5em;   /* 숫자가 늦게 떠도 패널 높이가 그대로다 */
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+  color: var(--color-sub);
+  text-align: right;
 }
 
 .commentary {

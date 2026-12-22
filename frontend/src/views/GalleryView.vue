@@ -8,6 +8,7 @@
   <main
     v-else
     class="gallery"
+    @dblclick="toggleZoom"
   >
     <GalleryCanvas
       v-if="exhibition"
@@ -16,10 +17,15 @@
       :focused-id="isOpen ? focusedId : null"
       :api-url="store.API_URL"
       :covered-area="coveredArea"
+      :focus-view="focusView"
+      :revealed-ids="revealedIds"
+      :hide-focused-caption="showInfo && coveredPx.right === 0"
+      v-model:zoomed="isZoomed"
       :gray="grayLook"
       @select="selectArtwork"
       @ready="isRoomReady = true"
       @loaded="saveFrame"
+      @focus-edge="focusEdge = $event"
     />
 
     <!-- 전시실 뼈대: 방과 그림이 다 준비되면 걷히면서 액자에 그림이 채워진다 -->
@@ -32,21 +38,51 @@
       @revealed="isOpen = true"
     />
 
-    <!-- 감상 오버레이: 작품 앞에 있을 때만 (점진적 공개). 해설 패널과 그 아래 이전·다음 -->
+    <!-- 감상 오버레이: 작품 앞에 있을 때만 (점진적 공개) -->
+    <!-- 처음 1분은 작품만 크게 보이고 아래에 이전·다음만 -> 1분이 지나면 해설 패널이 나오고 이전·다음은 그 아래로 -->
+    <!-- key 가 바뀌면 묶음이 사라졌다가 새 자리에서 나타난다 (out-in) -->
     <Transition
       name="side"
+      mode="out-in"
       @after-enter="measureCovered"
     >
+      <!-- 크게 보기: 버튼은 '작게 보기' 하나만 -->
       <div
-        v-if="isOpen && focusedItem"
+        v-if="isOpen && focusedItem && isZoomed"
         ref="sideRef"
+        key="zoom"
+        class="side bare"
+      >
+        <div class="links">
+          <GlassPanel
+            as="button"
+            class="link"
+            type="button"
+            :radius="18"
+            @click="isZoomed = false"
+          >
+            작게 보기
+          </GlassPanel>
+        </div>
+        <ViewerCount
+          :key="`beat-${focusedId}`"
+          quiet
+          :exhibition-id="exhibition.id"
+          :artwork-id="focusedId"
+        />
+      </div>
+      <div
+        v-else-if="isOpen && focusedItem"
+        ref="sideRef"
+        :key="showInfo ? 'info' : 'bare'"
         class="side"
+        :class="{ bare: !showInfo }"
+        :style="sideStyle"
       >
         <ArtworkPanel
+          v-if="showInfo"
           class="artwork-panel"
           :item="focusedItem"
-          :index="focusedIndex"
-          :total="orderedItems.length"
           :exhibition-id="exhibition.id"
           @close="goHome"
         />
@@ -75,6 +111,43 @@
             </svg>
           </GlassPanel>
         </nav>
+
+        <template v-if="!showInfo">
+          <!-- 처음 1분: 해설이 나오기까지 남은 시간을 숫자 없이 가는 선으로 -->
+          <!-- 전에 보다 만 작품이면 그만큼 차오른 데서 이어 간다 (음수 지연) -->
+          <div
+            :key="`look-${focusedId}`"
+            class="first-look"
+            :style="{ animationDuration: `${firstLookMs}ms`, animationDelay: `-${lookShown}ms` }"
+            aria-hidden="true"
+          />
+          <div class="links">
+            <GlassPanel
+              as="button"
+              class="link"
+              type="button"
+              :radius="18"
+              @click="goHome"
+            >
+              돌아가기
+            </GlassPanel>
+          </div>
+          <!-- 해설 패널이 없는 동안에도 관람 신호는 보낸다 (숫자는 숨김) -->
+          <ViewerCount
+            :key="`beat-${focusedId}`"
+            quiet
+            :exhibition-id="exhibition.id"
+            :artwork-id="focusedId"
+          />
+        </template>
+
+        <!-- 다가가 보는 법. 한 번 다가가 보면 이 탭에서는 다시 띄우지 않는다 -->
+        <p
+          v-if="!zoomHintSeen"
+          class="zoom-hint"
+        >
+          {{ ZOOM_HINT }}
+        </p>
       </div>
     </Transition>
 
@@ -102,6 +175,7 @@ import ArtworkPanel from '@/components/ArtworkPanel.vue'
 import GlassPanel from '@/components/GlassPanel.vue'
 import ExhibitionNotice from '@/components/ExhibitionNotice.vue'
 import GallerySkeleton from '@/components/GallerySkeleton.vue'
+import ViewerCount from '@/components/ViewerCount.vue'
 import { useExhibitionStore } from '@/stores/exhibition'
 
 // 3D 코드는 무거워서 따로 받는다 // => 그동안에도 뼈대가 바로 보인다
@@ -112,6 +186,9 @@ const MOVES = [
   { step: -1, label: '이전 작품', path: 'M15 5l-7 7 7 7' },
   { step: 1, label: '다음 작품', path: 'M9 5l7 7-7 7' },
 ]
+
+const FIRST_LOOK_SECONDS = 60   // 작품만 보는 시간 // => 제목·해설을 읽기 전에 작품을 먼저 보게 한다 (선입견 없이)
+const DOUBLE_PICK_MS = 600     // 더블클릭으로 볼 두 번 누름 사이의 최대 간격
 
 const WIDE_SCREEN = '(min-width: 768px)'   // 이 폭부터 패널을 오른쪽에, 좁으면 아래에 둔다 (CSS 와 같은 값)
 
@@ -192,8 +269,95 @@ const focusedItem = computed(() => {
   return orderedItems.value[focusedIndex.value] || null
 })
 
+// ------------------------------------------------------------
+// 처음 1분은 작품만 // => 지나면 해설 패널이 나온다. 한 번 본 작품은 다시 와도 바로 나온다
+// ------------------------------------------------------------
+
+// 시연할 때는 짧게 // => 주소의 ?first=5 (초), 없으면 frontend/.env.local 의 VITE_FIRST_LOOK_SECONDS, 둘 다 없으면 60초
+const firstLookMs = (Number(route.query.first) || Number(import.meta.env.VITE_FIRST_LOOK_SECONDS) || FIRST_LOOK_SECONDS) * 1000
+
+// 작품을 얼마나 크게 볼지 (3D 카메라 거리) // => fill: 가려지지 않은 화면에서 액자가 차지할 비율, min: 벽에서 가장 가까운 거리(m)
+const FOCUS_VIEWS = {
+  info: { fill: 0.75, min: 1.5 },   // 해설 패널 옆
+  bare: { fill: 0.88, min: 0.9 },   // 처음 1분: 작품만
+}
+
+// 확대 중: 휠·두 손가락·더블클릭으로 작품에 더 다가가면 버튼을 치운다 // => 원래 크기로 돌아오면 다시 나온다 (3D 가 알려 준다)
+const isZoomed = ref(false)
+// 다가가 보는 법 안내 // => 터치 기기는 휠이 없으니 손가락으로
+const ZOOM_HINT = window.matchMedia('(pointer: coarse)').matches
+  ? '확대해보세요'
+  : '스크롤하면 작품에 다가가요'
+const ZOOM_HINT_KEY = 'zoom-hint-seen'
+const zoomHintSeen = ref(sessionStorage.getItem(ZOOM_HINT_KEY) === '1')
+const zoomBase = ref('bare')  // 확대를 시작한 자리 // => 그 크기에서 이어서 다가가 튀지 않는다
+watch(isZoomed, zoomed => {
+  if (zoomed) {
+    zoomBase.value = isFirstLooked.value ? 'info' : 'bare'
+    zoomHintSeen.value = true
+    sessionStorage.setItem(ZOOM_HINT_KEY, '1')
+  } else if (lookingKey) lookShown.value = lookedBefore.value + Date.now() - lookStartedAt   // 다가가 있던 동안도 본 시간이다
+})
+let firstLookTimer = null
+let lookStartedAt = 0         // 지금 작품의 처음 1분을 재기 시작한 시각
+let lookingKey = null         // 그 작품 { exhibitionId, artworkId } // => 옮겨 갈 때 본 만큼 적어 둔다
+const lookedBefore = ref(0)   // 지금 작품을 전에 본 시간(ms)
+const lookShown = ref(0)      // 가는 선이 다시 나타날 때 채워 둘 시간(ms) // => 다가가 보느라 선이 사라졌다 돌아와도 이어서 차오른다
+
+const isFirstLooked = computed(() => {
+  return focusedId.value !== null && store.firstLookTime(exhibition.value?.id, focusedId.value) >= firstLookMs
+})
+
+const showInfo = computed(() => isFirstLooked.value && !isZoomed.value)
+
+// 처음 1분을 다 본 작품 // => 캡션 판에 글자가 보인다. 아직이면 빈 판
+const revealedIds = computed(() => {
+  if (!exhibition.value) return []
+  return orderedItems.value
+    .map(item => item.artwork.id)
+    .filter(id => store.firstLookTime(exhibition.value.id, id) >= firstLookMs)
+})
+
+const focusView = computed(() => {
+  if (isZoomed.value) return FOCUS_VIEWS[zoomBase.value]
+  return showInfo.value ? FOCUS_VIEWS.info : FOCUS_VIEWS.bare
+})
+
+// 재던 작품에서 본 시간을 스토어에 더한다 // => 보다가 옮겨 갔다 돌아오면 이어서 잰다
+const saveLookTime = function () {
+  clearTimeout(firstLookTimer)
+  if (!lookingKey) return
+  store.addFirstLookTime(lookingKey.exhibitionId, lookingKey.artworkId, Date.now() - lookStartedAt)
+  lookingKey = null
+}
+
+// 작품 앞에 서면 처음 1분을 잰다 // => 머문 시간은 화면에 보이지 않고 여기서만 센다
+watch([focusedId, isOpen], () => {
+  saveLookTime()
+  isZoomed.value = false
+  if (!isOpen.value || !focusedItem.value || isFirstLooked.value) return
+  const exhibitionId = exhibition.value.id
+  const artworkId = focusedId.value
+  lookedBefore.value = store.firstLookTime(exhibitionId, artworkId)
+  lookShown.value = lookedBefore.value
+  lookStartedAt = Date.now()
+  lookingKey = { exhibitionId, artworkId }
+  firstLookTimer = setTimeout(saveLookTime, firstLookMs - lookedBefore.value)
+})
+
+let lastPick = { id: null, at: 0 }   // 마지막으로 누른 작품과 시각 // => 더블클릭이 작품 위였는지 가린다
+
 const selectArtwork = function (id) {
+  lastPick = { id, at: Date.now() }
   focusedId.value = id
+}
+
+// 보고 있는 작품을 더블클릭하면 다가가거나 원래대로 돌아온다 (처음 1분에도)
+// => 3D 작품을 누르면 select 가 먼저 온다. 그 작품이 방금 눌렸을 때만 받아 패널·빈 벽의 더블클릭은 무시한다
+const toggleZoom = function () {
+  if (!focusedItem.value) return
+  if (lastPick.id !== focusedId.value || Date.now() - lastPick.at > DOUBLE_PICK_MS) return
+  isZoomed.value = !isZoomed.value
 }
 
 const goHome = function () {
@@ -207,20 +371,43 @@ const moveStep = function (step) {
   focusedId.value = orderedItems.value[next].artwork.id
 }
 
-// 키보드: Esc 돌아가기, ← → 이전·다음 // => 마우스 없이도 감상할 수 있게
+// 처음 1분을 건너뛰고 해설을 바로 보인다 (I 키) // => 시연할 때 1분을 기다리지 않게. 화면에는 알리지 않는다
+const revealNow = function () {
+  if (!focusedItem.value || isFirstLooked.value) return
+  clearTimeout(firstLookTimer)
+  lookingKey = null
+  store.addFirstLookTime(exhibition.value.id, focusedId.value, firstLookMs)
+}
+
+// 키보드: Esc 돌아가기, ← → 이전·다음, I 해설 바로 보기 // => 마우스 없이도 감상할 수 있게
 const handleKeydown = function (event) {
   if (!isOpen.value) return
-  if (event.key === 'Escape') goHome()
+  if (event.key === 'Escape' && isZoomed.value) isZoomed.value = false   // 크게 보던 중이면 먼저 원래대로
+  else if (event.key === 'Escape') goHome()
   else if (event.key === 'ArrowLeft') moveStep(-1)
   else if (event.key === 'ArrowRight') moveStep(1)
+  else if (event.code === 'KeyI') revealNow()   // 글자 대신 자리로 본다 // => 한글 입력 상태(ㅑ)에서도 된다
 }
 
 // ------------------------------------------------------------
-// 패널이 가리는 영역 // => 카메라가 작품을 가려지지 않은 쪽 가운데에 보이게 한다
+// 패널이 차지하는 자리 // => 카메라가 작품이 패널에 가리지 않는 거리에 선다
 // ------------------------------------------------------------
+
+const SIDE_GAP = 240      // 작품 오른쪽 끝과 해설 패널 사이(px)
+const SIDE_MARGIN = 24   // 해설 패널과 화면 오른쪽 끝 사이(px)
 
 const sideRef = ref(null)   // 해설 패널과 이전·다음 묶음
 const coveredPx = ref({ right: 0, bottom: 0 })   // 픽셀
+const focusEdge = ref(0)    // 작품 오른쪽 끝의 화면 위치(px). 3D 가 알려 준다
+const sideWidth = ref(0)
+const viewWidth = ref(window.innerWidth)
+
+// 넓은 화면: 작품은 화면 가운데 그대로, 해설 패널은 작품 바로 오른쪽에 // => 화면 끝을 넘으면 끝에 붙인다
+const sideStyle = computed(() => {
+  if (!showInfo.value || coveredPx.value.right === 0 || !focusEdge.value) return null
+  const left = Math.min(focusEdge.value + SIDE_GAP, viewWidth.value - sideWidth.value - SIDE_MARGIN)
+  return { left: `${Math.round(left)}px`, right: 'auto' }
+})
 let observer = null
 
 // 3D 계산에는 화면 대비 비율(0~1)로 넘긴다
@@ -231,13 +418,17 @@ const coveredArea = computed(() => ({
 
 // 패널이 화면 오른쪽(넓은 화면) 또는 아래쪽(좁은 화면)을 얼마나 가리는지 잰다
 const measureCovered = function () {
+  viewWidth.value = window.innerWidth
+  if (isZoomed.value) return   // 확대하는 동안은 패널 자리를 그대로 둔다 // => 버튼이 사라져도 작품이 옮겨 가지 않는다
   if (!sideRef.value) {
     coveredPx.value = { right: 0, bottom: 0 }
     return
   }
   const rect = sideRef.value.getBoundingClientRect()
-  if (window.matchMedia(WIDE_SCREEN).matches) {
-    coveredPx.value = { right: window.innerWidth - rect.left, bottom: 0 }
+  // 넓은 화면은 작품 양옆에 패널 너비만큼 비워 둔다 (작품은 가운데). 해설 패널이 없으면 아래 버튼 줄만큼만 가린다
+  if (showInfo.value && window.matchMedia(WIDE_SCREEN).matches) {
+    sideWidth.value = rect.width
+    coveredPx.value = { right: rect.width + SIDE_GAP + SIDE_MARGIN, bottom: 0 }
   } else {
     coveredPx.value = { right: 0, bottom: window.innerHeight - rect.top }
   }
@@ -260,6 +451,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   clearTimeout(openTimer)
+  saveLookTime()
   // 화면을 떠나면 감시를 멈춘다 // => 다른 화면에서 화살표 키가 엉뚱하게 동작하지 않게
   window.removeEventListener('keydown', handleKeydown)
   window.removeEventListener('resize', measureCovered)
@@ -354,6 +546,43 @@ onBeforeUnmount(() => {
   stroke-linejoin: round;
 }
 
+/* 해설이 나오기까지 남은 시간: 1분 동안 왼쪽부터 차오르는 가는 선 */
+.first-look {
+  flex-shrink: 0;
+  width: 112px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(var(--color-text), var(--color-text)) left / 0 100% no-repeat, var(--glass-line);
+  animation: first-look linear forwards;
+}
+
+.zoom-hint {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text);
+  opacity: 0.7;   /* 벽(어두운 베이지) 위에서도 읽히게 보조 글자색 대신 본문색을 흐리게 */
+  pointer-events: none;
+}
+
+@keyframes first-look {
+  to {
+    background-size: 100% 100%, auto;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+}
+
+.link {
+  padding: 8px 16px;
+  border: none;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
 /* 넓은 화면은 오른쪽 세로 카드 */
 @media (min-width: 768px) {
   .side {
@@ -368,6 +597,17 @@ onBeforeUnmount(() => {
   }
 }
 
+/* 작품만 볼 때: 화면 아래 가운데에 이전·다음과 작은 버튼만 (화면 폭과 관계없이) */
+.side.bare {
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 24px;
+  width: auto;
+  gap: 14px;
+  transform: none;
+}
+
 /* 등장·퇴장: 살짝 떠오르며 나타난다 */
 /* => 투명도는 유리마다 따로 바꾼다. 묶음에 걸면 그동안 유리가 뒤를 비추지 못한다 */
 .side-enter-active,
@@ -375,7 +615,11 @@ onBeforeUnmount(() => {
 .side-enter-active .artwork-panel,
 .side-leave-active .artwork-panel,
 .side-enter-active .step,
-.side-leave-active .step {
+.side-leave-active .step,
+.side-enter-active .link,
+.side-leave-active .link,
+.side-enter-active .zoom-hint,
+.side-leave-active .zoom-hint {
   transition: opacity 0.3s ease, translate 0.3s ease;
 }
 
@@ -387,7 +631,11 @@ onBeforeUnmount(() => {
 .side-enter-from .artwork-panel,
 .side-leave-to .artwork-panel,
 .side-enter-from .step,
-.side-leave-to .step {
+.side-leave-to .step,
+.side-enter-from .link,
+.side-leave-to .link,
+.side-enter-from .zoom-hint,
+.side-leave-to .zoom-hint {
   opacity: 0;
 }
 </style>
