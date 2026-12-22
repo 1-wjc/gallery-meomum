@@ -297,6 +297,10 @@ onBeforeUnmount(() => {
 })
 
 // 지금 보는 작품에 맞춰 카메라가 갈 곳과 바라볼 곳을 정한다
+// 양옆을 비우고도 화면 폭의 이만큼이 남아야 작품을 가운데에 둔다 // => 1920px 에서 0.35, 1440px 이하는 왼쪽으로 옮긴다
+const CENTER_MIN_OPEN = 0.3
+const LEFT_MARGIN = 0.04   // 작품을 왼쪽으로 옮길 때 화면 왼쪽 끝과 띄울 거리 (화면 폭 대비, 1280px 에서 약 50px)
+
 const updateTarget = function (camera) {
   const item = placedItems.value.find(placed => placed.artwork.id === props.focusedId)
   if (!item) {
@@ -307,7 +311,11 @@ const updateTarget = function (camera) {
   }
   // 패널이 가리지 않은 부분의 비율
   const { right, bottom } = props.coveredArea
-  const openWidth = Math.max(1 - 2 * right, 0.2)   // 작품은 가운데 그대로, 양옆에 패널 자리를 비운다
+  // 넓은 화면: 작품은 가운데 그대로, 양옆에 패널 자리를 비운다
+  // 좁은 화면(노트북): 양옆을 비우면 작품이 너무 작아져 오른쪽만 비우고 작품을 왼쪽 빈자리 가운데로 옮긴다
+  const centered = 1 - 2 * right >= CENTER_MIN_OPEN
+  const openWidth = centered ? 1 - 2 * right : Math.max(1 - right - LEFT_MARGIN, 0.2)
+  const shiftX = centered ? 0 : (right - LEFT_MARGIN) / 2   // 화면 폭 대비. 작품이 이만큼 왼쪽으로 간다
   const openHeight = 1 - bottom
 
   // 액자가 '가려지지 않은 화면'의 fill 안에 들어오는 거리: 세로 기준, 가로 기준 중 더 먼 쪽
@@ -319,7 +327,7 @@ const updateTarget = function (camera) {
   const byWidth = frame.width / 2 / (tanHalf * camera.aspect * fillWidth * openWidth)
   const fitDistance = MathUtils.clamp(Math.max(byHeight, byWidth), min, FOCUS_MAX)
   // 크게 보기에서 더 다가간 만큼 가까이. 옮겨 볼 수 있는 범위는 더 다가간 만큼만 // => 그림 밖 벽으로 나가지 않게
-  emitFocusEdge(frame.width / 2 / (fitDistance * tanHalf * camera.aspect))
+  emitFocusEdge(frame.width / 2 / (fitDistance * tanHalf * camera.aspect), shiftX)
   const scale = zoom.scale
   const distance = Math.max(fitDistance / scale, ZOOM_MIN_DISTANCE)
   const reach = 1 - 1 / scale
@@ -333,14 +341,14 @@ const updateTarget = function (camera) {
   across.crossVectors(UP, normal)
   targetLook.set(...item.slot.position).addScaledVector(across, zoom.pan.x).addScaledVector(UP, zoom.pan.y)
   targetPosition.copy(targetLook).addScaledVector(normal, distance)
-  targetShift.set(0, bottom / 2)
+  targetShift.set(shiftX, bottom / 2)
 }
 
 // 작품 오른쪽 끝의 화면 위치를 알린다 (화면 반폭 대비 비율 -> px). 1px 넘게 바뀔 때만
 let lastEdge = 0
-const emitFocusEdge = function (halfRatio) {
+const emitFocusEdge = function (halfRatio, shiftX) {
   const width = renderer.domElement.clientWidth
-  const edge = width / 2 * (1 + halfRatio)
+  const edge = width / 2 * (1 + halfRatio) - width * shiftX
   if (Math.abs(edge - lastEdge) < 1) return
   lastEdge = edge
   emit('focus-edge', edge)
