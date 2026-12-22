@@ -42,7 +42,7 @@
     >
       <TresPlaneGeometry :args="[size.width, size.height]" />
       <TresMeshBasicMaterial
-        :map="texture"
+        :map="sharpTexture || texture"
         :tone-mapped="false"
       />
     </TresMesh>
@@ -64,6 +64,7 @@
     </TresMesh>
 
     <!-- 캡션 판: 액자 오른쪽, 눈높이보다 조금 아래. 이 작품의 해설 패널이 떠 있으면 숨긴다 // => 같은 내용이 유리 뒤로 겹쳐 보이지 않게 -->
+    <!-- 처음 1분을 다 보기 전에는 글자 없는 빈 판 (labelBlank) -->
     <TresGroup
       :visible="!focused"
       :position="[outer.width / 2 + LABEL_GAP + LABEL_SIZE.width / 2, LABEL_Y, WALL_Z]"
@@ -77,7 +78,7 @@
       <TresMesh :position="[0, 0, LABEL_DEPTH + 0.001]">
         <TresPlaneGeometry :args="[LABEL_SIZE.width, LABEL_SIZE.height]" />
         <TresMeshBasicMaterial
-          :map="labelTexture"
+          :map="labelBlank ? blankLabelTexture : labelTexture"
           :color="gray ? '#ffffff' : MATERIALS.paper.shade"
           :tone-mapped="false"
         />
@@ -89,11 +90,11 @@
 <script setup>
 import { computed, inject, onMounted, onBeforeUnmount, shallowRef, watch } from 'vue'
 import { useTres } from '@tresjs/core'
-import { ExtrudeGeometry, Path, Shape, SRGBColorSpace, TextureLoader } from 'three'
+import { ExtrudeGeometry, Path, Shape, SRGBColorSpace, Texture, TextureLoader } from 'three'
 import { buildFrame, disposeFrame, fitScale, loadFrame } from '@/components/gallery/frames'
 import { fitImage } from '@/components/gallery/quality'
 import { WALL_GAP } from '@/components/gallery/room'
-import { LABEL_SIZE, makeLabel, makeSoftShadow } from '@/components/gallery/textures'
+import { LABEL_GAP, LABEL_SIZE, makeLabel, makeSoftShadow } from '@/components/gallery/textures'
 import { FRAMES, frameFor, GRAYBOX, grayMaterial, isScroll, LIGHTING, MATERIALS, PALETTE, PAPER_FRAME_SCALE } from '@/look'
 
 // 액자 바깥(테두리까지)의 최대 크기 (3D 단위, 약 m)
@@ -116,7 +117,6 @@ const SHADOW_OPACITY = 0.6
 const SCROLL_SHADOW_DROP = 0.015   // 벽에 붙은 족자는 그림자가 거의 처지지 않는다
 
 // 캡션 판
-const LABEL_GAP = 0.14       // 액자와 캡션 사이
 const LABEL_Y = -0.3         // 작품 가운데보다 30cm 아래 (바닥에서 약 1.3m)
 const LABEL_DEPTH = 0.006
 
@@ -124,7 +124,9 @@ const props = defineProps({
   artwork: Object,     // API 응답의 artwork { id, title, artist_name, year, classification, ... }
   imageUrl: String,    // 서버 주소까지 붙인 이미지 주소
   frameName: String,   // 블렌더 액자 이름 (look.js 의 FRAME_MODELS)
-  focused: Boolean,    // 지금 이 작품을 보고 있는지
+  focused: Boolean,    // 캡션 판을 숨길지 (이 작품의 해설 패널이 떠 있다)
+  labelBlank: Boolean, // 캡션 판을 글자 없이 보일지 (처음 1분을 아직 다 보지 않았다)
+  sharp: Boolean,      // 원본 크기 이미지로 보일지 (크게 보기에서 다가갈 때) // => 평소에는 기기에 맞게 줄인 이미지
   position: Array,     // [x, y, z] 액자 가운데
   rotation: Array,     // [x, y, z] 벽을 따라 돌린 각도 (라디안)
 })
@@ -159,11 +161,14 @@ const matMaterial = gray
 
 // 텍스처는 크고 바뀔 일이 없어 shallowRef 로 둔다 // => Vue 가 안쪽까지 감시하지 않아 가볍다
 const texture = shallowRef(null)
+const sharpTexture = shallowRef(null)   // 크게 볼 때만 쓰는 원본 크기 텍스처
+let originalImage = null                // 줄이기 전 이미지 (서버 이미지 1024~2048px)
 // 블렌더 액자. undefined: 불러오는 중, null: 실패·회색 모드 -> 단순한 테두리
 const frame = shallowRef(undefined)
 // canvas 로 그리는 텍스처 (작품마다 하나씩, 작아서 부담이 없다)
 const shadowTexture = makeSoftShadow(SHADOW_BLUR)
 const labelTexture = makeLabel(props.artwork)
+const blankLabelTexture = makeLabel(null)
 
 // 테두리 폭이 border 일 때의 그림 크기: 이미지 비율을 지키면서, 매트·테두리까지 더한 바깥 크기가 최대 가로·세로 안에 들어가게 줄인다
 const pictureSize = function (border) {
@@ -272,6 +277,7 @@ onMounted(async () => {
     if (!left) emit('loaded', null)   // 못 받은 작품을 기다리지 않게 알린다
     return
   }
+  originalImage = image.image
   image.image = fitImage(image.image)   // 기기 화면에 맞는 크기로
   image.colorSpace = SRGBColorSpace   // 사진 색이 바래 보이지 않게 한다
   if (model) Object.assign(model.material, frameLight)
@@ -282,13 +288,28 @@ onMounted(async () => {
   emit('loaded', { width: outer.value.width, height: outer.value.height })
 })
 
+// 크게 볼 때만 원본 크기 텍스처를 그래픽 메모리에 올린다 // => 평소에는 줄인 이미지로 메모리를 아낀다 (5.2)
+watch(() => props.sharp && texture.value, isSharp => {
+  if (isSharp && !sharpTexture.value && originalImage !== texture.value.image) {
+    const sharp = new Texture(originalImage)
+    sharp.colorSpace = SRGBColorSpace
+    sharp.needsUpdate = true
+    sharpTexture.value = sharp
+  } else if (!isSharp && sharpTexture.value) {
+    sharpTexture.value.dispose()
+    sharpTexture.value = null
+  }
+})
+
 onBeforeUnmount(() => {
   left = true
+  if (sharpTexture.value) sharpTexture.value.dispose()
   setCursor('auto')
   // 화면을 떠날 때 그래픽 메모리를 돌려준다 // => 저사양 기기에서 쌓이지 않게
   if (texture.value) texture.value.dispose()
   shadowTexture.dispose()
   labelTexture.dispose()
+  blankLabelTexture.dispose()
   ringGeometry.value.dispose()
   if (frame.value) disposeFrame(frame.value)
 })

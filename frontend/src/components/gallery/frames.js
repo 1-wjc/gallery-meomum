@@ -1,5 +1,5 @@
 // components/gallery/frames.js
-// 블렌더로 만든 액자 10종을 고르고, 작품 크기에 맞게 조립한다 // => 만드는 스크립트는 pipeline/blender/frames.py
+// 블렌더로 만든 액자 28종을 고르고, 작품 크기에 맞게 조립한다 // => 만드는 스크립트는 pipeline/blender/frames.py
 
 import { Matrix4 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
@@ -17,7 +17,7 @@ const loader = new GLTFLoader()
 export const assignFrames = function (items, exhibitionId = 0) {
   const used = new Set()
   const names = new Map()
-  // 종이 작품부터 고른다 // => 어울리는 액자가 6종뿐이라, 유화가 먼저 가져가면 모자랄 수 있다
+  // 종이 작품부터 고른다 // => 종이 작품에 어울리는 액자를 유화가 먼저 가져가지 않게
   const isPainting = item => frameKind(item.artwork.classification) === 'Paintings'
   const ordered = [...items].sort((a, b) => isPainting(a) - isPainting(b) || a.position - b.position)
   for (const item of ordered) {

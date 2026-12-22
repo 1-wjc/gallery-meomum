@@ -1,7 +1,7 @@
-"""frames.py : 메트로폴리탄 미술관 액자 소장품을 참고한 액자 10종을 블렌더로 만들어 glb 파일로 내보낸다
+"""frames.py : 메트로폴리탄 미술관 액자 소장품을 참고한 액자 28종을 블렌더로 만들어 glb 파일로 내보낸다
 
 사용 예시 (저장소 맨 위 폴더에서, 블렌더 설치 후):
-    blender -b -P pipeline/blender/frames.py                  # 10종 모두
+    blender -b -P pipeline/blender/frames.py                  # 28종 모두
     blender -b -P pipeline/blender/frames.py -- swept leaf    # 고른 것만
     -> frontend/public/models/frames/<이름>.glb
 
@@ -147,6 +147,23 @@ def spiral(x, t, x0, t0, radius, hand, height, turns=1.6, start=0.0, thick=0.15)
     return height * np.maximum(out, dome(r / (radius * 0.24)))
 
 
+def knull(x, t, t0, t1, period, height, slant=0.0):
+    """나란히 선 둥근 홈줄 (gadroon). slant 만큼 비스듬히 눕는다"""
+    return height * band(t, t0, t1, 0.0008) * (0.5 + 0.5 * np.cos(2 * np.pi * (x + slant * (t - t0)) / period))
+
+
+def hatch(x, t, t0, t1, period, depth):
+    """바탕에 그은 가는 빗금 (음수 = 파인 선)"""
+    lines = np.maximum(np.exp(-(repeat(x + t, period) / (period * 0.14)) ** 2),
+                       np.exp(-(repeat(x - t, period) / (period * 0.14)) ** 2))
+    return -depth * band(t, t0, t1) * lines
+
+
+def dots(x, t, center, radius, period, depth):
+    """정으로 찍은 점 줄 (음수 = 파인 점)"""
+    return -depth * dome(np.hypot(repeat(x, period), t - center) / radius)
+
+
 def band(t, t0, t1, soft=0.0015):
     """t0~t1 안에서만 1"""
     return step(t0, t0 + soft, t) * (1 - step(t1 - soft, t1, t))
@@ -204,15 +221,20 @@ FINISHES = {
     'walnut': (rgb('#56301f'), rgb('#241209'), 0.0, 0.40),         # 붉은 갈색 나무
     'tortoise': (rgb('#8a4a24'), rgb('#1c0d08'), 0.0, 0.22),       # 거북 등딱지 무늬
     'maple': (rgb('#c79a62'), rgb('#8a5c32'), 0.0, 0.38),          # 단풍나무 무늬목
+    'blood_gold': (rgb('#d4a45c'), rgb('#5c1a10'), 0.8, 0.42),     # 금박 + 틈에 고인 붉은 용혈(dragon's blood) 칠
+    'old_silver': (rgb('#a8a294'), rgb('#2a2622'), 0.8, 0.46),     # 산화해 어두워진 은박
+    'silver_gilt': (rgb('#d8cba6'), rgb('#5a3a26'), 0.8, 0.38),    # 은박에 노란 칠을 올린 은금박
+    'rosewood': (rgb('#6a3322'), rgb('#26110a'), 0.0, 0.30),       # 자단 무늬목 (짙은 결)
 }
 
 
 # ------------------------------------------------------------
-# 액자 10종 // ref = 참고한 Met 소장품 번호 (metmuseum.org/art/collection/search/<번호>)
+# 액자 28종 // ref = 참고한 Met 소장품 번호 (metmuseum.org/art/collection/search/<번호>)
 # ------------------------------------------------------------
 # width 단면 폭, tile 반복 조각 길이, corner 모서리 조각 길이, center 가운데 장식 길이(0 = 없음)
 # profile 단면, relief 되풀이 장식, corner_relief·center_relief 모서리·가운데에 더하는 장식 (center 의 x 는 가운데가 0)
 # finish [(여기까지 t, 재료)], bulge 모서리·가운데에서 바깥으로 부푸는 정도
+# accents [dict(tile, corner, center = 0~1 가림 함수, finish = 덧칠 재료)], incised 높이가 음수인(칼로 그은) 장식
 
 DIAGONAL = np.pi * 1.25     # 바깥 모서리를 향하는 방향
 
@@ -319,6 +341,259 @@ def salvator_relief(x, t):
     return leaf_and_tongue(x, t, 0.077, 0.093, 0.02, 0.0036)
 
 
+def egg_and_dart(x, t, t0, t1, period, height):
+    """달걀과 화살촉이 번갈아 서는 몰딩"""
+    xl, xm = repeat(x, period), repeat(x, period, period / 2)
+    mid, half = (t0 + t1) / 2, (t1 - t0) / 2
+    egg = dome(np.hypot(xl / (period * 0.3), (t - mid) / (half * 0.8)))
+    shell = dome(np.abs(np.hypot(xl / (period * 0.42), (t - mid) / (half * 0.98)) - 0.86) / 0.12)
+    dart = dome(np.hypot(xm / (period * 0.06), (t - mid) / (half * 0.75)))
+    return height * band(t, t0, t1, 0.0008) * biggest(egg, 0.6 * shell, 0.8 * dart)
+
+
+def scallops(x, t, t0, t1, period, height):
+    """반원이 이어지는 아케이드 테두리"""
+    r = np.hypot(repeat(x, period), t - t1)
+    return height * band(t, t0, t1, 0.0006) * dome(np.abs(r - (t1 - t0) * 0.75) / ((t1 - t0) * 0.22))
+
+
+def punched_grid(x, t, t0, t1, gap, radius, depth):
+    """바탕에 정으로 촘촘히 찍은 점 (엇갈린 줄)"""
+    out = np.zeros_like(x)
+    for k, c in enumerate(np.arange(t0 + gap / 2, t1, gap)):
+        out = out + dots(x - (gap / 2 if k % 2 else 0), t, c, radius, gap, depth)
+    return out
+
+
+def laurel(x, t, t0, t1, period, height):
+    """둥근 몰딩을 감싼 월계수 잎 다발"""
+    mid, half = (t0 + t1) / 2, (t1 - t0) / 2
+    xl = repeat(x, period)
+    return height * band(t, t0, t1, 0.0008) * biggest(
+        leaf(xl, t, -period * 0.55, mid, 0.42, period * 1.15, half * 0.5, 1.0, 1),
+        leaf(xl, t, -period * 0.55, mid, -0.42, period * 1.15, half * 0.5, 1.0, 1),
+        0.8 * dome(np.hypot(repeat(x, period, period * 0.5), t - mid) / (half * 0.22)),    # 열매
+    )
+
+
+def twisted_leaves(x, t, t0, t1, period, height):
+    """비스듬히 감아 도는 아칸서스 잎 (둥근 몰딩 전체를 덮는다)"""
+    size = t1 - t0
+    return band(t, t0, t1) * biggest(
+        leaf(repeat(x, period), t, -period * 0.55, t0 + size * 0.08, 0.75, size * 1.25, period * 0.42, height, 5),
+        0.8 * leaf(repeat(x, period, period / 2), t, -period * 0.4, t0 + size * 0.3, 0.75, size * 0.8, period * 0.3, height, 3),
+    )
+
+
+def scroll_pair(x, t, ct, radius, height):
+    """마주 보는 C자 소용돌이 한 쌍과 가운데 잎"""
+    return biggest(
+        spiral(x, t, -radius * 1.4, ct, radius, 1, height, start=0.0),
+        spiral(x, t, radius * 1.4, ct, radius, -1, height, start=np.pi),
+        leaf(np.abs(x), t, 0.0, ct, 0.0, radius * 1.3, radius * 0.45, height * 0.8, 3),
+    )
+
+
+def outline(shape):
+    """0~1 모양의 테두리 선만 남긴다 (칼로 그은 장식)"""
+    return step(0.02, 0.12, shape) * (1 - step(0.3, 0.55, shape))
+
+
+# ---- 아래 18종 (12/22 추가): Met 액자 소장품 사진(퍼블릭 도메인)과 치수를 보고 그렸다 ----
+
+def bologna_relief(x, t):
+    return biggest(
+        beads(x, t, 0.007, 0.004, 0.014),
+        leaf(repeat(x, 0.07), t, -0.03, 0.02, 0.5, 0.075, 0.016, 0.010, 5),           # 비탈을 덮는 아칸서스 두 줄
+        0.85 * leaf(repeat(x, 0.07, 0.035), t, -0.03, 0.046, 0.5, 0.06, 0.013, 0.010, 4),
+        bead_and_reel(x, t, 0.096, 0.006, 0.035),
+        leaf_and_tongue(x, t, 0.106, 0.114, 0.014, 0.003),
+    ) * band(t, 0.001, 0.119)
+
+
+def lombard_relief(x, t):
+    return biggest(
+        torus_beads(x, t),
+        vine(x, t, 0.013, 0.049, 0.1, 0.007),                                          # 넓은 띠: 덩굴 소용돌이
+        leaf_and_tongue(x, t, 0.052, 0.062, 0.0125, 0.003),
+    )
+
+
+def torus_beads(x, t):
+    return beads(x, t, 0.005, 0.0035, 0.01)
+
+
+def lombard_corner(x, t):
+    return leaf(x, t, 0.034, 0.034, DIAGONAL, 0.04, 0.012, 0.008, 5)
+
+
+def barbizon_relief(x, t):
+    return biggest(
+        band(t, 0.002, 0.03) * biggest(
+            fan(repeat(x, 0.07), t, 0, 0.032, -np.pi / 2, 0.034, 1.25, 7, 0.011),
+            leaf(repeat(x, 0.07, 0.035), t, -0.02, 0.016, 0.0, 0.04, 0.009, 0.009, 5)),
+        hatch(x, t, 0.052, 0.085, 0.004, 0.0004),
+        beads(x, t, 0.091, 0.0035, 0.007),
+        leaf_and_tongue(x, t, 0.097, 0.11, 0.014, 0.003),
+    )
+
+
+def barbizon_corner(x, t):
+    return biggest(
+        fan(x, t, 0.05, 0.05, DIAGONAL, 0.06, 2.1, 11, 0.016),
+        spiral(x, t, 0.12, 0.03, 0.02, 1, 0.011, start=np.pi),
+        leaf(x, t, 0.1, 0.05, 0.1, 0.08, 0.015, 0.009, 5),
+    )
+
+
+def louis14_relief(x, t):
+    return biggest(
+        leaf(repeat(x, 0.05), t, -0.022, 0.014, 0.0, 0.045, 0.008, 0.006, 4),
+        hatch(x, t, 0.033, 0.075, 0.005, 0.0004),
+        beads(x, t, 0.0825, 0.004, 0.01),
+        leaf_and_tongue(x, t, 0.09, 0.106, 0.015, 0.003),
+    )
+
+
+def louis14_corner(x, t):
+    # 모서리의 큰 카르투슈(조개 + 소용돌이 + 잎)
+    return biggest(
+        fan(x, t, 0.042, 0.042, DIAGONAL, 0.065, 2.0, 11, 0.022),
+        spiral(x, t, 0.11, 0.03, 0.024, 1, 0.013, start=np.pi),
+        spiral(x, t, 0.1, 0.07, 0.016, -1, 0.009, start=np.pi),
+        leaf(x, t, 0.12, 0.05, 0.08, 0.09, 0.016, 0.009, 5),
+    )
+
+
+def louis14_center(x, t):
+    return biggest(
+        fan(x, t, 0, 0.05, -np.pi / 2, 0.048, 1.7, 9, 0.016),
+        spiral(np.abs(x), t, 0.058, 0.04, 0.018, -1, 0.01, start=0.0),
+    )
+
+
+def rosewood_relief(x, t):
+    return ripple(x, t, 0.042, 0.049, 0.005, 0.0008)                                  # 긁어 만든 잔물결
+
+
+def sienese_relief(x, t):
+    return biggest(beads(x, t, 0.004, 0.0028, 0.007), beads(x, t, 0.035, 0.0028, 0.007)) \
+        + band(t, 0.0155, 0.0295) * punched_grid(x, t, 0.0155, 0.0295, 0.0035, 0.0008, 0.0004)   # 띠: 정으로 찍은 점
+
+
+def flemish_relief(x, t):
+    return biggest(
+        leaf(repeat(x, 0.03), t, -0.013, 0.0075, 0.0, 0.026, 0.0055, 0.004, 3),
+        hatch(x, t, 0.017, 0.07, 0.004, 0.0004),                                        # 띠: 빗금 바탕
+        scroll_pair(repeat(x, 0.12, 0.06), t, 0.0435, 0.012, 0.006),                    # 띠: C자 소용돌이
+        beads(x, t, 0.077, 0.004, 0.01),
+    )
+
+
+def flemish_corner(x, t):
+    return biggest(
+        fan(x, t, 0.035, 0.035, DIAGONAL, 0.04, 1.8, 9, 0.012),
+        spiral(x, t, 0.08, 0.04, 0.014, 1, 0.008, start=np.pi),
+        leaf(x, t, 0.06, 0.03, 0.2, 0.06, 0.012, 0.007, 4),
+    )
+
+
+def florentine_relief(x, t):
+    return biggest(
+        knull(x, t, 0.001, 0.012, 0.008, 0.002, slant=0.8),                             # 바깥: 비스듬한 홈줄
+        vine(x, t, 0.015, 0.045, 0.08, 0.0045) + punched_grid(x, t, 0.016, 0.045, 0.0025, 0.0006, 0.0002),
+        beads(x, t, 0.0515, 0.003, 0.008),
+    )
+
+
+def florentine_corner(x, t):
+    return leaf(x, t, 0.03, 0.03, DIAGONAL, 0.035, 0.011, 0.006, 5)
+
+
+def empire_relief(x, t):
+    return biggest(
+        band(t, 0.001, 0.016) * biggest(                                                 # 바깥: 종려잎(팔메트)과 작은 잎
+            fan(repeat(x, 0.04), t, 0, 0.015, -np.pi / 2, 0.014, 1.2, 7, 0.004),
+            leaf(repeat(x, 0.04, 0.02), t, 0, 0.002, np.pi / 2, 0.012, 0.004, 0.003, 2)),
+        beads(x, t, 0.057, 0.003, 0.006),
+        leaf_and_tongue(x, t, 0.064, 0.075, 0.012, 0.0025),
+    )
+
+
+def empire_corner(x, t):
+    return fan(x, t, 0.04, 0.04, DIAGONAL, 0.03, 3.2, 12, 0.006)                        # 모서리: 둥근 꽃
+
+
+def emilia_relief(x, t):
+    return biggest(
+        laurel(x, t, 0.001, 0.014, 0.018, 0.004),
+        egg_and_dart(x, t, 0.047, 0.065, 0.016, 0.004),
+        beads(x, t, 0.0935, 0.003, 0.006),
+        leaf_and_tongue(x, t, 0.099, 0.11, 0.012, 0.0022),
+    )
+
+
+def ovolo_relief(x, t):
+    return biggest(
+        vine(x, t, 0.004, 0.044, 0.14, 0.012),                                           # 큰 볼록 몰딩: 소용돌이 잎
+        hatch(x, t, 0.058, 0.088, 0.004, 0.0004),
+        beads(x, t, 0.095, 0.004, 0.01),
+    )
+
+
+def ovolo_corner(x, t):
+    return biggest(
+        fan(x, t, 0.03, 0.03, DIAGONAL, 0.05, 2.0, 11, 0.016),
+        spiral(x, t, 0.09, 0.02, 0.018, 1, 0.01, start=np.pi),
+        leaf(x, t, 0.075, 0.03, 0.0, 0.08, 0.014, 0.009, 5),
+    )
+
+
+def ovolo_center(x, t):
+    return biggest(
+        fan(x, t, 0, 0.032, -np.pi / 2, 0.04, 1.6, 9, 0.014),
+        leaf(np.abs(x), t, 0.012, 0.03, 0.0, 0.06, 0.012, 0.008, 4),
+    )
+
+
+def rope_relief(x, t):
+    return biggest(
+        scallops(x, t, 0.001, 0.009, 0.008, 0.002),                                     # 바깥: 반원 아케이드
+        vine(x, t, 0.01, 0.037, 0.048, 0.0009),                                           # 띠: 얕게 새긴 덩굴
+        rope(x, t, 0.04, 0.052, 0.016, 0.0035),                                          # 높은 꼰 밧줄
+        beads(x, t, 0.056, 0.0018, 0.004),
+    )
+
+
+def laurel_relief(x, t):
+    return laurel(x, t, 0.023, 0.042, 0.022, 0.005)
+
+
+def provence_relief(x, t):
+    return biggest(
+        beads(x, t, 0.0035, 0.0024, 0.0055),
+        knull(x, t, 0.026, 0.033, 0.00275, 0.0012),                                       # 잔 홈줄
+        beads(x, t, 0.0365, 0.0013, 0.00275),                                             # 그림 쪽: 구슬
+    )
+
+
+def reverse_corner_corner(x, t):
+    # 모서리에 칼로 그은 소용돌이 잎 (평평한 비탈이라 높이는 음수 = 파인 선)
+    lines = biggest(
+        outline(leaf(x, t, 0.03, 0.035, 0.15, 0.1, 0.012, 1.0, 5)),
+        outline(spiral(x, t, 0.13, 0.04, 0.014, 1, 1.0, start=np.pi)),
+        outline(leaf(x, t, 0.035, 0.03, np.pi / 2 - 0.15, 0.03, 0.008, 1.0, 3)),
+    )
+    return -0.0005 * lines
+
+
+def twisted_relief(x, t):
+    return biggest(
+        twisted_leaves(x, t, 0.002, 0.072, 0.06, 0.008),
+        beads(x, t, 0.079, 0.0025, 0.006),
+    )
+
+
 def plain(x, t):
     return np.zeros_like(x)
 
@@ -395,6 +670,147 @@ FRAMES = {
         profile=[(0, 0), (0, 0.026), *ovolo(0, 0.026, 0.004, 0.030, 3), (0.043, 0.030), (0.0435, 0.026), (0.05, 0.024), (0.05, 0.008)],
         relief=plain, finish=[(0.0432, 'maple'), (1, 'ebony')],
     ),
+
+    # ---- 아래 18종 (12/22 추가). 폭은 Met 치수의 (바깥 - 그림 자리) / 2. 12cm 넘게 넓은 액자는 12cm 안으로 줄였다 ----
+
+    # 그림 쪽이 높고 비탈 전체를 아칸서스로 덮은 리버스 액자 (볼로냐, 1640년경) // 실제 폭 24cm -> 12cm
+    'bologna': dict(
+        ref=459925, width=0.12, tile=0.14, corner=0.14, columns=10,
+        profile=[(0, 0), (0, 0.028), *torus(0.002, 0.012, 0.028, 0.005, 4), (0.013, 0.027), *ogee(0.014, 0.027, 0.085, 0.058, 10),
+                 (0.088, 0.06), *torus(0.088, 0.104, 0.058, 0.008, 6), (0.106, 0.056), *ovolo(0.106, 0.056, 0.114, 0.042, 4),
+                 *torus(0.114, 0.12, 0.04, 0.003, 3), (0.12, 0.03)],
+        relief=bologna_relief, finish=[(1, 'red_gold')],
+    ),
+    # 넓은 띠를 덩굴 소용돌이로 깊게 조각한 카세타 (롬바르디아, 1600년경)
+    'lombard': dict(
+        ref=461727, width=0.067, tile=0.1, corner=0.08, columns=10,
+        profile=[(0, 0), (0, 0.024), *torus(0.001, 0.009, 0.024, 0.004, 4), (0.01, 0.023), *torus(0.012, 0.05, 0.026, 0.009, 8),
+                 (0.051, 0.026), *torus(0.052, 0.062, 0.026, 0.004, 4), (0.063, 0.024), (0.067, 0.021), (0.067, 0.012)],
+        relief=lombard_relief, corner_relief=lombard_corner, finish=[(1, 'old_gold')],
+    ),
+    # 바깥에 잎을 두껍게 붙인 바르비종 액자 (프랑스, 1850~70) // 실제 폭 13.8cm -> 12cm
+    'barbizon': dict(
+        ref=460408, width=0.12, tile=0.14, corner=0.2, columns=8, bulge=0.006,
+        profile=[(0, 0), (0, 0.035), *torus(0.002, 0.03, 0.04, 0.012, 8), (0.031, 0.038), *ovolo(0.031, 0.038, 0.05, 0.022, 6),
+                 (0.085, 0.022), (0.086, 0.026), *torus(0.087, 0.095, 0.026, 0.0035, 4), (0.096, 0.025), *ogee(0.097, 0.025, 0.11, 0.018, 5),
+                 *torus(0.112, 0.12, 0.017, 0.003, 3), (0.12, 0.01)],
+        relief=barbizon_relief, corner_relief=barbizon_corner, finish=[(1, 'gold')],
+    ),
+    # 모서리·가운데에 큰 카르투슈를 단 루이 14세 양식 액자 (영국, 1720~30)
+    'louis14': dict(
+        ref=460713, width=0.11, tile=0.15, corner=0.22, center=0.2, columns=4, bulge=0.02,
+        profile=[(0, 0), (0, 0.032), *ovolo(0, 0.032, 0.006, 0.04, 3), *torus(0.006, 0.022, 0.04, 0.006, 5), (0.023, 0.039),
+                 *ovolo(0.023, 0.039, 0.032, 0.026, 5), (0.075, 0.026), (0.076, 0.03), *torus(0.077, 0.088, 0.03, 0.004, 4), (0.089, 0.028),
+                 *ogee(0.09, 0.028, 0.106, 0.02, 5), (0.11, 0.016), (0.11, 0.01)],
+        relief=louis14_relief, corner_relief=louis14_corner, center_relief=louis14_center, finish=[(1, 'gold')],
+    ),
+    # 자단·흑단 무늬목과 거북 등딱지 몰딩의 오지 액자 (남독일 또는 오스트리아, 1700년경)
+    'rosewood': dict(
+        ref=460814, width=0.056, tile=0.3, corner=0.07, columns=1,
+        profile=[(0, 0), (0, 0.022), *torus(0.001, 0.006, 0.022, 0.0025, 3), (0.007, 0.02), *ogee(0.007, 0.02, 0.04, 0.034, 9),
+                 (0.042, 0.034), *torus(0.042, 0.049, 0.033, 0.003, 3), (0.05, 0.03), *ovolo(0.05, 0.03, 0.056, 0.022, 3), (0.056, 0.012)],
+        relief=rosewood_relief, finish=[(0.007, 'ebony'), (0.0415, 'rosewood'), (0.0495, 'tortoise'), (1, 'ebony')],
+    ),
+    # 띠에 정으로 점을 찍은 작은 금박 카세타 (시에나, 1450년경)
+    'sienese': dict(
+        ref=461032, width=0.042, tile=0.07, corner=0.05, columns=1,
+        profile=[(0, 0), (0, 0.02), *torus(0.001, 0.007, 0.02, 0.003, 3), (0.008, 0.019), *torus(0.009, 0.014, 0.019, 0.002, 3),
+                 (0.015, 0.017), (0.03, 0.017), (0.031, 0.02), *torus(0.032, 0.038, 0.02, 0.003, 3), (0.039, 0.018), (0.042, 0.016), (0.042, 0.009)],
+        relief=sienese_relief, finish=[(1, 'gold')],
+    ),
+    # 빗금 바탕에 C자 소용돌이를 붙인 루이 14세 양식 액자 (플랑드르, 1700~1720)
+    'flemish': dict(
+        ref=461060, width=0.091, tile=0.12, corner=0.12, columns=6,
+        profile=[(0, 0), (0, 0.03), *torus(0.001, 0.014, 0.03, 0.006, 5), (0.015, 0.029), (0.016, 0.022), (0.07, 0.022), (0.071, 0.025),
+                 *torus(0.072, 0.082, 0.025, 0.004, 4), (0.083, 0.023), *cove(0.084, 0.023, 0.091, 0.015, 3), (0.091, 0.01)],
+        relief=flemish_relief, corner_relief=flemish_corner, finish=[(1, 'red_gold')],
+    ),
+    # 정으로 찍은 바탕에 덩굴을 새긴 루이 14세 양식 액자 (피렌체, 1772년경)
+    'florentine': dict(
+        ref=461062, width=0.064, tile=0.08, corner=0.07, columns=6,
+        profile=[(0, 0), (0, 0.024), *torus(0.001, 0.012, 0.024, 0.005, 4), (0.013, 0.023), *torus(0.014, 0.046, 0.022, 0.006, 7),
+                 (0.047, 0.022), *torus(0.048, 0.055, 0.022, 0.003, 3), (0.056, 0.021), *ogee(0.057, 0.021, 0.064, 0.015, 3), (0.064, 0.01)],
+        relief=florentine_relief, corner_relief=florentine_corner, finish=[(1, 'pale_gold')],
+    ),
+    # 종려잎 띠와 넓은 오목면의 엠파이어 액자 (영국, 1815~20)
+    'empire': dict(
+        ref=461063, width=0.075, tile=0.12, corner=0.08, columns=4,
+        profile=[(0, 0), (0, 0.03), *torus(0.001, 0.016, 0.03, 0.006, 5), (0.017, 0.029), *ovolo(0.017, 0.029, 0.03, 0.016, 6),
+                 (0.05, 0.016), (0.051, 0.019), *torus(0.052, 0.062, 0.019, 0.003, 4), (0.063, 0.018), *ogee(0.064, 0.018, 0.075, 0.012, 4),
+                 (0.075, 0.008)],
+        relief=empire_relief, corner_relief=empire_corner, finish=[(1, 'pale_gold')],
+    ),
+    # 장식 없이 윤을 낸 흑단 카세타 (밀라노, 1590년경)
+    'milan': dict(
+        ref=461097, width=0.045, tile=0.3, corner=0.06, columns=1,
+        profile=[(0, 0), (0, 0.024), *ovolo(0, 0.024, 0.003, 0.027, 3), (0.005, 0.027), *ogee(0.005, 0.027, 0.016, 0.02, 5), (0.017, 0.018),
+                 (0.03, 0.018), (0.031, 0.021), *torus(0.032, 0.037, 0.021, 0.0025, 3), (0.038, 0.019), *ogee(0.038, 0.019, 0.045, 0.014, 3),
+                 (0.045, 0.008)],
+        relief=plain, finish=[(1, 'ebony')],
+    ),
+    # 리본을 감은 둥근 몰딩과 구슬의 루이 16세 양식 카세타 (독일, 1800년경)
+    'german': dict(
+        ref=461103, width=0.041, tile=0.072, corner=0.05, columns=1,
+        profile=[(0, 0), (0, 0.022), *torus(0.001, 0.008, 0.022, 0.0035, 4), (0.009, 0.021), (0.01, 0.017), (0.03, 0.017), (0.031, 0.019),
+                 *torus(0.031, 0.036, 0.019, 0.0022, 3), (0.037, 0.018), *ogee(0.037, 0.018, 0.041, 0.014, 3), (0.041, 0.008)],
+        relief=lambda x, t: biggest(rope(x, t, 0.001, 0.008, 0.012, 0.0012), beads(x, t, 0.0335, 0.0018, 0.004)),
+        finish=[(1, 'pale_gold')],
+    ),
+    # 월계수 잎, 달걀과 화살촉, 구슬을 겹친 신고전주의 액자 (에밀리아로마냐, 19세기 중엽) // 실제 폭 15cm -> 11cm
+    'emilia': dict(
+        ref=461129, width=0.11, tile=0.144, corner=0.12, columns=4,
+        profile=[(0, 0), (0, 0.026), *torus(0.001, 0.014, 0.026, 0.006, 5), (0.015, 0.025), *ovolo(0.015, 0.025, 0.022, 0.018, 4),
+                 (0.045, 0.018), (0.046, 0.021), *torus(0.047, 0.065, 0.021, 0.006, 6), (0.066, 0.02), (0.067, 0.017), (0.088, 0.017),
+                 (0.089, 0.02), *torus(0.09, 0.097, 0.02, 0.003, 3), (0.098, 0.018), *ogee(0.099, 0.018, 0.11, 0.012, 4), (0.11, 0.008)],
+        relief=emilia_relief, finish=[(1, 'gold')],
+    ),
+    # 큰 볼록 몰딩을 소용돌이 잎으로 덮은 루이 14세 양식 액자 (프랑스, 1860년경) // 실제 폭 11.6cm -> 11cm
+    'ovolo': dict(
+        ref=461358, width=0.11, tile=0.14, corner=0.18, center=0.18, columns=10, bulge=0.01,
+        profile=[(0, 0), (0, 0.02), *ovolo(0, 0.02, 0.045, 0.055, 9), (0.048, 0.054), *ovolo(0.048, 0.054, 0.056, 0.036, 4),
+                 (0.058, 0.035), (0.088, 0.035), (0.089, 0.038), *torus(0.09, 0.1, 0.038, 0.004, 4), (0.101, 0.036),
+                 *ogee(0.102, 0.036, 0.11, 0.028, 4), (0.11, 0.018)],
+        relief=ovolo_relief, corner_relief=ovolo_corner, center_relief=ovolo_center, finish=[(1, 'old_gold')],
+    ),
+    # 반원 아케이드 테두리, 얕은 덩굴 띠, 높은 꼰 밧줄의 리버스 카세타 (남프랑스, 1630년경)
+    'rope': dict(
+        ref=461445, width=0.062, tile=0.096, corner=0.07, columns=4,
+        profile=[(0, 0), (0, 0.016), *torus(0.001, 0.008, 0.016, 0.003, 3), (0.009, 0.017), (0.038, 0.022), (0.039, 0.024),
+                 *torus(0.04, 0.052, 0.024, 0.006, 6), (0.053, 0.026), *torus(0.054, 0.058, 0.026, 0.002, 3), (0.059, 0.022), (0.062, 0.019),
+                 (0.062, 0.01)],
+        relief=rope_relief, finish=[(1, 'blood_gold')],
+    ),
+    # 호두나무 오목면 안쪽에 월계수 다발 몰딩을 두른 카세타 (로마, 18세기 말)
+    'laurel': dict(
+        ref=461641, width=0.055, tile=0.088, corner=0.07, columns=6,
+        profile=[(0, 0), (0, 0.026), *ovolo(0, 0.026, 0.003, 0.029, 3), (0.005, 0.029), (0.006, 0.026), *ovolo(0.006, 0.026, 0.018, 0.016, 5),
+                 (0.02, 0.016), (0.022, 0.018), *torus(0.023, 0.042, 0.018, 0.008, 7), (0.043, 0.017), (0.044, 0.014), (0.05, 0.014),
+                 *ogee(0.05, 0.014, 0.055, 0.011, 3), (0.055, 0.006)],
+        relief=laurel_relief, finish=[(0.0215, 'walnut'), (1, 'gold')],
+    ),
+    # 잔 홈줄과 구슬 줄의 은금박 카세타 (남프랑스, 루이 16세 양식, 19세기 초)
+    'provence': dict(
+        ref=461456, width=0.04, tile=0.066, corner=0.05, columns=1,
+        profile=[(0, 0), (0, 0.02), *torus(0.001, 0.006, 0.02, 0.0025, 3), (0.007, 0.019), (0.008, 0.017), (0.025, 0.017), (0.026, 0.019),
+                 *torus(0.026, 0.033, 0.019, 0.003, 4), (0.034, 0.018), *torus(0.035, 0.038, 0.017, 0.0015, 3), (0.039, 0.015), (0.04, 0.014),
+                 (0.04, 0.007)],
+        relief=provence_relief, finish=[(1, 'silver_gilt')],
+    ),
+    # 모서리에만 칼로 소용돌이 잎을 그은 은박 리버스 액자 (남이탈리아, 17세기 말~18세기 초)
+    'reverse_corner': dict(
+        ref=461605, width=0.096, tile=0.3, corner=0.18, columns=1, incised=True,
+        profile=[(0, 0), (0, 0.02), *torus(0.001, 0.008, 0.02, 0.003, 3), (0.009, 0.02), *ogee(0.01, 0.02, 0.07, 0.042, 10),
+                 (0.072, 0.043), *torus(0.072, 0.086, 0.042, 0.006, 5), (0.087, 0.04), *ovolo(0.087, 0.04, 0.094, 0.03, 3), (0.096, 0.028),
+                 (0.096, 0.012)],
+        relief=plain, corner_relief=reverse_corner_corner, finish=[(1, 'old_silver')],
+    ),
+    # 굵은 반원 몰딩 전체를 비스듬히 감아 도는 아칸서스 잎 (베네치아, 16세기 말)
+    'twisted': dict(
+        ref=461730, width=0.086, tile=0.12, corner=0.1, columns=12,
+        profile=[(0, 0), (0, 0.02), *torus(0.0, 0.074, 0.022, 0.03, 12), (0.075, 0.021), *torus(0.076, 0.082, 0.021, 0.0025, 3),
+                 (0.083, 0.019), (0.086, 0.017), (0.086, 0.008)],
+        relief=twisted_relief, finish=[(1, 'gold')],
+    ),
 }
 
 
@@ -447,19 +863,17 @@ def blur(field, size):
     return out[pad:-pad, pad:-pad]
 
 
-def paint(height, t, finish, rng):
-    """장식 높이로 색과 (거칠기, 금속성) 을 칠한다: 튀어나온 곳은 밝고 틈은 바탕색이 비친다"""
+def paint(height, t, finish, rng, accents=()):
+    """장식 높이로 색과 (거칠기, 금속성) 을 칠한다: 튀어나온 곳은 밝고 틈은 바탕색이 비친다
+    accents = [(0~1 가림 배열, 재료)] -> 무늬 자리에만 다른 재료를 덧칠한다 (무늬만 다른 색으로 칠할 때)"""
     cavity = height - blur(height, 5)
     dark = np.clip(-cavity / 0.0011, 0, 1)
     shine = np.clip(cavity / 0.002, 0, 1)
     wear = 0.05 + 0.05 * noise(height.shape, (5, 7), rng)     # 큰 얼룩은 조각마다 되풀이되어 보인다 -> 잔무늬만
-    color = np.zeros(height.shape + (3,))
-    rough = np.zeros(height.shape)
-    metal = np.zeros(height.shape)
-    start = -1.0
-    for end, name in finish:
+
+    def coat(name):
+        """재료 하나로 칠한 (색, 거칠기, 금속성)"""
         light, deep, metalness, roughness = FINISHES[name]
-        mask = (t >= start) & (t < end)
         if name == 'tortoise':
             blot = step(-0.9, 0.5, noise(height.shape, (26, 60), rng) + 0.5 * noise(height.shape, (8, 14), rng))
             mix = 0.4 + 0.6 * blot
@@ -467,16 +881,34 @@ def paint(height, t, finish, rng):
             grain = noise(height.shape, (5, 90), rng) * 0.22
             eyes = np.clip(noise(height.shape, (7, 9), rng) - 0.75, 0, 1) * 0.9    # 새눈무늬
             mix = np.clip(0.3 + grain + eyes, 0, 1)
+        elif name == 'rosewood':
+            grain = noise(height.shape, (4, 120), rng) * 0.35 + noise(height.shape, (2, 30), rng) * 0.15
+            mix = np.clip(0.35 + grain + dark * 0.5, 0, 1)
         elif metalness == 0:
             mix = np.clip(dark * 0.7 + 0.18 + 0.2 * noise(height.shape, (3, 80), rng), 0, 1)
         else:
             mix = np.clip(dark * 0.85 + wear, 0, 1)
         painted = light * (1 - mix[..., None]) + deep * mix[..., None]
         painted = painted * (1 + 0.18 * shine[..., None])
-        color[mask] = painted[mask]
-        rough[mask] = np.clip(roughness + 0.3 * dark, 0, 1)[mask]
-        metal[mask] = (metalness * (1 - 0.6 * mix) if metalness else mix * 0)[mask]
+        rough = np.clip(roughness + 0.3 * dark, 0, 1)
+        metal = metalness * (1 - 0.6 * mix) if metalness else mix * 0
+        return painted, rough, metal
+
+    color = np.zeros(height.shape + (3,))
+    rough = np.zeros(height.shape)
+    metal = np.zeros(height.shape)
+    start = -1.0
+    for end, name in finish:
+        mask = (t >= start) & (t < end)
+        c, r, m = coat(name)
+        color[mask], rough[mask], metal[mask] = c[mask], r[mask], m[mask]
         start = end
+    for amount, name in accents:
+        c, r, m = coat(name)
+        a = np.clip(amount, 0, 1)
+        color = color * (1 - a[..., None]) + c * a[..., None]
+        rough = rough * (1 - a) + r * a
+        metal = metal * (1 - a) + m * a
     return np.clip(color, 0, 1), rough, metal
 
 
@@ -554,10 +986,22 @@ def build_frame(name, spec):
 
     # 1. 조각별 장식 높이. 모서리의 되풀이 장식은 tile 과 이어지게 x = corner 에서 무늬가 시작한다
     #    가운데 장식은 되풀이 무늬 위에 얹되 양 끝이 무늬 시작점이 되게 한다
-    pieces = {'tile': (tile, relief), 'corner': (corner, lambda x, t: biggest(relief(x - corner, t), corner_relief(x, t)))}
-    if center:
-        pieces['center'] = (center, lambda x, t: biggest(relief(x * round(center / tile) * tile / center if center > tile else x * tile / center, t),
-                                                         center_relief(x - center / 2, t)))
+    #    칼로 그은 장식(incised)은 높이가 음수라 겹칠 때 높은 쪽 대신 더한다
+    join = (lambda a, b: a + b) if spec.get('incised') else biggest
+
+    def spread(repeat_fn, corner_fn, center_fn):
+        """되풀이 무늬 + 모서리·가운데 장식 -> 조각마다 (x, t) 함수"""
+        out = {'tile': repeat_fn, 'corner': lambda x, t: join(repeat_fn(x - corner, t), corner_fn(x, t))}
+        if center:
+            out['center'] = lambda x, t: join(repeat_fn(x * round(center / tile) * tile / center if center > tile else x * tile / center, t),
+                                              center_fn(x - center / 2, t))
+        return out
+
+    lengths = {'tile': tile, 'corner': corner, 'center': center}
+    shapes = spread(relief, corner_relief, center_relief)
+    pieces = {part: (lengths[part], function) for part, function in shapes.items()}
+    # 덧칠: [(조각마다 함수, 재료)]
+    accents = [(spread(a['tile'], a.get('corner', plain), a.get('center', plain)), a['finish']) for a in spec.get('accents', [])]
 
     # 2. 텍스처: 조각들을 가로로 나란히 놓은 한 장
     s = (np.arange(TEX_HEIGHT) + 0.5) / TEX_HEIGHT * total
@@ -572,12 +1016,12 @@ def build_frame(name, spec):
         height = function(gx, gt)
         dx = np.gradient(height, x, axis=1)
         ds = np.gradient(height, s, axis=0)
-        columns_px.append((height, gt, dx, ds))
+        columns_px.append((height, gt, dx, ds, [(fns[part](gx, gt), finish) for fns, finish in accents]))
         spans[part] = (cursor + PAD, px)
         cursor += px + 2 * PAD
     colors, normals_px, orms = [], [], []
-    for height, gt, dx, ds in columns_px:
-        color, rough, metal = paint(height, gt, spec['finish'], rng)
+    for height, gt, dx, ds, coats in columns_px:
+        color, rough, metal = paint(height, gt, spec['finish'], rng, coats)
         n = np.stack([-dx, ds, np.ones_like(dx)], axis=-1)       # v 는 바깥쪽이 위라 s 방향과 반대
         n /= np.linalg.norm(n, axis=-1, keepdims=True)
         colors.append(color)
@@ -594,7 +1038,7 @@ def build_frame(name, spec):
             return bulge * np.sin(np.pi * np.clip(x / center, 0, 1)) ** 2
         return np.zeros_like(x)
 
-    grid = {'tile': spec['columns'], 'corner': 20 if spec.get('corner_relief') else 1, 'center': 20}
+    grid = {'tile': spec['columns'], 'corner': 20 if spec.get('corner_relief') or spec['columns'] > 1 else 1, 'center': 20}
     triangles = {}
     for part, (length, function) in pieces.items():
         cols = grid[part]
