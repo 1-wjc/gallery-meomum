@@ -7,7 +7,7 @@
 | 언어·런타임 | Python 3.11, Node.js LTS (두 사람이 같은 버전을 쓴다) |
 | 백엔드 | Django 5.2, Django REST Framework (함수형 뷰 `@api_view`), django-cors-headers |
 | 인증 | dj-rest-auth + django-allauth (회원가입), DRF 토큰 인증 (`rest_framework.authtoken`) |
-| 프론트엔드 | Vue 3, Vite, `<script setup>` (Composition API), 필요하면 Bootstrap 5.3 |
+| 프론트엔드 | Vue 3, Vite, `<script setup>` (Composition API). CSS 라이브러리는 쓰지 않는다 |
 | 라우터·상태 | Vue Router, Pinia (setup store), pinia-plugin-persistedstate |
 | HTTP | axios |
 | 3D | TresJS |
@@ -43,9 +43,8 @@ gallery-meomum/
 │   └── src/
 │       ├── look.js           # 룩 기준표: 색·글꼴·빛·재질 (2D·카드·3D 공통)
 │       ├── format.js         # 화면에 보이는 글자 만들기 (날짜, 작가 · 연도)
-│       ├── api/              # 백엔드 호출
 │       ├── components/       # 화면 조각 (3D는 components/gallery/)
-│       ├── stores/           # Pinia
+│       ├── stores/           # Pinia, 백엔드 호출
 │       ├── router/
 │       └── views/            # 화면
 ├── pipeline/                 # DB와 무관한 스크립트 (이미지 내려받기·축소 등)
@@ -334,10 +333,10 @@ def run_llm(prompt):
 from .ai import ask_json
 
 result = ask_json(
-    AiLog.Feature.TITLE,
+    AiLog.Feature.CARD_LINE,
     prompt,
-    is_valid=lambda r: isinstance(r.get('title'), str),   # 형식이 틀리면 다시 묻는다
-    to_log=lambda r: r['title'],                          # 로그에 남길 응답
+    is_valid=lambda r: isinstance(r.get('line'), str),   # 형식이 틀리면 다시 묻는다
+    to_log=lambda r: r['line'],                          # 로그에 남길 응답
 )
 ```
 
@@ -349,7 +348,7 @@ result = ask_json(
 
 ```python
 prompt = f"""
-아래 정보 안에서만 2~3문장으로 작품 해설을 쓰시오. 정보에 없는 사실은 쓰지 않는다.
+아래 정보 안에서만 짧은 구절 1~3개로 작품 해설을 쓰시오. 정보에 없는 사실은 쓰지 않는다.
 
 <작품>{artwork_info}</작품>
 <작가>{artist_bio}</작가>
@@ -534,7 +533,7 @@ onMounted(() => {
 ### 6-5. 3D (TresJS)
 - 3D 컴포넌트는 `components/gallery/`에 모은다 (`GalleryRoom.vue`, `ArtworkFrame.vue` 등). 스타일은 다른 컴포넌트와 같다.
 - 조명 세기·재질 값도 `src/look.js`의 `LIGHTING`, `MATERIALS`, `FRAMES`에서 가져온다.
-- 텍스처 2048px 이하, 조명 2~3개, 그림자 최소화.
+- 텍스처 2048px 이하. 웹에서 켜는 조명과 그림자 계산은 두지 않는다 (아래의 구운 빛을 쓴다).
 - 전시실의 빛과 그림자는 블렌더로 미리 구워 `lightMap`으로 입힌다 (`pipeline/blender/gallery_light.py`). 방 치수, 레일 위치, 벤치, 벽 몰딩을 바꾸면 빛도 다시 굽는다.
 - 작품 이미지는 Django `MEDIA_URL`로 우리 서버에서 제공한다.
 
