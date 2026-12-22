@@ -1,0 +1,245 @@
+[
+  {
+    "model": "exhibitions.exhibition",
+    "pk": 1001,
+    "fields": {
+      "user": null,
+      "title": "멎어 있는 시간",
+      "mood_keywords": [
+        "침묵",
+        "고독",
+        "무기력"
+      ],
+      "is_demo": true,
+      "created_at": "2026-12-22T15:00:00+09:00"
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10001,
+    "fields": {
+      "exhibition": 1001,
+      "artwork": 1407,
+      "position": 1,
+      "role": "empathy",
+      "commentary": "캔버스에 유화.\n무덤과 남성, 달을 담은 회화.\n영국 작가 (1734–1797)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10002,
+    "fields": {
+      "exhibition": 1001,
+      "artwork": 1564,
+      "position": 2,
+      "role": "empathy",
+      "commentary": "유리 건판 네거티브의 알부민 은염 인화.\n초상과 여성을 담은 사진.\n영국 작가 (1815–1879)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10003,
+    "fields": {
+      "exhibition": 1001,
+      "artwork": 1636,
+      "position": 3,
+      "role": "transition",
+      "commentary": "캔버스에 유화.\n여성을 담은 회화.\n미국 작가 (1856–1915)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10004,
+    "fields": {
+      "exhibition": 1001,
+      "artwork": 1499,
+      "position": 4,
+      "role": "transition",
+      "commentary": "종이에 먹과 채색, 목판화.\n소년과 여성, 차를 담은 판화.\n일본 작가 (1725–1770)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10005,
+    "fields": {
+      "exhibition": 1001,
+      "artwork": 1792,
+      "position": 5,
+      "role": "calm",
+      "commentary": "캔버스에 유화.\n남성, 강, 풍경, 저녁, 수로를 담은 회화.\n프랑스 작가 (1791–1824)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10006,
+    "fields": {
+      "exhibition": 1001,
+      "artwork": 1371,
+      "position": 6,
+      "role": "calm",
+      "commentary": "캔버스에 유화.\n초상과 여성을 담은 회화.\n프랑스 작가 (1841–1919)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibition",
+    "pk": 1002,
+    "fields": {
+      "user": null,
+      "title": "멀어진 시간의 자리",
+      "mood_keywords": [
+        "그리움",
+        "회상",
+        "쓸쓸함"
+      ],
+      "is_demo": true,
+      "created_at": "2026-12-22T15:00:00+09:00"
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10007,
+    "fields": {
+      "exhibition": 1002,
+      "artwork": 1857,
+      "position": 1,
+      "role": "empathy",
+      "commentary": "유리 원판 네거티브에서 만든 알부민 은염 인화.\n슬픔과 연인, 남성과 여성을 담은 사진.\n영국 작가 (1815–1879)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10008,
+    "fields": {
+      "exhibition": 1002,
+      "artwork": 1794,
+      "position": 2,
+      "role": "empathy",
+      "commentary": "캔버스에 유화.\n슬픔과 여성, 사이프러스, 저녁, 화환을 담은 회화.\n영국 작가 (1830–1896)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10009,
+    "fields": {
+      "exhibition": 1002,
+      "artwork": 1499,
+      "position": 3,
+      "role": "transition",
+      "commentary": "종이에 먹과 색을 사용한 목판화.\n소년과 여성, 차를 담은 판화.\n일본 작가 (1725–1770)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10010,
+    "fields": {
+      "exhibition": 1002,
+      "artwork": 1454,
+      "position": 4,
+      "role": "transition",
+      "commentary": "펜과 갈색 잉크, 수채, 흰색 덧칠.\n실내와 아이들, 남성과 여성, 독서, 베틀과 물레를 담은 드로잉.\n네덜란드 작가 (1610–1685)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10011,
+    "fields": {
+      "exhibition": 1002,
+      "artwork": 1511,
+      "position": 5,
+      "role": "calm",
+      "commentary": "비단에 먹과 채색, 두루마리.\n풍경과 나무를 담은 회화.\n중국 작가 (1000년경–1090년경)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10012,
+    "fields": {
+      "exhibition": 1002,
+      "artwork": 1533,
+      "position": 6,
+      "role": "calm",
+      "commentary": "비단에 수묵, 쌍폭 족자.\n산과 풍경을 담은 회화.\n한국 작가."
+    }
+  },
+  {
+    "model": "exhibitions.exhibition",
+    "pk": 1003,
+    "fields": {
+      "user": null,
+      "title": "내일이 열리는 곳",
+      "mood_keywords": [
+        "설렘",
+        "기대",
+        "희망"
+      ],
+      "is_demo": true,
+      "created_at": "2026-12-22T15:00:00+09:00"
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10013,
+    "fields": {
+      "exhibition": 1003,
+      "artwork": 1802,
+      "position": 1,
+      "role": "empathy",
+      "commentary": "캔버스에 유화.\n의상, 남성, 여성, 춤, 배우를 담은 회화.\n이탈리아 작가 (1727–1804)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10014,
+    "fields": {
+      "exhibition": 1003,
+      "artwork": 1778,
+      "position": 2,
+      "role": "empathy",
+      "commentary": "손채색 석판화.\n공원, 남성, 여성, 스케이트, 개, 연못, 겨울, 뉴욕시를 담은 판화.\n미국 작가 (1821–1910)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10015,
+    "fields": {
+      "exhibition": 1003,
+      "artwork": 1931,
+      "position": 3,
+      "role": "transition",
+      "commentary": "나무판에 유화.\n소녀, 양, 봄, 양치기를 담은 회화.\n프랑스 작가 (1813–1894)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10016,
+    "fields": {
+      "exhibition": 1003,
+      "artwork": 1921,
+      "position": 4,
+      "role": "transition",
+      "commentary": "에칭.\n집, 남성, 여성, 봄을 담은 판화.\n보헤미아 작가 (1607–1677)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10017,
+    "fields": {
+      "exhibition": 1003,
+      "artwork": 1776,
+      "position": 5,
+      "role": "calm",
+      "commentary": "메조틴트.\n풍경, 여름, 아침을 담은 판화.\n영국 작가 (1802–1881)."
+    }
+  },
+  {
+    "model": "exhibitions.exhibitionitem",
+    "pk": 10018,
+    "fields": {
+      "exhibition": 1003,
+      "artwork": 1468,
+      "position": 6,
+      "role": "calm",
+      "commentary": "푸른색 수제지에 파스텔.\n풍경을 담은 드로잉.\n프랑스 작가 (1798–1863)."
+    }
+  }
+]

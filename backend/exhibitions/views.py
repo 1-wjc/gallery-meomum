@@ -35,8 +35,8 @@ def exhibition_create(request):
         try:
             exhibition = build_exhibition(mood, user)
         except AiError:
-            # AI 가 답하지 못했다 -> 미리 만들어 둔 시연용 전시로 안내한다 (없으면 null)
-            demo_id = Exhibition.objects.filter(is_demo=True).order_by('pk').values_list('pk', flat=True).first()
+            # AI 가 답하지 못했다 -> 미리 만들어 둔 시연용 전시 3개 중 하나로 안내한다 (없으면 null)
+            demo_id = Exhibition.objects.filter(is_demo=True).order_by('?').values_list('pk', flat=True).first()
             return Response(
                 {'detail': '전시를 꾸리지 못했어요. 잠시 후 다시 열어 주세요.', 'demo_exhibition_id': demo_id},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,

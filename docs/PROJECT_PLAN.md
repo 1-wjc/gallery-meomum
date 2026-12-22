@@ -300,7 +300,7 @@ main ──●────────────●─────────
 | 작가 상세 정보 | 작가 생애·활동 사실 정보 | 크롤링 대상 사이트 확정 필요 | requests + BeautifulSoup 크롤링 (robots.txt·이용약관 확인 후) → `artists.bio_text` | 해설 근거 보강 | 여유 시 |
 | 작품 분위기 정보 | 이미지를 보고 만든 분위기 설명(영어 2~3문장), 밝기(valence)·긴장도(arousal) 1~5, 민감·누드 여부. **AI가 만든 값이라 검색·감정 곡선에만 쓰고 화면과 해설에는 쓰지 않는다** (NF08) | SSAFY GMS (`gpt-5-mini`, 12/11 종료 전 생성) | 이미지를 512px로 줄여 요청(`describe_moods`) → DB 저장, fixture로 공유 | 임베딩 문서, 감정 곡선 정렬 | 12/11 |
 | 작품 임베딩 | 작품 정보(제목·작가·연도·분류·기법·주제 태그)와 분위기 설명을 한 문단으로 묶어 만든 벡터 | SSAFY GMS `text-embedding-3-small` | 100개씩 묶어 요청(`embed_artworks`) → DB 저장, fixture(`embeddings.json.gz`)로 공유 | 후보 작품 검색, 닮은 작품 추천 (코사인 유사도) | 12/17 |
-| 시연용 전시 | 미리 생성한 전시 3개 | 직접 생성 | fixture(`.json`) → `loaddata` | AI 장애 시 시연 | 12/23 |
+| 시연용 전시 | 미리 생성한 전시 3개 (`demo_exhibitions.json`) | 실제 큐레이션으로 생성 | fixture(`.json`) → `loaddata` | AI 장애 시 시연 | 12/22 |
 | 커뮤니티 샘플 | 샘플 회원, 작품별 감상, 공감 | 직접 작성 | fixture(`.json`) → `loaddata` | 감상 목록·감상 모음·공감 시연 (명세서 NF1304) | 12/21 |
 | 국립현대미술관 저작권 만료 소장품 | 한국 근대 작품 | 공공데이터포털 | API (공공누리 1유형, 출처 표시) | Could | 여유 시 |
 | 국립중앙박물관 소장품 | 불교 미술 등 | 공공데이터포털 | API (이미지 이용 조건 확인 필요) | Could | 여유 시 |
@@ -708,7 +708,7 @@ main ──●────────────●─────────
 - 구현 (3.2, `exhibitions/`): 뷰 `exhibition_create`가 요청을 검사하고, `builder.py`의 `build_exhibition(mood, user)`가 큐레이션 → 해설·제목 → 저장을 맡는다
   - `mood`는 앞뒤 공백을 뺀 1~100자. `400` 응답은 `{ "mood": ["메시지"] }` 모양이고 입력 문장을 되돌려 쓰지 않는다
   - 요청 횟수 제한: 비회원은 같은 IP에서 1분에 10번, 회원은 1분에 30번. 카드 만들기(⑤)와 합쳐서 센다 (둘 다 LLM을 부른다)
-  - `503`은 마음 해석·임베딩이 끝내 실패했을 때만 난다. 재선택·해설·제목이 실패하면 유사도 순서와 작품 기본 정보로 채워 `201`을 돌려준다 (4-7). 시연용 전시(`is_demo`)가 아직 없으면 `demo_exhibition_id`는 `null`
+  - `503`은 마음 해석·임베딩이 끝내 실패했을 때만 난다. 재선택·해설·제목이 실패하면 유사도 순서와 작품 기본 정보로 채워 `201`을 돌려준다 (4-7). `demo_exhibition_id`는 시연용 전시(`is_demo`) 3개 중 무작위로 하나이고, 하나도 넣지 않았으면 `null`
   - 전시와 작품 6점은 한 트랜잭션으로 저장한다. 이 요청에서 남긴 AI 호출 로그(`interpret`·`embed`·`select`·`commentary`)는 만들어진 전시에 연결한다 (`ai.py`의 `collect_logs`)
   - 걸린 시간 (12/21, 실제 호출): 12.0초, LLM 3회 + 임베딩 1회
 
@@ -1063,6 +1063,7 @@ python manage.py loaddata fixtures/artworks.json          # 작품 637점 + 분�
 python manage.py loaddata fixtures/embeddings.json.gz     # 임베딩 637점 (압축 파일을 그대로 읽는다. GMS 키 없이 된다)
 python manage.py download_images                          # 이미지 637장 (약 1.9GB 받아 390MB 저장)
 python manage.py loaddata fixtures/community.json         # 샘플 회원 6명, 감상 30개, 공감 80개 (작품을 넣은 뒤에)
+python manage.py loaddata fixtures/demo_exhibitions.json  # 시연용 전시 3개 (작품을 넣은 뒤에. AI 장애 때 안내한다)
 python manage.py create_test_exhibitions                  # 시험용 전시 2개 (AI 호출 없음)
 ```
 
@@ -1074,6 +1075,8 @@ python manage.py create_test_exhibitions                  # 시험용 전시 2�
 - 커뮤니티 샘플(`community.json`, 12/21)은 직접 쓴 감상이다 (명세서 NF1304). 작품 14점에 감상 30개라 감상 모음의 쪽 넘기기와 공감순을 볼 수 있다
   - 샘플 회원 `sample01`~`sample06`은 비밀번호가 없어 로그인할 수 없다. 회원은 번호 없이 아이디로 넣으므로 먼저 가입한 회원을 덮어쓰지 않는다
   - 감상 1~30번, 공감 1~80번은 번호로 넣는다 → 다시 넣어도 늘지 않지만, 같은 번호로 이미 쓴 감상이 있으면 덮어쓴다. DB를 처음 만들 때 넣는다
+- 시연용 전시(`demo_exhibitions.json`, 12/22): 감정 카드 '지친 하루'·'그리움'·'설렘'의 문장을 실제 큐레이션·해설로 두 벌씩 만들고, 그림과 해설을 원본 정보와 맞춰 본 뒤 하나씩 골랐다
+  - 「멎어 있는 시간」(1001), 「멀어진 시간의 자리」(1002), 「내일이 열리는 곳」(1003). 각자 만든 전시를 덮어쓰지 않게 1001번부터 넣는다 → 넣은 뒤 새로 만드는 전시는 1004번부터 매겨진다
 - `.env`의 `CHAT_MODEL`은 `.env.example`과 같은 값으로 맞춘다
 - 프론트는 `frontend/.env.example`을 `.env.local`로 복사해야 백엔드를 부를 수 있다. 시연할 때는 작품 앞에서 `I` 키를 누르면 해설이 바로 나온다 (`.env.local`의 `VITE_FIRST_LOOK_SECONDS=5`로 시간을 줄일 수도 있다)
 
