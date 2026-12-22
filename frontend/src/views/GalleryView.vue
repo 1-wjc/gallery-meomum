@@ -141,11 +141,8 @@
           />
         </template>
 
-        <!-- 다가가 보는 법. 한 번 다가가 보면 이 탭에서는 다시 띄우지 않는다 -->
-        <p
-          v-if="!zoomHintSeen"
-          class="zoom-hint"
-        >
+        <!-- 다가가 보는 법. 늘 보인다 -->
+        <p class="zoom-hint">
           {{ ZOOM_HINT }}
         </p>
       </div>
@@ -288,14 +285,10 @@ const isZoomed = ref(false)
 const ZOOM_HINT = window.matchMedia('(pointer: coarse)').matches
   ? '확대해보세요'
   : '스크롤하면 작품에 다가가요'
-const ZOOM_HINT_KEY = 'zoom-hint-seen'
-const zoomHintSeen = ref(sessionStorage.getItem(ZOOM_HINT_KEY) === '1')
 const zoomBase = ref('bare')  // 확대를 시작한 자리 // => 그 크기에서 이어서 다가가 튀지 않는다
 watch(isZoomed, zoomed => {
   if (zoomed) {
     zoomBase.value = isFirstLooked.value ? 'info' : 'bare'
-    zoomHintSeen.value = true
-    sessionStorage.setItem(ZOOM_HINT_KEY, '1')
   } else if (lookingKey) lookShown.value = lookedBefore.value + Date.now() - lookStartedAt   // 다가가 있던 동안도 본 시간이다
 })
 let firstLookTimer = null
