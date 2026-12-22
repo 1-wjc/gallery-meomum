@@ -2690,6 +2690,856 @@
   }
 },
 {
+  "model": "artworks.artist",
+  "pk": 1017,
+  "fields": {
+    "name": "John George Brown",
+    "display_bio": "American (born England), Durham 1831–1913 New York",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1018,
+  "fields": {
+    "name": "George Inness",
+    "display_bio": "American, Newburgh, New York 1825–1894 Bridge of Allan, Scotland",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1019,
+  "fields": {
+    "name": "Elihu Vedder",
+    "display_bio": "American, New York 1836–1923 Rome",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1020,
+  "fields": {
+    "name": "Bhima",
+    "display_bio": null,
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1021,
+  "fields": {
+    "name": "Nainsukh",
+    "display_bio": "active ca. 1735–78",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1022,
+  "fields": {
+    "name": "Ma Yuan",
+    "display_bio": "Chinese, active ca. 1190–1225",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1023,
+  "fields": {
+    "name": "Shibata Zeshin",
+    "display_bio": "Japanese, 1807–1891",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1024,
+  "fields": {
+    "name": "Yōshū (Hashimoto) Chikanobu",
+    "display_bio": "Japanese, 1838–1912",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1025,
+  "fields": {
+    "name": "Utagawa Hiroshige",
+    "display_bio": "Japanese, Tokyo (Edo) 1797–1858 Tokyo (Edo)",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1026,
+  "fields": {
+    "name": "the Kota Master",
+    "display_bio": "Indian, active early 18th century",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1027,
+  "fields": {
+    "name": "Chokha",
+    "display_bio": "Indian, active 1799–ca. 1826",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1028,
+  "fields": {
+    "name": "Edward Anthony",
+    "display_bio": "American, 1818–1888",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1029,
+  "fields": {
+    "name": "Brady & Co.",
+    "display_bio": "American, active 1840s–1880s",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1030,
+  "fields": {
+    "name": "Charles Parsons",
+    "display_bio": "American (born England), Hampshire 1821–1910 New York",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1031,
+  "fields": {
+    "name": "Agostino Carracci",
+    "display_bio": "Italian, Bologna 1557–1602 Parma",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1032,
+  "fields": {
+    "name": "Cornelis Cort",
+    "display_bio": "Netherlandish, Hoorn ca. 1533–1578 Rome",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1033,
+  "fields": {
+    "name": "Parmigianino (Girolamo Francesco Maria Mazzola)",
+    "display_bio": "Italian, Parma 1503–1540 Casalmaggiore",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1034,
+  "fields": {
+    "name": "Lucas Vorsterman I",
+    "display_bio": "Flemish, Zaltbommel 1595–1675 Antwerp",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1035,
+  "fields": {
+    "name": "William Hogarth",
+    "display_bio": "British, London 1697–1764 London",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1036,
+  "fields": {
+    "name": "Christoffel Jegher",
+    "display_bio": "Flemish, 1596–1652/53",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1038,
+  "fields": {
+    "name": "Domenichino (Domenico Zampieri)",
+    "display_bio": "Italian, Bologna 1581–1641 Naples",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1039,
+  "fields": {
+    "name": "Dosso Dossi (Giovanni de Lutero)",
+    "display_bio": "Italian, Tramuschio ca. 1486–1541/42 Ferrara",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1040,
+  "fields": {
+    "name": "Frederic, Lord Leighton",
+    "display_bio": "British, Scarborough 1830–1896 London",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1041,
+  "fields": {
+    "name": "Johannes Lingelbach",
+    "display_bio": "Dutch, Frankfurt 1622–1674 Amsterdam",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1042,
+  "fields": {
+    "name": "Martin van Meytens the Younger",
+    "display_bio": "Swedish, 1695–1770",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1043,
+  "fields": {
+    "name": "Aert van der Neer",
+    "display_bio": "Dutch, Gorinchem 1603/4–1677 Amsterdam",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1044,
+  "fields": {
+    "name": "Jean-Baptiste Joseph Pater",
+    "display_bio": "French, Valenciennes 1695–1736 Paris",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1045,
+  "fields": {
+    "name": "Salomon van Ruysdael",
+    "display_bio": "Dutch, Naarden, born ca. 1600–1603, died 1670 Haarlem",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1046,
+  "fields": {
+    "name": "Johan Christian Dahl",
+    "display_bio": "Norwegian, Bergen 1788–1857 Dresden",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1047,
+  "fields": {
+    "name": "Julius von Leypold",
+    "display_bio": "German, Dresden 1806–1874 Niederlößnitz",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1048,
+  "fields": {
+    "name": "Payag",
+    "display_bio": "Indian, active ca. 1591–1658",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1049,
+  "fields": {
+    "name": "George Henry Durrie",
+    "display_bio": "American, New Haven, Connecticut 1820–1863 New Haven, Connecticut",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1050,
+  "fields": {
+    "name": "William Trost Richards",
+    "display_bio": "American, Philadelphia, Pennsylvania 1833–1905 Newport, Rhode Island",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1051,
+  "fields": {
+    "name": "William Bradford",
+    "display_bio": "American, 1823–1892",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1052,
+  "fields": {
+    "name": "Gong Xian",
+    "display_bio": "Chinese, 1619–1689",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1053,
+  "fields": {
+    "name": "Ye Xin",
+    "display_bio": "Chinese, active ca. 1640–1673",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1054,
+  "fields": {
+    "name": "Eadweard Muybridge",
+    "display_bio": "British and American, Kingston upon Thames 1830–1904 Kingston upon Thames",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1055,
+  "fields": {
+    "name": "Hieronymus Bosch",
+    "display_bio": "Netherlandish, second quarter 16th century",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1056,
+  "fields": {
+    "name": "Charles-François Daubigny",
+    "display_bio": "French, Paris 1817–1878 Paris",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1058,
+  "fields": {
+    "name": "Arkhyp Kuindzhi (Arkhip Ivanovich Kuindzhi)",
+    "display_bio": "Ukrainian, born Russian Empire, Mariupol 1841–1910 St. Petersburg",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1059,
+  "fields": {
+    "name": "Hubert Robert",
+    "display_bio": "French, Paris 1733–1808 Paris",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1060,
+  "fields": {
+    "name": "Jean François de Troy",
+    "display_bio": "French, Paris 1679–1752 Rome",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1061,
+  "fields": {
+    "name": "Pierre-Auguste Cot",
+    "display_bio": "French, Bédarieux 1837–1883 Paris",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1062,
+  "fields": {
+    "name": "Martinus Rørbye",
+    "display_bio": "Danish, Drammen 1803–1848 Copenhagen",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1063,
+  "fields": {
+    "name": "Peder Balke",
+    "display_bio": "Norwegian, Helgøya, Nes 1804–1887 Oslo (Kristiania)",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1064,
+  "fields": {
+    "name": "Frederic Remington",
+    "display_bio": "American, Canton, New York 1861–1909 Ridgefield, Connecticut",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1065,
+  "fields": {
+    "name": "Carl Gustav Carus",
+    "display_bio": "German, Leipzig 1789–1869 Dresden",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1066,
+  "fields": {
+    "name": "Jonathan K. Trego",
+    "display_bio": "1817–ca. 1868",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1067,
+  "fields": {
+    "name": "Torii Kiyonaga",
+    "display_bio": "Japanese, 1752–1815",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1068,
+  "fields": {
+    "name": "Isoda Koryūsai",
+    "display_bio": "Japanese, 1735–1790",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1069,
+  "fields": {
+    "name": "Utagawa Toyokuni I",
+    "display_bio": "Japanese, 1769–1825",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1071,
+  "fields": {
+    "name": "Katsukawa Shunkō",
+    "display_bio": "Japanese, 1743–1812",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1072,
+  "fields": {
+    "name": "Katsukawa Shunshō　勝川春章",
+    "display_bio": "Japanese, 1726–1792",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1073,
+  "fields": {
+    "name": "Keisai Eisen",
+    "display_bio": "Japanese, 1790–1848",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1074,
+  "fields": {
+    "name": "Kitagawa Utamaro",
+    "display_bio": "Japanese, ca. 1754–1806",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1075,
+  "fields": {
+    "name": "Yao Yanqing (Tingmei)",
+    "display_bio": "Chinese, ca. 1300–after 1360",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1077,
+  "fields": {
+    "name": "Richard William Hubbard",
+    "display_bio": "1816–1888",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1079,
+  "fields": {
+    "name": "Utagawa Kunisada",
+    "display_bio": "Japanese, 1786–1864",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1080,
+  "fields": {
+    "name": "Okada Hankō",
+    "display_bio": "Japanese, 1782–1846",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1081,
+  "fields": {
+    "name": "Ryūryūkyo Shinsai",
+    "display_bio": "Japanese, active ca. 1799–1823",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1082,
+  "fields": {
+    "name": "Utagawa Yoshitora",
+    "display_bio": "Japanese, active ca. 1850–80",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1083,
+  "fields": {
+    "name": "Kubo Shunman",
+    "display_bio": "Japanese, 1757–1820",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1084,
+  "fields": {
+    "name": "Jean Jacques de Boissieu",
+    "display_bio": "French, Lyons 1736–1810 Lyons",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1085,
+  "fields": {
+    "name": "Allart van Everdingen",
+    "display_bio": "Dutch, Alkmaar 1621–1675 Amsterdam",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1086,
+  "fields": {
+    "name": "Wenceslaus Hollar",
+    "display_bio": "Bohemian, Prague 1607–1677 London",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1087,
+  "fields": {
+    "name": "Johann Georg Wagner",
+    "display_bio": "German, Meissen 1732–1767 Meissen",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1088,
+  "fields": {
+    "name": "Stefano della Bella",
+    "display_bio": "Italian, Florence 1610–1664 Florence",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1089,
+  "fields": {
+    "name": "Currier & Ives",
+    "display_bio": "American, active New York, 1857–1907",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1090,
+  "fields": {
+    "name": "Sir Lawrence Alma-Tadema",
+    "display_bio": "British (born The Netherlands), Dronrijp 1836–1912 Wiesbaden",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1091,
+  "fields": {
+    "name": "Charles Joseph Natoire",
+    "display_bio": "French, Nîmes 1700–1777 Castel Gandolfo",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1092,
+  "fields": {
+    "name": "Claude Augustin Duflos le Jeune",
+    "display_bio": "French, Paris 1700–1786 Paris",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1093,
+  "fields": {
+    "name": "Robert Blyth",
+    "display_bio": "British, ca. 1750–1784",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1094,
+  "fields": {
+    "name": "Charles Jacque",
+    "display_bio": "French, Paris 1813–1894 Paris",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1095,
+  "fields": {
+    "name": "Paul Sébillot",
+    "display_bio": "French, Matignon 1843–1918 Paris",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1098,
+  "fields": {
+    "name": "Ralph Albert Blakelock",
+    "display_bio": "1847–1919",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1099,
+  "fields": {
+    "name": "David Gilmour Blythe",
+    "display_bio": "1815–1865",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1100,
+  "fields": {
+    "name": "William P. Chappel",
+    "display_bio": "American, 1801–1878",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1101,
+  "fields": {
+    "name": "Theodore Robinson",
+    "display_bio": "1852–1896",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1102,
+  "fields": {
+    "name": "Liu Shiru",
+    "display_bio": "Chinese, active 16th century",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1103,
+  "fields": {
+    "name": "Utagawa Hiroshige II",
+    "display_bio": "Japanese, 1826–1869",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1104,
+  "fields": {
+    "name": "Katsukawa Shun'ei 勝川春英",
+    "display_bio": "Japanese, 1762–1819",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1105,
+  "fields": {
+    "name": "Nishikawa Sukenobu",
+    "display_bio": "Japanese, 1671–1750",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1106,
+  "fields": {
+    "name": "Ruknuddin",
+    "display_bio": "active late 17th century",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1107,
+  "fields": {
+    "name": "Shiokawa Bunrin",
+    "display_bio": "Japanese, 1808–1877",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
+  "model": "artworks.artist",
+  "pk": 1108,
+  "fields": {
+    "name": "Suzuki Harunobu 鈴木春信",
+    "display_bio": "Japanese, 1725–1770",
+    "bio_text": null,
+    "source_url": null
+  }
+},
+{
   "model": "artworks.artwork",
   "pk": 1301,
   "fields": {
@@ -15279,6 +16129,5393 @@
     "is_nude": false,
     "image": "artworks/met/459207.jpg",
     "source_image_url": "https://images.metmuseum.org/CRDImages/rl/original/DT738.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1752,
+  "fields": {
+    "source": "met",
+    "source_id": "10240",
+    "title": "The Music Lesson",
+    "artist": 1017,
+    "year": "1870",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women",
+      "Music",
+      "Flutes",
+      "Harps"
+    ],
+    "is_highlight": false,
+    "mood_description": "A man and a young woman sit close together, playing a flute in a richly furnished room with deep red walls, dark green curtains, and a harp beside them. Soft, subdued light and the intimate arrangement create a quiet, composed atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/10240.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP156440.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1753,
+  "fields": {
+    "source": "met",
+    "source_id": "10465",
+    "title": "Carmencita",
+    "artist": 959,
+    "year": "1890",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Women",
+      "Dancing",
+      "Flowers",
+      "Dancers"
+    ],
+    "is_highlight": false,
+    "mood_description": "A woman in a dark, richly patterned dress stands against a warm brown background, her arms raised in a lively pose. Soft light catches her face and the gold details of her clothing, while flowers at her feet add a small touch of color; the mood feels graceful and animated.",
+    "valence": 5,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/10465.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT226889.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1754,
+  "fields": {
+    "source": "met",
+    "source_id": "11130",
+    "title": "Northeaster",
+    "artist": 966,
+    "year": "1895; reworked by 1901",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Seascapes",
+      "Waves",
+      "Storms"
+    ],
+    "is_highlight": false,
+    "mood_description": "White foam surges over dark rocks as churning blue-green waves fill the foreground beneath a heavy gray sky. The stark contrast of pale spray and shadowy water creates a turbulent, ominous atmosphere.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/11130.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT1545.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1755,
+  "fields": {
+    "source": "met",
+    "source_id": "11234",
+    "title": "Spring Blossoms, Montclair, New Jersey",
+    "artist": 1018,
+    "year": "ca. 1891",
+    "classification": "",
+    "medium": "Oil and crayon or charcoal on canvas",
+    "technique": "oil",
+    "tags": [
+      "Landscapes",
+      "Trees",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted blue-gray light fills a broad, hazy sky above a dark green lawn, with pale flowering trees stretching across the middle of the scene. A small figure stands beneath the blossoms, and the soft, loose forms create a quiet, gentle atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/11234.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT98.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1756,
+  "fields": {
+    "source": "met",
+    "source_id": "11319",
+    "title": "Passing off of the Storm",
+    "artist": 967,
+    "year": "1872",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Seascapes",
+      "Storms",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad expanse of pale blue-green water lies beneath a muted gray sky, with a soft band of cream-colored clouds along the top. Tiny sailboats and a low strip of land sit near the distant horizon, while the level composition and gentle light create a quiet, spacious mood.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/11319.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/ap74.27.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1757,
+  "fields": {
+    "source": "met",
+    "source_id": "11325",
+    "title": "Sunset on the Sea",
+    "artist": 967,
+    "year": "1872",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Sun",
+      "Seascapes",
+      "Evening"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad orange-gold glow spreads across the sky above a calm, muted sea, with a level horizon dividing the simple composition. Soft clouds and faint highlights on the water create a quiet, spacious atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/11325.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT226485.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1758,
+  "fields": {
+    "source": "met",
+    "source_id": "13070",
+    "title": "The Pleiades",
+    "artist": 1019,
+    "year": "1885",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Female Nudes",
+      "Dancing"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft, muted browns and creams glow around a group of lightly draped figures, arranged in a flowing arc against a swirling, shadowy background. Their graceful gestures create a dreamy, serene atmosphere with a gentle sense of movement.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/13070.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT5186.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1759,
+  "fields": {
+    "source": "met",
+    "source_id": "38007",
+    "title": "Maharana Ari Singh with His Courtiers Being Entertained at the Jagniwas Water Palace",
+    "artist": 1020,
+    "year": "dated 1767",
+    "classification": "Paintings",
+    "medium": "Ink, opaque watercolor, and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Performance",
+      "Palaces",
+      "Kings",
+      "Spectators",
+      "Dancing"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale palace with gold and red accents rises above dark gray water, framed by a vivid red border. Small figures gather across a patterned terrace and garden, creating a lively yet orderly scene with a festive, warm atmosphere.",
+    "valence": 5,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/38007.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-25124-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1760,
+  "fields": {
+    "source": "met",
+    "source_id": "38009",
+    "title": "Raja Balwant Singh’s Vision of Krishna and Radha",
+    "artist": 1021,
+    "year": "ca. 1745–50",
+    "classification": "Paintings",
+    "medium": "Ink, opaque watercolor, and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women",
+      "Krishna",
+      "Hinduism"
+    ],
+    "is_highlight": false,
+    "mood_description": "Warm orange and green tones frame a finely patterned interior, with a canopy spanning the upper part of the composition. A standing figure faces a seated blue-skinned figure and companion; the orderly arrangement and delicate details create a calm, intimate atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/38009.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DT3740.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1761,
+  "fields": {
+    "source": "met",
+    "source_id": "40021",
+    "title": "Snow Clearing: Landscape after Li Cheng",
+    "artist": 900,
+    "year": "dated 1669",
+    "classification": "Paintings",
+    "medium": "Hanging scroll; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Mountains",
+      "Landscapes",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Pale gray ink washes and soft, muted colors shape layered snowy peaks, bare trees, and a quiet stream. The narrow vertical composition feels still and wintry, with a subdued, contemplative atmosphere.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/40021.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-36810-002.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1762,
+  "fields": {
+    "source": "met",
+    "source_id": "40078",
+    "title": "Two Birds on a Wintry Tree",
+    "artist": null,
+    "year": "13th century",
+    "classification": "Paintings",
+    "medium": "Fan mounted as an album leaf; ink and color on silk",
+    "technique": "east_asian",
+    "tags": [
+      "Birds",
+      "Trees",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted brown and gray tones create a subdued, low-contrast scene, with two small birds perched on a bare, twisting tree. The rounded composition feels quiet and still, with a cool, wintry atmosphere.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/40078.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP153505.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1763,
+  "fields": {
+    "source": "met",
+    "source_id": "44638",
+    "title": "Viewing plum blossoms by moonlight",
+    "artist": 1022,
+    "year": "early 13th century",
+    "classification": "Paintings",
+    "medium": "Fan mounted as an album leaf; ink and color on silk",
+    "technique": "east_asian",
+    "tags": [
+      "Men",
+      "Moon",
+      "Trees"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted tan and gray tones create a soft, moonlit scene, with dark plum branches crossing the foreground and a pale moon in the open sky. The asymmetrical composition feels quiet and contemplative, with faint mountain forms receding in the background.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/44638.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP160432.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1764,
+  "fields": {
+    "source": "met",
+    "source_id": "45080",
+    "title": "Autumn Grasses in Moonlight",
+    "artist": 1023,
+    "year": "second half of the 19th century",
+    "classification": "Paintings",
+    "medium": "Two-panel folding screen; ink, lacquer, silver, and silver leaf on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Moon",
+      "Plants"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted silver-gray grasses and leaves stretch across two panels against a softly mottled, weathered field, with a warm amber moon glowing behind them on the right. The subdued light and spacious composition create a quiet, contemplative atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/45080.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DT1623.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1765,
+  "fields": {
+    "source": "met",
+    "source_id": "45085",
+    "title": "Lovers Walking in the Snow (Crow and Heron)",
+    "artist": 884,
+    "year": "1764–72",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper,  with embossing (karazuri)",
+    "technique": "east_asian",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women",
+      "Snow",
+      "Umbrellas"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted beige and soft gray tones create a quiet winter scene, with delicate lines of snow-laden branches framing two figures beneath a patterned umbrella. The close, gentle composition and subdued light feel intimate and serene.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/45085.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP116432.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1766,
+  "fields": {
+    "source": "met",
+    "source_id": "50939",
+    "title": "Vasant Ragini, Page from a Ragamala Series (Garland of Musical Modes)",
+    "artist": null,
+    "year": "early 17th century",
+    "classification": "Paintings",
+    "medium": "Ink, opaque watercolor, and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Musical Instruments",
+      "Men",
+      "Women",
+      "Dancing"
+    ],
+    "is_highlight": false,
+    "mood_description": "Dark, rounded trees frame a pale clearing, while small flowers and plants decorate the foreground. Several richly dressed figures gather around a central dancer, creating a balanced, lively scene with a calm, festive mood.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/50939.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP153182.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1767,
+  "fields": {
+    "source": "met",
+    "source_id": "55500",
+    "title": "Children Playing in the Snow under Plum Trees in Bloom  (Secchū  baisō gunji yūgi zu)",
+    "artist": 1024,
+    "year": "November 1887",
+    "classification": "Prints",
+    "medium": "Triptych of woodblock prints; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Boys",
+      "Girls",
+      "Women",
+      "Playing",
+      "Winter",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft pink plum blossoms and pale snow frame a busy scene, with children playing on the left and elegantly dressed figures gathered along a richly patterned veranda on the right. Fine lines and bright reds, greens, and golds create a lively, festive atmosphere.",
+    "valence": 5,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/55500.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP147703.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1768,
+  "fields": {
+    "source": "met",
+    "source_id": "56689",
+    "title": "Kinryūsan Temple at Asakusa, from the series \"One Hundred Famous Views of Edo\"",
+    "artist": 1025,
+    "year": "1856",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Temples",
+      "Snow",
+      "Lanterns"
+    ],
+    "is_highlight": false,
+    "mood_description": "A huge red lantern fills the upper foreground, framed by a bold red-and-teal gate at the left. Beyond it, small figures cross a pale snowy temple grounds beneath delicate trees and distant pagodas, creating a quiet, airy atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/56689.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP121552.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1769,
+  "fields": {
+    "source": "met",
+    "source_id": "56915",
+    "title": "Evening Snow at Kanbara, from the series \"Fifty-three Stations of the Tōkaidō\"",
+    "artist": 1025,
+    "year": "ca. 1833–34",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Houses",
+      "Mountains",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft cream and gray tones depict a snow-covered village beneath a pale, overcast sky. Small figures walk along the winding path between snowy roofs and trees, creating a quiet, spacious composition and a calm, wintry mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/56915.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP109333.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1770,
+  "fields": {
+    "source": "met",
+    "source_id": "65594",
+    "title": "Radha and Krishna Walk in a Flowering Grove\r\n (recto); Krishna Fluting (verso)",
+    "artist": 1026,
+    "year": "ca. 1720 (recto); ca. 1750–75 (verso)",
+    "classification": "Paintings",
+    "medium": "Ink, opaque watercolor, and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Birds",
+      "Couples",
+      "Women",
+      "Peacocks",
+      "Krishna",
+      "Radha"
+    ],
+    "is_highlight": false,
+    "mood_description": "A couple walks through a lush green grove filled with pink flowers, framed by an ornate red-and-gold border. A warm orange sunset glows in the distance, giving the finely detailed scene a serene, intimate atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/65594.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/LC-2003_178_A_001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1771,
+  "fields": {
+    "source": "met",
+    "source_id": "72545",
+    "title": "The Monkey King Vali's Funeral Pyre: Illustrated folio from a dispersed Ramayana series",
+    "artist": 1021,
+    "year": "ca. 1780",
+    "classification": "Paintings",
+    "medium": "Ink, opaque watercolor, silver, and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Monkeys",
+      "Fire",
+      "Caves",
+      "Hinduism"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft green, pink, and blue tones frame a rocky landscape, with a funeral pyre in the foreground and small groups of figures gathered nearby. A plume of smoke rises into the pale sky, giving the otherwise still scene a solemn, subdued atmosphere.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/72545.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP153189.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1772,
+  "fields": {
+    "source": "met",
+    "source_id": "73261",
+    "title": "Escapade at Night:",
+    "artist": 1027,
+    "year": "ca. 1800–10",
+    "classification": "Paintings",
+    "medium": "Opaque watercolor, ink and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Palaces",
+      "Sleeping",
+      "Men",
+      "Women",
+      "Cows",
+      "Horses",
+      "Night"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted oval scene contrasts a brightly lit palace balcony with a dark, cloudy night landscape and dense green foliage. Small figures and animals gather around the building and garden, creating a quiet but slightly suspenseful atmosphere.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/73261.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP146534.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1773,
+  "fields": {
+    "source": "met",
+    "source_id": "262762",
+    "title": "[Broadway in the Rain, likely taken from 308 or 310 Broadway, New York City]",
+    "artist": 1028,
+    "year": "ca. 1860s",
+    "classification": "Photographs",
+    "medium": "Albumen silver print",
+    "technique": "photo",
+    "tags": [
+      "Buildings",
+      "Cities",
+      "Streets",
+      "Rain",
+      "New York City"
+    ],
+    "is_highlight": false,
+    "mood_description": "A sepia-toned street scene is framed as two nearly identical views, with tall buildings receding into a hazy distance. Soft, muted light and indistinct figures and carriages on the wet-looking street create a quiet, subdued atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/262762.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ph/original/DP218027.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1774,
+  "fields": {
+    "source": "met",
+    "source_id": "283187",
+    "title": "[Senator and Mrs. James Henry Lane]",
+    "artist": 1029,
+    "year": "1861–66",
+    "classification": "Photographs",
+    "medium": "Albumen silver print from glass negative",
+    "technique": "photo",
+    "tags": [
+      "Couples",
+      "Men",
+      "Portraits",
+      "Women"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome studio portrait shows a seated woman in a voluminous patterned dress beside a standing man in a dark formal coat. Soft, even light and a curtain, small table, and plain backdrop create a composed, restrained atmosphere.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/283187.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ph/original/DP-387-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1775,
+  "fields": {
+    "source": "met",
+    "source_id": "334653",
+    "title": "The Garden of Love (left portion)",
+    "artist": 808,
+    "year": "ca. 1633–35",
+    "classification": "Drawings",
+    "medium": "Pen, brown ink, brush and gray-green wash over traces of black chalk, touched with indigo, green, yellowish, and white paint",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Gardens",
+      "Love",
+      "Couples",
+      "Men",
+      "Women",
+      "Cupid"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft gray-brown washes and delicate ink lines define a garden with clustered figures, leafy trees, and an arched terrace. The composition feels gently animated and sociable, with a warm, leisurely atmosphere.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/334653.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP-35389-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1776,
+  "fields": {
+    "source": "met",
+    "source_id": "337699",
+    "title": "Summer Morning",
+    "artist": 875,
+    "year": "1831",
+    "classification": "Prints",
+    "medium": "Mezzotint; progress proof [on chine collé?]",
+    "technique": "print",
+    "tags": [
+      "Landscapes",
+      "Summer",
+      "Morning"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad, pale sky stretches over a dark, softly layered landscape, with a small figure standing in a sunlit field. The quiet contrast of light and shadow creates a calm, spacious mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/337699.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/dp39.68.27.R.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1777,
+  "fields": {
+    "source": "met",
+    "source_id": "337845",
+    "title": "The Devil Speaks (Mahna No Varua Ino), from Fragrance (Noa Noa)",
+    "artist": 828,
+    "year": "1893–94",
+    "classification": "Prints",
+    "medium": "Woodcut printed in color on Japanese paper",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Women",
+      "Fire"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dark brown-black field is broken by rough golden lines, with a pale mask-like face near the center and angular forms cutting diagonally across the composition. The stark contrast and shadowy, uneasy atmosphere feel mysterious and tense.",
+    "valence": 2,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/337845.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DT224099.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1778,
+  "fields": {
+    "source": "met",
+    "source_id": "339890",
+    "title": "Central Park, Winter – The Skating Pond",
+    "artist": 1030,
+    "year": "1862",
+    "classification": "Prints",
+    "medium": "Hand-colored lithograph",
+    "technique": "print",
+    "tags": [
+      "Parks",
+      "Men",
+      "Women",
+      "Skating",
+      "Dogs",
+      "Ponds",
+      "Winter",
+      "New York City"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale winter sky and cool blue ice are accented by muted greens, browns, and bright skirts and coats. A crowded skating pond fills the scene, with figures gliding and turning across the foreground and small buildings and bare trees in the distance; the atmosphere feels lively and cheerful.",
+    "valence": 5,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/339890.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DT2034.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1779,
+  "fields": {
+    "source": "met",
+    "source_id": "339971",
+    "title": "Battle of the Nude Men",
+    "artist": 946,
+    "year": "ca. 1470–90",
+    "classification": "Prints",
+    "medium": "Engraving",
+    "technique": "print",
+    "tags": [
+      "Battles",
+      "Bow and Arrow",
+      "Swords",
+      "Anger",
+      "Male Nudes"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense monochrome engraving shows numerous nude figures fighting with swords and other weapons among tangled trees. Fine, restless lines and overlapping bodies fill the frame, creating a tense and turbulent atmosphere.",
+    "valence": 1,
+    "arousal": 5,
+    "is_sensitive": true,
+    "is_nude": true,
+    "image": "artworks/met/339971.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP257245.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1780,
+  "fields": {
+    "source": "met",
+    "source_id": "341366",
+    "title": "Orpheus and Eurydice",
+    "artist": 1031,
+    "year": "ca. 1590–95",
+    "classification": "Prints",
+    "medium": "Engraving, second state",
+    "technique": "print",
+    "tags": [
+      "Male Nudes",
+      "Female Nudes",
+      "Orpheus",
+      "Fire",
+      "Eurydice"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome engraving uses dense, sharply hatched lines to render a rugged landscape and two intertwined nude figures, with a pale cascade or clouded form sweeping across the right side. The diagonal poses and turbulent surroundings create a tense, dramatic mood.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": true,
+    "image": "artworks/met/341366.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP855246.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1781,
+  "fields": {
+    "source": "met",
+    "source_id": "356246",
+    "title": "Martyrdom of St. Lawrence",
+    "artist": 1032,
+    "year": "1571",
+    "classification": "Prints",
+    "medium": "Engraving",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Putti",
+      "Fire",
+      "Saint Lawrence"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense monochrome engraving shows a nearly nude man stretched across a grate, surrounded by figures and swirling clouds. Sharp contrasts of light and shadow, crowded diagonals, and the turbulent sky create a severe, violent atmosphere.",
+    "valence": 1,
+    "arousal": 5,
+    "is_sensitive": true,
+    "is_nude": true,
+    "image": "artworks/met/356246.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP874331.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1782,
+  "fields": {
+    "source": "met",
+    "source_id": "358012",
+    "title": "The Lovers",
+    "artist": 1033,
+    "year": "1527–30",
+    "classification": "Prints",
+    "medium": "Etching; second state of two",
+    "technique": "print",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome etching uses dense, varied crosshatching to shape two intertwined figures amid dark foliage and sweeping natural forms. The close, flowing composition feels intimate and sensual, with a quiet but charged atmosphere.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": true,
+    "image": "artworks/met/358012.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP822189.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1783,
+  "fields": {
+    "source": "met",
+    "source_id": "362092",
+    "title": "Martyrdom of Saint Lawrence",
+    "artist": 1034,
+    "year": "1621",
+    "classification": "Prints",
+    "medium": "Engraving; second state of two (Hollstein)",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Horses",
+      "Fire",
+      "Saint Lawrence"
+    ],
+    "is_highlight": false,
+    "mood_description": "A crowded monochrome engraving gathers armored figures around a nearly nude man leaning back beside a fiery structure, while a clouded, radiant figure appears above. Dense diagonals, sharp contrasts of light and shadow, and tightly packed bodies create a dramatic, tense atmosphere.",
+    "valence": 1,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/362092.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP105000.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1784,
+  "fields": {
+    "source": "met",
+    "source_id": "375804",
+    "title": "The Inside of a Mosque, the Dervishes Dancing  (Aubry de La Mottraye's \"Travels throughout Europe, Asia and into Part of Africa...,\"  London, 1724, vol. I, pl. 16)",
+    "artist": 1035,
+    "year": "1723–24",
+    "classification": "Prints",
+    "medium": "Etching and engraving",
+    "technique": "print",
+    "tags": [
+      "Mosques",
+      "Men",
+      "Dancing",
+      "Ceremony"
+    ],
+    "is_highlight": false,
+    "mood_description": "Fine black-and-white lines define a spacious hall with tall windows, columns, and a patterned floor. Figures turn and watch across the open room, creating a measured, ceremonial atmosphere with a sense of gentle motion.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/375804.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP824500.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1785,
+  "fields": {
+    "source": "met",
+    "source_id": "376191",
+    "title": "The Garden of Love (right block)",
+    "artist": 1036,
+    "year": "1630s",
+    "classification": "Prints",
+    "medium": "Woodcut",
+    "technique": "print",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense black-and-white scene fills the frame, with finely carved lines defining a garden, trees, and several figures gathered around a reclining couple. The contrast of dark shadows and pale open areas gives the composition a lively, theatrical feel, while the central embrace seems tender.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/376191.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DT11774.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1787,
+  "fields": {
+    "source": "met",
+    "source_id": "436006",
+    "title": "Marine: The Waterspout",
+    "artist": 765,
+    "year": "1870",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Seascapes",
+      "Waves"
+    ],
+    "is_highlight": false,
+    "mood_description": "Dark gray-green clouds and a waterspout loom over rough, white-capped waves, with jagged rocks rising along the right side. The muted, turbulent scene feels ominous and tense.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436006.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT1965.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1788,
+  "fields": {
+    "source": "met",
+    "source_id": "436123",
+    "title": "The Ballet from \"Robert le Diable\"",
+    "artist": 770,
+    "year": "1871",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Performance",
+      "Men",
+      "Dancing",
+      "Ballet"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dim, shadowy theater frames a pale ballet scene against dark arches, with dancers softly illuminated onstage. The foreground audience forms a dense band of dark figures, creating a subdued, watchful atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436123.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT1911.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1789,
+  "fields": {
+    "source": "met",
+    "source_id": "436141",
+    "title": "The Dancing Class",
+    "artist": 770,
+    "year": "ca. 1870",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Men",
+      "Women",
+      "Dancing",
+      "Pianos",
+      "Violins",
+      "Dancers",
+      "Musicians",
+      "Mirrors",
+      "Ballet"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted browns and grays surround pale ballet costumes, with soft light falling across the dancers and a large mirror. The off-center arrangement feels quiet and observational, with gentle movement in the practicing figures.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436141.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-25445-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1790,
+  "fields": {
+    "source": "met",
+    "source_id": "436205",
+    "title": "Landscape with Moses and the Burning Bush",
+    "artist": 1038,
+    "year": "1610–16",
+    "classification": "Paintings",
+    "medium": "Oil on copper",
+    "technique": "oil",
+    "tags": [
+      "Sheep",
+      "Fire",
+      "Landscapes",
+      "Moses"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad blue sky and calm water fill the landscape, framed by dark trees and rocky slopes. Near the lower edge, a small figure crouches beside a softly glowing bush, creating a quiet, contemplative atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436205.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-26973-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1791,
+  "fields": {
+    "source": "met",
+    "source_id": "436208",
+    "title": "The Three Ages of Humans",
+    "artist": 1039,
+    "year": "ca. 1515",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Boys",
+      "Couples",
+      "Men",
+      "Women",
+      "Sheep"
+    ],
+    "is_highlight": false,
+    "mood_description": "A softly lit landscape of dense green trees frames a pale opening toward distant blue water and sky. Small groups of figures sit and stand among the trees, creating a quiet, pastoral feeling.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436208.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP123842.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1792,
+  "fields": {
+    "source": "met",
+    "source_id": "436455",
+    "title": "Evening: Landscape with an Aqueduct",
+    "artist": 846,
+    "year": "1818",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Men",
+      "Rivers",
+      "Landscapes",
+      "Evening",
+      "Aqueducts"
+    ],
+    "is_highlight": false,
+    "mood_description": "A warm golden glow spreads across the valley beneath a broad, clouded sky, while dark cliffs and an old aqueduct frame the scene. Small figures by the water and the quiet, expansive landscape create a still, contemplative mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436455.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT2138.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1793,
+  "fields": {
+    "source": "met",
+    "source_id": "436675",
+    "title": "Interior with a Young Couple",
+    "artist": 943,
+    "year": "probably ca. 1662–65",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Interiors",
+      "Couples",
+      "Men",
+      "Women",
+      "Dogs"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dim interior is arranged in deep browns and muted reds, with daylight entering through tall windows on the right and falling across the tiled floor. A seated man and standing woman occupy the center, while a small dog rests in the foreground; the scene feels quiet and composed.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436675.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP145906.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1794,
+  "fields": {
+    "source": "met",
+    "source_id": "436869",
+    "title": "Lachrymae",
+    "artist": 1040,
+    "year": "1894–95",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Sadness",
+      "Women",
+      "Cypresses",
+      "Evening",
+      "Wreaths"
+    ],
+    "is_highlight": false,
+    "mood_description": "Two figures lean into an embrace beneath dark, towering trees, their muted garments set against a small patch of warm light in the background. The subdued palette and close, still composition create a quiet, mournful atmosphere.",
+    "valence": 2,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436869.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP124813.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1795,
+  "fields": {
+    "source": "met",
+    "source_id": "436889",
+    "title": "Peasants Dancing",
+    "artist": 1041,
+    "year": "1651",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Men",
+      "Women",
+      "Dancing",
+      "Dogs"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted, earthy palette fills a rustic village scene, with a pale sky and distant hills behind a crowded gathering. Peasants dance and mingle beside an old building and a bare, twisting tree, creating a lively yet relaxed atmosphere.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436889.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP145943.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1796,
+  "fields": {
+    "source": "met",
+    "source_id": "437177",
+    "title": "Count Giacomo Durazzo (1717–1794) and Ernestine Aloisia Ungnad von Weissenwolff (1732–1794)",
+    "artist": 1042,
+    "year": "probably early 1760s",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Couples",
+      "Men",
+      "Portraits",
+      "Women",
+      "Dogs"
+    ],
+    "is_highlight": false,
+    "mood_description": "A formally dressed man and woman sit in an elaborate garden scene, surrounded by dogs and leafy trees. Soft light falls across their bright red, blue, and ivory clothing, while the deep green background gives the composition a calm, stately atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437177.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP104989.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1797,
+  "fields": {
+    "source": "met",
+    "source_id": "437192",
+    "title": "Sports on a Frozen River",
+    "artist": 1043,
+    "year": "ca. 1660",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Skating",
+      "Rivers",
+      "Winter",
+      "Evening",
+      "Ice"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad frozen river stretches beneath a muted gray sky, warmed by a soft orange glow near the horizon. Small figures skate across the ice, while distant buildings and boats form a quiet line; the scene feels calm and wintry.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437192.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP146485.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1798,
+  "fields": {
+    "source": "met",
+    "source_id": "437257",
+    "title": "The Fair at Bezons",
+    "artist": 1044,
+    "year": "ca. 1733",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Men",
+      "Women",
+      "Dancing",
+      "Dogs",
+      "Crowd"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad outdoor fair unfolds beneath a blue-green sky, with leafy trees framing a crowded path and distant stone buildings. Small groups in colorful clothing gather and stroll across the foreground, creating a lively yet gentle atmosphere.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437257.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP317732.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1799,
+  "fields": {
+    "source": "met",
+    "source_id": "437520",
+    "title": "Sunset near Arbonne",
+    "artist": 826,
+    "year": "ca. 1860–65",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Landscapes",
+      "Evening"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dusky landscape is rendered in deep browns and muted golds, with dark trees framing a glowing, cloud-filled sunset. The low horizon and still, shadowed foreground create a quiet, slightly wistful atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437520.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT229696.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1800,
+  "fields": {
+    "source": "met",
+    "source_id": "437526",
+    "title": "A Forest at Dawn with a Deer Hunt",
+    "artist": 808,
+    "year": "ca. 1635",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Hunting",
+      "Deer",
+      "Forests",
+      "Dawn"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense forest is rendered in muted browns and deep greens, with faint dawn light filtering through the trees and opening onto a dim path. The shadowy composition feels quiet and slightly mysterious, with small figures and animals barely visible among the trunks.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437526.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-25739-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1801,
+  "fields": {
+    "source": "met",
+    "source_id": "437588",
+    "title": "Drawing the Eel",
+    "artist": 1045,
+    "year": "early 1650s",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Villages",
+      "Men",
+      "Women",
+      "Horses",
+      "Winter"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad, pale sky of soft blue and muted gold hangs over a crowded riverside scene, with bare trees, a small boat, and a cluster of buildings. The subdued colors and busy gathering create a calm, slightly lively atmosphere.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437588.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP147902.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1802,
+  "fields": {
+    "source": "met",
+    "source_id": "437812",
+    "title": "A Dance in the Country",
+    "artist": 947,
+    "year": "ca. 1755",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Costumes",
+      "Men",
+      "Women",
+      "Dancing",
+      "Actors"
+    ],
+    "is_highlight": false,
+    "mood_description": "A lively group gathers beneath a broad tree, where a man in red dances with a woman in a golden dress amid richly colored costumes, a small dog, and seated onlookers. Soft daylight and loose, energetic gestures create a festive, warm atmosphere.",
+    "valence": 5,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437812.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT8976.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1803,
+  "fields": {
+    "source": "met",
+    "source_id": "437837",
+    "title": "The Sofa",
+    "artist": 816,
+    "year": "ca. 1894–96",
+    "classification": "Paintings",
+    "medium": "Oil on cardboard",
+    "technique": "oil",
+    "tags": [
+      "Couples",
+      "Women",
+      "Prostitutes"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted ochres, pinks, and pale blues fill the scene, with soft, even light and loose, textured brushwork. Two women recline closely on a sofa in a relaxed, intimate pose, creating a quiet and contemplative mood.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437837.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT1924.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1804,
+  "fields": {
+    "source": "met",
+    "source_id": "438616",
+    "title": "Retreat from the Storm",
+    "artist": 793,
+    "year": "ca. 1846",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Girls",
+      "Women",
+      "Storms"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dark, turbulent sky hangs over a small group hurrying across a shadowy landscape, their muted browns and blacks set off by patches of blue and pale skin. The low light and bent, forward-leaning figures create a tense, uneasy mood.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/438616.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT1986.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1805,
+  "fields": {
+    "source": "met",
+    "source_id": "438954",
+    "title": "Mother and Child by the Sea",
+    "artist": 1046,
+    "year": "1830",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Children",
+      "Women",
+      "Beaches",
+      "Night",
+      "Clouds",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dim band of pale light glimmers across the sea beneath heavy, dark clouds, while a mother and child appear as small silhouettes on the rough shore. The muted browns and grays and wide, shadowy composition create a lonely, uneasy atmosphere.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/438954.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-34304-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1806,
+  "fields": {
+    "source": "met",
+    "source_id": "439333",
+    "title": "Wanderer in the Storm",
+    "artist": 1047,
+    "year": "1835",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Men",
+      "Trees",
+      "Storms"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small dark-clad figure walks along a muddy path beside a low stone wall, beneath a sprawling bare tree. Heavy gray clouds and muted brown tones create a somber, windswept atmosphere, while the landscape feels open and quiet.",
+    "valence": 2,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/439333.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-34308-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1807,
+  "fields": {
+    "source": "met",
+    "source_id": "457743",
+    "title": "The Goddess Bhairavi Devi with Shiva",
+    "artist": 1048,
+    "year": "ca. 1630–35",
+    "classification": "Codices",
+    "medium": "Opaque watercolor and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Skulls",
+      "Fire",
+      "Goddess",
+      "Shiva"
+    ],
+    "is_highlight": false,
+    "mood_description": "A red, many-armed figure sits at the center of a sandy landscape, surrounded by scattered bones, skulls, and rising columns of smoke. Muted earth tones and a pale blue sky frame the vivid central figure, creating a solemn, uncanny atmosphere.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/457743.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/is/original/DP257990.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1808,
+  "fields": {
+    "source": "met",
+    "source_id": "10158",
+    "title": "Sunrise on the Matterhorn",
+    "artist": 957,
+    "year": "after 1875",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Mountains",
+      "Landscapes",
+      "Dawn"
+    ],
+    "is_highlight": false,
+    "mood_description": "Warm pink and orange sunrise light illuminates the mountain peak above layers of soft purple mist, while dark evergreen trees frame the left foreground. The still, spacious landscape feels serene and quietly awe-inspiring.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/10158.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT218107.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1809,
+  "fields": {
+    "source": "met",
+    "source_id": "10805",
+    "title": "Red School House (Country Scene)",
+    "artist": 1049,
+    "year": "1858",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Schools",
+      "Winter",
+      "Snow",
+      "Wagons"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small red schoolhouse sits in a snowy clearing, framed by bare trees, with distant mountains beneath a pale, clouded sky. Soft winter light and muted colors create a quiet, gently pastoral atmosphere, while a few people and horses add subtle activity.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/10805.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP277399.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1810,
+  "fields": {
+    "source": "met",
+    "source_id": "11112",
+    "title": "Camp Fire",
+    "artist": 966,
+    "year": "1880",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Tents",
+      "Men",
+      "Fire",
+      "Camps"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small campfire casts warm orange light across the dark woodland, revealing a tent, scattered branches, and a seated figure. The low, shadowy composition feels quiet and secluded, with a gentle sense of warmth amid the surrounding darkness.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/11112.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT2829.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1811,
+  "fields": {
+    "source": "met",
+    "source_id": "11904",
+    "title": "New Jersey Beach",
+    "artist": 1050,
+    "year": "1901",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Beaches",
+      "Seascapes",
+      "Waves"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale gray sky stretches above muted green-gray waves and a quiet shoreline, with soft light spreading evenly across the scene. The low horizon and broad bands of water and sand create a calm, spacious composition.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/11904.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/ap32.73.1.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1812,
+  "fields": {
+    "source": "met",
+    "source_id": "13452",
+    "title": "An Incident of Whaling",
+    "artist": 1051,
+    "year": "1880s",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Ice",
+      "Snow",
+      "Boats",
+      "Ships"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dark sailing ship and small boats sit among broken ice beneath towering pale cliffs, with tiny figures visible near the shore. Muted gold and brown light warms the broad, quiet scene, while the scattered ice gives it a subdued, slightly tense atmosphere.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/13452.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT6474.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1813,
+  "fields": {
+    "source": "met",
+    "source_id": "49132",
+    "title": "Wintry mountains",
+    "artist": 1052,
+    "year": "ca. 1679–89",
+    "classification": "Paintings",
+    "medium": "Hanging scroll; ink on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Mountains",
+      "Landscapes",
+      "Winter"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft gray ink washes layer distant mountains and mist behind a dense arrangement of bare trees, rocky slopes, and small buildings. The vertical composition feels quiet and contemplative, with gentle contrasts between dark branches and pale open space.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/49132.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-36008-002.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1814,
+  "fields": {
+    "source": "met",
+    "source_id": "65625",
+    "title": "Landscape",
+    "artist": 1053,
+    "year": "datable to 1645–55",
+    "classification": "Paintings",
+    "medium": "Double album leaf from a collective album of twelve paintings and facing pages of calligraphy; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Mountains",
+      "Landscapes",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted gray-brown washes and delicate ink lines depict a rocky hill, sparse trees, small buildings, and distant water beneath a pale sky. The balanced, still composition feels quiet and peaceful.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/65625.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP332056.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1815,
+  "fields": {
+    "source": "met",
+    "source_id": "286079",
+    "title": "Crater of Volcano, Quetzaltenango-Guatemala",
+    "artist": 1054,
+    "year": "1875",
+    "classification": "Photographs",
+    "medium": "Albumen silver print from glass negative",
+    "technique": "photo",
+    "tags": [
+      "Volcanoes",
+      "Landscapes"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dark sepia-toned crater is filled with jagged rocks, while pale vapor rises through the center. The dim light and enclosing rock walls create a quiet, slightly foreboding atmosphere.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/286079.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ph/original/DP279293.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1816,
+  "fields": {
+    "source": "met",
+    "source_id": "336043",
+    "title": "A Moroccan Couple on Their Terrace",
+    "artist": 825,
+    "year": "1832",
+    "classification": "Drawings",
+    "medium": "Watercolor over traces of graphite",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Roofs",
+      "Couples",
+      "Men",
+      "Women",
+      "Plants"
+    ],
+    "is_highlight": false,
+    "mood_description": "Two seated figures rest on patterned cushions across the foreground, framed by pale terrace walls, a shaded doorway, and greenery. Soft warm light and muted cream, blue, and red tones create a quiet, intimate atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/336043.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP805840.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1817,
+  "fields": {
+    "source": "met",
+    "source_id": "435725",
+    "title": "Christ's Descent into Hell",
+    "artist": 1055,
+    "year": "",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Owls",
+      "Fire",
+      "Christ",
+      "Hell"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dark, smoky landscape is lit by scattered orange flames, with broken structures and small figures spread across the scene. The murky colors and barren setting create an ominous, unsettling atmosphere.",
+    "valence": 1,
+    "arousal": 3,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/435725.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-1207-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1818,
+  "fields": {
+    "source": "met",
+    "source_id": "435907",
+    "title": "Sunrise",
+    "artist": 763,
+    "year": "possibly 1646–47",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Human Figures",
+      "Cows",
+      "Landscapes",
+      "Dawn"
+    ],
+    "is_highlight": false,
+    "mood_description": "A soft golden glow spreads across the distant horizon beneath a pale blue sky, while dark trees frame the landscape. Small figures and animals gather near the water in the shadowed foreground, creating a quiet, spacious, and peaceful mood.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/435907.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-013.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1819,
+  "fields": {
+    "source": "met",
+    "source_id": "436089",
+    "title": "The Hamlet of Optevoz",
+    "artist": 1056,
+    "year": "ca. 1852",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Towns",
+      "Cows",
+      "Evening"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small cluster of pale stone houses and dark trees sits beside still water, beneath a muted gray-blue sky. Soft, subdued light and broad areas of shadow give the quiet rural scene a calm, slightly somber mood.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436089.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT332111.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1821,
+  "fields": {
+    "source": "met",
+    "source_id": "436808",
+    "title": "Edward Smith Stanley (1752–1834), Twelfth Earl of Derby, Elizabeth, Countess of Derby (Lady Elizabeth Hamilton, 1753–1797), and Their Son (Edward Smith Stanley, 1775–1851)",
+    "artist": 867,
+    "year": "ca. 1776",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Infants",
+      "Couples",
+      "Men",
+      "Portraits",
+      "Women",
+      "Dogs"
+    ],
+    "is_highlight": false,
+    "mood_description": "A seated woman in a blue gown and a man in vivid red frame a small child in pale cloth, with two dogs at their feet. Soft light falls across the figures against a dim, curved interior, creating a composed and intimate atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436808.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP169403.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1822,
+  "fields": {
+    "source": "met",
+    "source_id": "436833",
+    "title": "Red Sunset",
+    "artist": 1058,
+    "year": "1905–8",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Rivers",
+      "Sun",
+      "Landscapes",
+      "Evening"
+    ],
+    "is_highlight": false,
+    "mood_description": "A deep orange-red sky fills the scene, with a massive dark cloud centered above a narrow strip of water. The low sun glows beneath the cloud, while the foreground remains nearly black, creating a solemn, still atmosphere.",
+    "valence": 2,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436833.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT2557.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1823,
+  "fields": {
+    "source": "met",
+    "source_id": "437190",
+    "title": "The Farrier",
+    "artist": 1043,
+    "year": "early or mid-1650s",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Fire",
+      "Landscapes",
+      "Night",
+      "Blacksmiths"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dim, cloudy sky hangs over a dark landscape, with a small warm glow near the buildings and smoke rising beside the trees. The subdued light and broad, shadowy composition create a quiet, somber mood.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437190.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-21084-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1824,
+  "fields": {
+    "source": "met",
+    "source_id": "437310",
+    "title": "The Boulevard Montmartre on a Winter Morning",
+    "artist": 798,
+    "year": "1897",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Buildings",
+      "Cities",
+      "Roads",
+      "Streets",
+      "Winter",
+      "Carriages",
+      "Paris"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad boulevard recedes between tall gray buildings and bare trees, with small figures and carriages scattered along the street. Soft, muted winter light and subdued colors create a calm, slightly chilly atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437310.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-21959-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1825,
+  "fields": {
+    "source": "met",
+    "source_id": "437476",
+    "title": "The Dance",
+    "artist": 1059,
+    "year": "1777–79",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Men",
+      "Women",
+      "Dancing",
+      "Waterfalls"
+    ],
+    "is_highlight": false,
+    "mood_description": "A narrow waterfall runs between tall rocky cliffs, beneath a broad canopy of trees and a cloudy blue sky. Small figures gather and dance along the water’s edge, lending the quiet, expansive landscape a gentle sense of liveliness.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437476.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP264494.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1826,
+  "fields": {
+    "source": "met",
+    "source_id": "438127",
+    "title": "The Declaration of Love",
+    "artist": 1060,
+    "year": "ca. 1724",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Interiors",
+      "Couples",
+      "Men",
+      "Women",
+      "Dogs"
+    ],
+    "is_highlight": false,
+    "mood_description": "Warm rose, gold, and muted blue tones fill an ornate interior, with soft light falling across the seated figures and their richly patterned clothing. The man leans toward the woman as she sits poised on a pink sofa, creating an intimate, composed, and gently romantic atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/438127.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-19651-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1827,
+  "fields": {
+    "source": "met",
+    "source_id": "438158",
+    "title": "Springtime",
+    "artist": 1061,
+    "year": "1873",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women",
+      "Forests"
+    ],
+    "is_highlight": false,
+    "mood_description": "A softly lit couple embraces on a swing amid deep green foliage, with pale flowing fabric and warm reddish-brown clothing standing out against the shadowy garden. Their close, intertwined pose and the gentle diagonal lines of the ropes create a tender, dreamy atmosphere.",
+    "valence": 5,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/438158.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-33707-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1828,
+  "fields": {
+    "source": "met",
+    "source_id": "438159",
+    "title": "An Eruption of Vesuvius",
+    "artist": 1046,
+    "year": "1824",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Donkeys",
+      "Fire",
+      "Mountains",
+      "Volcanoes"
+    ],
+    "is_highlight": false,
+    "mood_description": "A massive plume of dark brown and gray smoke rises above glowing red-orange lava, contrasting with the pale blue and yellow sky at right. Small figures stand in the rocky foreground, giving the scene a tense, overwhelmed feeling.",
+    "valence": 2,
+    "arousal": 5,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/438159.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP155336.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1829,
+  "fields": {
+    "source": "met",
+    "source_id": "438952",
+    "title": "View from the Citadel Ramparts in Copenhagen by Moonlight",
+    "artist": 1062,
+    "year": "1839",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Soldiers",
+      "Men",
+      "Night",
+      "Ships"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted blue-gray moonlit sky and silvery water surround a dark rampart, with a tall red-brown tower and silhouetted figures by the railing. The still composition feels quiet and slightly lonely, softened by the faint glow on the harbor.",
+    "valence": 2,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/438952.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-34305-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1830,
+  "fields": {
+    "source": "met",
+    "source_id": "441379",
+    "title": "The North Cape by Moonlight",
+    "artist": 1063,
+    "year": "1848",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Seascapes",
+      "Night",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale moon glows through heavy clouds above dark cliffs, while narrow bands of light shimmer across the water. A small boat and tiny figures sit against the vast, shadowy landscape, creating a still, lonely, and slightly ominous mood.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/441379.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-1740-001_cropped.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1831,
+  "fields": {
+    "source": "met",
+    "source_id": "446602",
+    "title": "\"Marriage of Khusrau and Shirin\", Folio 104 from a Khamsa (Quintet) of Nizami of Ganja",
+    "artist": 995,
+    "year": "dated 931 AH/1524–25 CE",
+    "classification": "Codices",
+    "medium": "Ink, opaque watercolor, and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small, finely framed scene of colorful figures gathered around a seated couple, set within a richly patterned architectural interior. Gold surrounds the miniature, while intricate tile-like details and balanced arrangements create a calm, ceremonial atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/446602.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/is/original/DP164641.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1832,
+  "fields": {
+    "source": "met",
+    "source_id": "450576",
+    "title": "\"The Fire Ordeal of Siyavush\", Folio from a Shahnama (Book of Kings) of Firdausi",
+    "artist": 1004,
+    "year": "dated 887 AH/1482 CE",
+    "classification": "Codices",
+    "medium": "Ink, watercolor, and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Men",
+      "Women",
+      "Horses",
+      "Fire"
+    ],
+    "is_highlight": false,
+    "mood_description": "A compact miniature scene sits within a broad field of handwritten text, with small figures watching from a window above a cluster of dark horses and riders surrounded by gold, orange, and blue flames. The warm, busy colors and curling fire create a tense, dramatic mood against the pale page.",
+    "valence": 3,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/450576.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/is/original/DP164658.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1833,
+  "fields": {
+    "source": "met",
+    "source_id": "452157",
+    "title": "\"The Night Battle of Kai Khusrau and Afrasiyab\", Folio367v  from the Shahnama (Book of Kings) of Shah Tahmasp",
+    "artist": 1004,
+    "year": "ca. 1525–30",
+    "classification": "Codices",
+    "medium": "Opaque watercolor, ink, silver, and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Poetry",
+      "Battles",
+      "Horses",
+      "Night"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense cluster of riders and horses fills a small central panel, rendered in vivid blues, reds, and greens beneath columns of script, with a broad field of shimmering gold around it. The crowded, diagonal forms create a tense, energetic atmosphere.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/452157.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/is/original/DP107163.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1834,
+  "fields": {
+    "source": "met",
+    "source_id": "752047",
+    "title": "A Reconnaissance",
+    "artist": 1064,
+    "year": "1902",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Soldiers",
+      "Men",
+      "Horses",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted teal sky and pale snow create a cool, subdued palette, with dark evergreens lining the distant ridge. Two mounted figures pause on the open slope, their compact grouping set against the broad, quiet expanse of snow, giving the scene a calm but watchful mood.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/752047.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP-19024-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1835,
+  "fields": {
+    "source": "met",
+    "source_id": "788905",
+    "title": "Schloss Milkel in Moonlight",
+    "artist": 1065,
+    "year": "ca. 1833–35",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Houses",
+      "Gardens",
+      "Night"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dark, overgrown garden frames a large building beneath a cloudy blue-gray night sky, with a small patch of moonlight breaking through. One warm-lit window stands out against the deep shadows, creating a quiet, solitary atmosphere.",
+    "valence": 2,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/788905.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-16387-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1836,
+  "fields": {
+    "source": "met",
+    "source_id": "12131",
+    "title": "Mannequin in the Snow",
+    "artist": 970,
+    "year": "ca. 1891–93",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Human Figures",
+      "Houses",
+      "Winter",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small figure in a vivid red garment stands alone in a broad snowy yard, surrounded by muted gray-white buildings and bare trees. Loose brushwork and soft, overcast light give the quiet scene a still, slightly forlorn atmosphere.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/12131.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP161223.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1837,
+  "fields": {
+    "source": "met",
+    "source_id": "37107",
+    "title": "Cranes on Branch of Snow-covered Pine",
+    "artist": 891,
+    "year": "late 1820s",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Cranes",
+      "Trees",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted beige, gray, and soft rust tones surround two cranes among dark pine branches dusted with snow. The tall birds and sweeping branches create a quiet, balanced composition with a serene, wintry mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/37107.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP146847.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1838,
+  "fields": {
+    "source": "met",
+    "source_id": "44981",
+    "title": "Snow on the Sumida River (Sumida), from the series, Snow, Moon, and Flowers (Setsugekka)",
+    "artist": 891,
+    "year": "ca. 1833",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Rivers",
+      "Landscapes",
+      "Snow",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft blues and pale creams shape a broad river framed by snow-covered trees and small buildings, with a boat crossing the foreground. The balanced composition and clear, cool light create a quiet, serene mood.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/44981.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP141240.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1839,
+  "fields": {
+    "source": "met",
+    "source_id": "55145",
+    "title": "Three Boys Making a Snowman",
+    "artist": 884,
+    "year": "ca. 1767–68",
+    "classification": "Prints",
+    "medium": "Woodblock print (nishiki-e); ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Children",
+      "Men",
+      "Trees",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted beige and gray tones are accented by the boys’ red and patterned robes and the soft pink blossoms overhead. Three boys gather around a large snow mound in a quiet, balanced composition, giving the scene a playful yet calm feeling.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/55145.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP114932.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1840,
+  "fields": {
+    "source": "met",
+    "source_id": "263170",
+    "title": "Mer de Glace from Montanvert",
+    "artist": 937,
+    "year": "1852",
+    "classification": "Photographs",
+    "medium": "Photogravure",
+    "technique": "photo",
+    "tags": [
+      "Mountains",
+      "Landscapes",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small monochrome mountain scene sits centered on a broad, warm-toned sheet of paper, with dark slopes framing a bright, rugged glacier. The composition feels quiet and spacious, with a cool, serene atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/263170.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ph/original/DP339360.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1841,
+  "fields": {
+    "source": "met",
+    "source_id": "355997",
+    "title": "The assemby in Versailles: In January –Wretched winter!... In June –Scoundrel of a summer!...",
+    "artist": 767,
+    "year": "June 22, 1872",
+    "classification": "Prints",
+    "medium": "Lithograph on newsprint; second state of two (Delteil)",
+    "technique": "print",
+    "tags": [
+      "Hats",
+      "Men",
+      "Summer",
+      "Winter",
+      "Chairs"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome print shows two formally dressed men: one bundled in a heavy coat and scarf, the other reclining in a chair with his coat open. Fine, sparse lines and a balanced composition create a dry, mildly comic atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/355997.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP877979.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1842,
+  "fields": {
+    "source": "met",
+    "source_id": "358053",
+    "title": "Roulier Montant un Cote",
+    "artist": 846,
+    "year": "1823",
+    "classification": "Prints",
+    "medium": "Lithograph on chine collé; third state of five",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Horses",
+      "Snow",
+      "Carriages"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted gray-brown scene shows a horse-drawn cart climbing a snowy slope, with another wagon and bare trees in the distance. Soft, diffuse light and the slanting road create a quiet, restrained atmosphere, while the horses and carts suggest steady movement.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/358053.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP874614.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1843,
+  "fields": {
+    "source": "met",
+    "source_id": "371434",
+    "title": "Winter",
+    "artist": 799,
+    "year": "n.d.",
+    "classification": "Prints",
+    "medium": "Engraving",
+    "technique": "print",
+    "tags": [
+      "Infants",
+      "Women",
+      "Horses",
+      "Snakes",
+      "Winter",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome engraving shows a dark river winding between rugged cliffs, with bare trees, heavy clouds, and pale light breaking over distant hills. Small figures struggle in the water and a boat, creating a somber, tense atmosphere.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/371434.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP144805.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1844,
+  "fields": {
+    "source": "met",
+    "source_id": "382962",
+    "title": "The Source of the Arvaron in the Valley of Chamouni, Savoy, part XII, plate 60 from \"Liber Studiorum\"",
+    "artist": 817,
+    "year": "January 1, 1816",
+    "classification": "Prints",
+    "medium": "Etching and mezzotint; first state of three",
+    "technique": "print",
+    "tags": [
+      "Mountains",
+      "Trees",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Sepia and cream tones render jagged mountains, dark evergreens, and a winding stream in layered bands of shadow and light. The dramatic landscape feels quiet and solitary, with a broad, still composition beneath a clouded sky.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/382962.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP821596.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1845,
+  "fields": {
+    "source": "met",
+    "source_id": "436011",
+    "title": "The Deer",
+    "artist": 765,
+    "year": "ca. 1865",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Deer",
+      "Landscapes",
+      "Winter",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Dark browns and muted greens surround pale patches of snow, with a small deer nestled beneath dense, shadowed trees. The low, layered composition feels still, quiet, and somewhat somber.",
+    "valence": 2,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436011.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-46543-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1846,
+  "fields": {
+    "source": "met",
+    "source_id": "437312",
+    "title": "The Garden of the Tuileries on a Winter Afternoon",
+    "artist": 798,
+    "year": "1899",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Cities",
+      "Gardens",
+      "Winter",
+      "Paris"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale, clouded sky hangs over muted green lawns, bare trees, and winding paths dotted with tiny figures. The broad, quiet view feels subdued and still, with soft light and gentle colors.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437312.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-037.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1847,
+  "fields": {
+    "source": "met",
+    "source_id": "648072",
+    "title": "Faisant son apprentissage au tourniquet de la bourse..., from Croquis Parisiens, published in Le Charivari, February 6, 1857",
+    "artist": 767,
+    "year": "February 6, 1857",
+    "classification": "Prints",
+    "medium": "Lithograph; second state of two (Delteil)",
+    "technique": "print",
+    "tags": [
+      "Gates",
+      "Men",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome scene shows a large, dark figure in a hat beside a turnstile and railings, with a smaller figure in the distance. Fine, scratchy lines and strong shadows create a quiet, slightly wry urban atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/648072.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP876634.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1848,
+  "fields": {
+    "source": "met",
+    "source_id": "362468",
+    "title": "The Sleeping Shepherd; Early Morning",
+    "artist": 877,
+    "year": "1857",
+    "classification": "Prints",
+    "medium": "Etching on chine collé; third state of four",
+    "technique": "print",
+    "tags": [
+      "Sleeping",
+      "Morning",
+      "Shepherds"
+    ],
+    "is_highlight": false,
+    "mood_description": "Fine black-and-white lines frame a sleeping shepherd beneath a leafy shelter, with sheep grazing on a softly lit hillside beyond. The quiet early-morning scene feels calm and restful, with delicate light contrasting against the dark foliage.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/362468.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP843408.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1849,
+  "fields": {
+    "source": "met",
+    "source_id": "362472",
+    "title": "The Early Ploughman, or The Morning Spread Upon the Mountains",
+    "artist": 877,
+    "year": "begun before 1861",
+    "classification": "Prints",
+    "medium": "Etching; fifth state of nine",
+    "technique": "print",
+    "tags": [
+      "Animals",
+      "Men",
+      "Mountains",
+      "Morning",
+      "Working"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted, monochrome landscape shows a ploughman and oxen in the foreground, framed by dark trees and tall, narrow forms on the right. Pale light opens across the distant mountains beneath a textured sky, creating a quiet, contemplative mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/362472.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP843421.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1850,
+  "fields": {
+    "source": "met",
+    "source_id": "371550",
+    "title": "Morning, from \"Four Times of the Day\"",
+    "artist": 793,
+    "year": "1860",
+    "classification": "Prints",
+    "medium": "Wood engraving on chine collé",
+    "technique": "print",
+    "tags": [
+      "Animals",
+      "Men",
+      "Women",
+      "Morning"
+    ],
+    "is_highlight": false,
+    "mood_description": "Fine black lines define a pale, open landscape beneath a softly clouded sky. A woman rides a loaded donkey while a man walks beside it, creating a quiet, steady scene with a subdued, earthy mood.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/371550.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP827595.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1851,
+  "fields": {
+    "source": "met",
+    "source_id": "372528",
+    "title": "Early Morning, Battersea (Battersea Dawn) (Cadogan Pier)",
+    "artist": 856,
+    "year": "probably 1863",
+    "classification": "Prints",
+    "medium": "Etching and drypoint, printed in black ink on cream laid Japan; second state of two (Glasgow)",
+    "technique": "print",
+    "tags": [
+      "Dawn",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted sepia-gray palette and soft, diffuse light settle over a broad river, with boats, piers, and distant buildings sketched in delicate lines. The open sky and still water create a quiet, slightly hazy atmosphere.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/372528.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP813378.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1852,
+  "fields": {
+    "source": "met",
+    "source_id": "383010",
+    "title": "Inverary Pier, Loch Fyne, Morning (Liber Studiorum, part VII, plate 35)",
+    "artist": 817,
+    "year": "June 1, 1811",
+    "classification": "Prints",
+    "medium": "Etching, aquatint and mezzotint; fourth state of six (Finberg)",
+    "technique": "print",
+    "tags": [
+      "Mountains",
+      "Morning",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted sepia palette softens the pale morning sky, distant mountains, and calm water. The shoreline and small boats frame the view, creating a quiet, spacious composition with a peaceful and contemplative mood.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/383010.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP821469.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1853,
+  "fields": {
+    "source": "met",
+    "source_id": "681348",
+    "title": "Spring",
+    "artist": 875,
+    "year": "1829",
+    "classification": "Prints",
+    "medium": "Mezzotint on chine collé; progress proof",
+    "technique": "print",
+    "tags": [
+      "Windmills",
+      "Horses",
+      "Landscapes",
+      "Spring",
+      "Farmers"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad, dark landscape stretches beneath a dramatic sky of layered clouds, with a tree at the left and a windmill on the right. A tiny figure stands near the water in the middle distance, while the monochrome tones and open composition create a quiet, contemplative mood.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/681348.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP874909.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1854,
+  "fields": {
+    "source": "met",
+    "source_id": "53231",
+    "title": "Seven Sages of the Bamboo Grove",
+    "artist": 907,
+    "year": "1550s",
+    "classification": "Paintings",
+    "medium": "Hanging scroll; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Men",
+      "Women",
+      "Dancing",
+      "Flutes",
+      "Bamboo"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted brown and gray tones form a quiet scene beneath tall, finely brushed bamboo, with small figures gathered and moving among the trees. The spacious composition feels calm and contemplative, with soft, even light.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/53231.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP361155.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1855,
+  "fields": {
+    "source": "met",
+    "source_id": "74903",
+    "title": "Leaves from an Ashtasahasrika Prajnaparamita Sutra",
+    "artist": 906,
+    "year": "early 12th century",
+    "classification": "Paintings",
+    "medium": "Opaque watercolor, black carbon-based ink, and mineral- and vegetable-based pigments on palm leaf",
+    "technique": "east_asian",
+    "tags": [
+      "Dancing",
+      "Buddhism",
+      "Deities"
+    ],
+    "is_highlight": false,
+    "mood_description": "A vivid red figure adorned with jewelry sits within a richly patterned gold-and-green frame, with bold black script running along both sides. The compact, symmetrical composition feels ornate and still, with warm colors and dense detail creating a ceremonial atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/74903.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/36bR2_61E.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1856,
+  "fields": {
+    "source": "met",
+    "source_id": "268375",
+    "title": "Couple Seated, Woman Reading",
+    "artist": 930,
+    "year": "1843–47",
+    "classification": "Photographs",
+    "medium": "Salted paper print from paper negative",
+    "technique": "photo",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women",
+      "Reading"
+    ],
+    "is_highlight": false,
+    "mood_description": "A softly faded sepia image shows a woman in a light dress reading an open book beside a seated man in darker clothing. Their figures form a quiet, balanced composition, with gentle light on the woman and a calm, intimate atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/268375.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ph/original/DP140542.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1857,
+  "fields": {
+    "source": "met",
+    "source_id": "269583",
+    "title": "The Parting of Lancelot and Guinevere",
+    "artist": 926,
+    "year": "1874",
+    "classification": "Photographs",
+    "medium": "Albumen silver print from glass negative",
+    "technique": "photo",
+    "tags": [
+      "Sadness",
+      "Couples",
+      "Men",
+      "Women"
+    ],
+    "is_highlight": false,
+    "mood_description": "Sepia tones and soft, diffused light envelop two figures in close embrace, their faces gently pressed together. The tight composition and blurred background create a quiet, intimate mood tinged with sadness.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/269583.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ph/original/DP158297.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1858,
+  "fields": {
+    "source": "met",
+    "source_id": "333988",
+    "title": "La Troupe de Mademoiselle Eglantine",
+    "artist": 816,
+    "year": "1895",
+    "classification": "Prints",
+    "medium": "Lithograph printed in three colors on machine wove paper",
+    "technique": "print",
+    "tags": [
+      "Women",
+      "Dancing"
+    ],
+    "is_highlight": false,
+    "mood_description": "A warm ochre and cream background is accented by bold black silhouettes, flowing skirts, and red lettering. The dancers sweep diagonally across the poster, creating a playful, lively sense of movement.",
+    "valence": 5,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/333988.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/15.2r1_80X.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1859,
+  "fields": {
+    "source": "met",
+    "source_id": "334008",
+    "title": "Lovers Sitting on a Rock; folio 24 (verso) from the Madrid Album \"B\"",
+    "artist": 777,
+    "year": "1796–97",
+    "classification": "Drawings",
+    "medium": "Brush and point of brush, carbon black washes",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Men",
+      "Lovers",
+      "Women"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft gray and sepia washes gather around two seated figures, with broad pale space above and a low rocky form beneath them. The close, leaning poses and flowing brushwork create an intimate, quiet mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/334008.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DT236855.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1860,
+  "fields": {
+    "source": "met",
+    "source_id": "334009",
+    "title": "A young woman dancing, her arms raised, a bull in the background; folio 23 (recto) from the Madrid Album \"B\"",
+    "artist": 777,
+    "year": "1796–97",
+    "classification": "Drawings",
+    "medium": "Brush and point of brush, carbon black washes",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Women",
+      "Dancing",
+      "Bulls"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale monochrome drawing shows a woman in a long dress dancing with both arms raised, while a bull stands behind her on a low stone platform. The loose brushwork and open, lightly sketched setting create a lively yet restrained atmosphere.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/334009.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DT236258.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1861,
+  "fields": {
+    "source": "met",
+    "source_id": "334644",
+    "title": "The Satyrs' Dance",
+    "artist": 774,
+    "year": "1763",
+    "classification": "Prints",
+    "medium": "Etching",
+    "technique": "print",
+    "tags": [
+      "Dancing",
+      "Nymphs",
+      "Satyrs"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small monochrome etching shows two lightly rendered figures dancing in an open patch, surrounded by dense foliage and textured ground. Fine, busy lines contrast with the pale paper, giving the scene a playful, lively feel.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/334644.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP820829.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1862,
+  "fields": {
+    "source": "met",
+    "source_id": "334705",
+    "title": "A seated couple, embracing",
+    "artist": 755,
+    "year": "ca. 1865",
+    "classification": "Drawings",
+    "medium": "White chalk with graphite",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women"
+    ],
+    "is_highlight": false,
+    "mood_description": "White chalk and graphite lines softly emerge from a warm brown ground, forming a seated couple in a close embrace. The loose, flowing contours and gentle contrast create a quiet, tender atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/334705.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP800825.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1863,
+  "fields": {
+    "source": "met",
+    "source_id": "334904",
+    "title": "The Lovers",
+    "artist": 784,
+    "year": "1913",
+    "classification": "Drawings",
+    "medium": "Graphite",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Men",
+      "Lovers",
+      "Women"
+    ],
+    "is_highlight": false,
+    "mood_description": "Faint graphite lines trace two reclining figures intertwined across a pale, spacious page, with much of the composition left open. The soft, delicate drawing feels quiet and intimate.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": true,
+    "image": "artworks/met/334904.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP819706.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1864,
+  "fields": {
+    "source": "met",
+    "source_id": "335539",
+    "title": "Spring, Drawing for Engraving of the Same Subject",
+    "artist": 866,
+    "year": "ca. 1594",
+    "classification": "Drawings",
+    "medium": "Pen and brown ink, brush and red-brown wash, with traces of oxidized white lights",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women",
+      "Lutes"
+    ],
+    "is_highlight": false,
+    "mood_description": "Sepia and reddish-brown lines and washes shape a seated couple beneath leafy trees, with a quiet garden and distant buildings behind them. The figures and their instrument form a close central grouping, giving the scene a gentle, composed atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/335539.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP801381.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1865,
+  "fields": {
+    "source": "met",
+    "source_id": "336300",
+    "title": "Mucius Scaevola Burning His Hand",
+    "artist": 840,
+    "year": "",
+    "classification": "Prints",
+    "medium": "Engraving",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Fire"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muscular figure stands beside an ornate brazier, holding one hand over the flames. Dense black engraving lines and sweeping curves fill the composition, creating a stark, tense atmosphere.",
+    "valence": 1,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/336300.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP833092.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1866,
+  "fields": {
+    "source": "met",
+    "source_id": "337332",
+    "title": "Watch Your Rear!!!!, from \"Le Miroir\"",
+    "artist": 825,
+    "year": "1822",
+    "classification": "Prints",
+    "medium": "Lithograph; only state",
+    "technique": "print",
+    "tags": [
+      "Swords",
+      "Anger",
+      "Men",
+      "Caricature"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome scene shows a crouching, armed figure in a feathered hat against a rugged, windswept landscape. Fine etched lines and open pale areas create a tense, dramatic mood, while the figure’s bent posture suggests alert movement.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/337332.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP808560.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1867,
+  "fields": {
+    "source": "met",
+    "source_id": "337532",
+    "title": "Marine",
+    "artist": 790,
+    "year": "1865–66",
+    "classification": "Prints",
+    "medium": "Etching, aquatint, roulette and bitten tone in brown ink, only state",
+    "technique": "print",
+    "tags": [
+      "Waves",
+      "Ships"
+    ],
+    "is_highlight": false,
+    "mood_description": "Brown ink lines fill the scene with choppy water, several boats, and a broad, cloudy sky. The busy waves and overlapping vessels create a subdued, slightly restless maritime mood.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/337532.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP815233.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1868,
+  "fields": {
+    "source": "met",
+    "source_id": "338707",
+    "title": "Armed Three-master with Daedalus and Icarus in the Sky from The Sailing Vessels",
+    "artist": 753,
+    "year": "1561–65",
+    "classification": "Prints",
+    "medium": "Engraving; first state of three",
+    "technique": "print",
+    "tags": [
+      "Waves",
+      "Ships"
+    ],
+    "is_highlight": false,
+    "mood_description": "A large, intricately detailed sailing ship dominates the foreground, its dark sails and rigging set against pale, choppy water and a rugged coastline. Small winged figures cross the bright sky, while fine engraved lines give the scene a lively yet composed atmosphere.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/338707.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP818239.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1869,
+  "fields": {
+    "source": "met",
+    "source_id": "338942",
+    "title": "The Fire at San Marcuola (recto); Roman Ruins (verso)",
+    "artist": 952,
+    "year": "1712–93",
+    "classification": "Drawings",
+    "medium": "Pen and brown ink, brush and brown wash, over black chalk (recto); framing lines in pen and brown ink\r\nPen and brown ink, brush and brown wash, over black chalk; framing lines in pen and brown ink at the left, top and bottom border in graphite at the right border (verso)",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Buildings",
+      "Ruins",
+      "Fire",
+      "Crowd"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted brown and gray washes soften a broad, smoky sky above a dense line of buildings. A crowd gathers and moves across the foreground beneath the haze, giving the scene a tense, unsettled atmosphere.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/338942.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP801399.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1870,
+  "fields": {
+    "source": "met",
+    "source_id": "351124",
+    "title": "The Expulsion of the Jesuits",
+    "artist": 861,
+    "year": "1761",
+    "classification": "Prints",
+    "medium": "Etching, first state",
+    "technique": "print",
+    "tags": [
+      "Animals",
+      "Books",
+      "Men",
+      "Fire"
+    ],
+    "is_highlight": false,
+    "mood_description": "A finely hatched monochrome engraving frames two oval scenes of small figures moving through architectural interiors, with ornamental details and a reclining figure below. The muted tones and formal arrangement create a restrained, slightly uneasy atmosphere.",
+    "valence": 2,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/351124.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP815012.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1871,
+  "fields": {
+    "source": "met",
+    "source_id": "359025",
+    "title": "Naples",
+    "artist": 864,
+    "year": "1841 (?)",
+    "classification": "Drawings",
+    "medium": "Watercolor",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Buildings",
+      "Cities",
+      "Volcanoes",
+      "Cross"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale wash of warm beige and gray outlines a broad cityscape, with clustered buildings, distant mountains, and a large structure rising on the right. Soft, even light and spacious composition give the scene a quiet, gently atmospheric feel.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/359025.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP806039.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1872,
+  "fields": {
+    "source": "met",
+    "source_id": "365051",
+    "title": "The Herd Returning in Stormy Weather",
+    "artist": 763,
+    "year": "1651",
+    "classification": "Prints",
+    "medium": "Etching; second state of two (Mannocci)",
+    "technique": "print",
+    "tags": [
+      "Animals",
+      "Ruins",
+      "Men",
+      "Trees",
+      "Storms"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome etching shows a herd moving across the foreground beneath a broad, clouded sky. A tall, weathered structure frames the left side, while trees, distant buildings, and open countryside recede into a subdued, quiet atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/365051.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP816345.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1875,
+  "fields": {
+    "source": "met",
+    "source_id": "369380",
+    "title": "Le Temps Orageux",
+    "artist": 774,
+    "year": "n.d.",
+    "classification": "Prints",
+    "medium": "Etching; second state",
+    "technique": "print",
+    "tags": [
+      "Sheep",
+      "Trees",
+      "Storms",
+      "Coat of Arms"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted monochrome landscape opens beneath a broad, cloud-filled sky, with a large tree anchoring the center and smaller trees and shrubs framing the scene. A shepherd and flock appear small in the foreground, giving the quiet countryside a slightly somber, unsettled mood.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/369380.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP820815.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1876,
+  "fields": {
+    "source": "met",
+    "source_id": "372738",
+    "title": "The Storm",
+    "artist": 856,
+    "year": "1861",
+    "classification": "Prints",
+    "medium": "Drypoint; third state of three, from the cancelled plate as published in 1879 by the\r\nFine Art Society (Glasgow); printed in black ink on ivory laid paper",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Storms"
+    ],
+    "is_highlight": false,
+    "mood_description": "Fine black lines sweep across the pale sky above a quiet, horizontal shoreline, with a small bent figure near the lower left. The sparse scene feels solitary and unsettled, while the restless strokes suggest wind and movement.",
+    "valence": 2,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/372738.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP815452.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1877,
+  "fields": {
+    "source": "met",
+    "source_id": "383040",
+    "title": "A Dutch Hulk and a Boeier from The Sailing Vessels",
+    "artist": 753,
+    "year": "1565",
+    "classification": "Prints",
+    "medium": "Engraving; first state of two",
+    "technique": "print",
+    "tags": [
+      "Waves",
+      "Ships"
+    ],
+    "is_highlight": false,
+    "mood_description": "A large dark sailing ship cuts through choppy waves, with smaller vessels and a low coastline in the distance. Dense swirling clouds and fine lines create a dramatic, restless atmosphere in the monochrome scene.",
+    "valence": 3,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/383040.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP818241.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1878,
+  "fields": {
+    "source": "met",
+    "source_id": "388824",
+    "title": "The Martyrdom of Saint John, from \"The Apocalypse\"",
+    "artist": 771,
+    "year": "1511",
+    "classification": "Prints",
+    "medium": "Woodcut",
+    "technique": "print",
+    "tags": [
+      "Human Figures",
+      "Fire",
+      "Saint John the Baptist",
+      "Apocalypse"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense black-and-white scene fills the frame, with sharply cut lines, deep shadows, and a large vessel surrounded by many figures. The crowded gestures and strained expressions create a harsh, chaotic, and threatening mood.",
+    "valence": 1,
+    "arousal": 5,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/388824.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP816136.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1879,
+  "fields": {
+    "source": "met",
+    "source_id": "391556",
+    "title": "Christ Driving the Money-Changers from the Temple",
+    "artist": 802,
+    "year": "1635",
+    "classification": "Prints",
+    "medium": "Etching",
+    "technique": "print",
+    "tags": [
+      "Temples",
+      "Anger",
+      "Men",
+      "Bulls",
+      "Christ",
+      "Coins",
+      "Allegory"
+    ],
+    "is_highlight": false,
+    "mood_description": "Dense black-and-white etching lines fill a crowded interior, with a brighter area behind the figures and deep shadows across the foreground. A central figure sweeps through a tangle of people, animals, and scattered objects, creating a tense, turbulent mood.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/391556.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP814417.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1880,
+  "fields": {
+    "source": "met",
+    "source_id": "398410",
+    "title": "Punitio Tirannorum, from \"Allegories of the Christian Faith, from Christian and Profane Allegories\"",
+    "artist": 866,
+    "year": "",
+    "classification": "Prints",
+    "medium": "Engraving",
+    "technique": "print",
+    "tags": [
+      "Swords",
+      "Men",
+      "Fire",
+      "Saints",
+      "Punishment"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense black-and-white engraving centers on a crowd of bare, muscular figures amid raised weapons, flames, and contorted bodies, with smaller framed scenes and text surrounding them. Fine crosshatching and strong contrasts create a crowded, tense, and disturbing atmosphere.",
+    "valence": 1,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": true,
+    "image": "artworks/met/398410.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP821013.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1881,
+  "fields": {
+    "source": "met",
+    "source_id": "430161",
+    "title": "Centaur Carrying a Vase with Fire",
+    "artist": 840,
+    "year": "",
+    "classification": "Prints",
+    "medium": "Engraving",
+    "technique": "print",
+    "tags": [
+      "Centaurs",
+      "Fire",
+      "Vases"
+    ],
+    "is_highlight": false,
+    "mood_description": "A densely hatched monochrome engraving shows a muscular centaur in profile, carrying a large vessel with flames above him. The curved forms and slanting lines create a forceful, tense mood against the pale paper.",
+    "valence": 3,
+    "arousal": 4,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/430161.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP833079.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1882,
+  "fields": {
+    "source": "met",
+    "source_id": "435967",
+    "title": "The Burning of Sodom (formerly \"The Destruction of Sodom\")",
+    "artist": 764,
+    "year": "1843 and 1857",
+    "classification": "Paintings",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Men",
+      "Women",
+      "Fire"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dark, smoky landscape is lit by a dull orange glow on the horizon, with a ruined structure and shadowed trees framing several figures fleeing across the foreground. The scene feels ominous and urgent, with the heavy sky and uneven, shadowed ground heightening the sense of danger.",
+    "valence": 1,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/435967.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT2014.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1883,
+  "fields": {
+    "source": "met",
+    "source_id": "634121",
+    "title": "The Submersion of Pharoah's Army in the Red Sea, from twelve blocks: 'Block I, below Block H', showing the sea and a dog defecating",
+    "artist": 815,
+    "year": "ca. 1514–15 (published 1549)",
+    "classification": "Prints",
+    "medium": "Woodcut",
+    "technique": "print",
+    "tags": [
+      "Dogs",
+      "Seas",
+      "Waves"
+    ],
+    "is_highlight": false,
+    "mood_description": "Dense black woodcut lines sweep across a broad, turbulent sea, with small figures and a dog clustered along the rocky shore at the right. The stark contrast and churning waves create a tense, unsettling atmosphere.",
+    "valence": 2,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/634121.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP-27456-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1884,
+  "fields": {
+    "source": "met",
+    "source_id": "642924",
+    "title": "The Parable of the Burning Pot, from \"Dalziels' Bible Gallery\"",
+    "artist": 755,
+    "year": "1865–81",
+    "classification": "Prints",
+    "medium": "Wood engraving on India paper, mounted on thin card",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Women",
+      "Fire"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense black-and-white engraving shows a kneeling figure tending a blazing pot in the foreground, while several people gather in a dim interior behind him. Strong contrasts of light and shadow and the fire’s curling smoke create a solemn, uneasy atmosphere.",
+    "valence": 2,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/642924.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP835725.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1885,
+  "fields": {
+    "source": "met",
+    "source_id": "262301",
+    "title": "The Moon",
+    "artist": 932,
+    "year": "1857–60",
+    "classification": "Photographs",
+    "medium": "Salted paper print from glass negative",
+    "technique": "photo",
+    "tags": [
+      "Moon",
+      "Astronomy"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale, textured moon hangs centered against a dark, nearly uniform sky. The muted monochrome tones and still composition create a quiet, contemplative atmosphere.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/262301.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ph/original/DP-15797-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1886,
+  "fields": {
+    "source": "met",
+    "source_id": "339750",
+    "title": "House at Dusk (La Cité)",
+    "artist": 811,
+    "year": "1881–82",
+    "classification": "Drawings",
+    "medium": "Conté crayon",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Houses",
+      "Evening"
+    ],
+    "is_highlight": false,
+    "mood_description": "A broad, dark house and a pointed roof silhouette stand against a softly glowing, grainy sky. The heavy foreground shadows and muted tones give the still scene a quiet, solitary dusk atmosphere.",
+    "valence": 2,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/339750.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP808125.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1887,
+  "fields": {
+    "source": "met",
+    "source_id": "339760",
+    "title": "Courbevoie: Factories by Moonlight",
+    "artist": 811,
+    "year": "1882–83",
+    "classification": "Drawings",
+    "medium": "Conté crayon",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Factories",
+      "Moon",
+      "Night"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale moon glows through a grainy, dark sky above a low industrial skyline, with a tall chimney rising near the left side. The muted charcoal tones and broad, shadowy shapes create a quiet, subdued atmosphere.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/339760.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP808126.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1888,
+  "fields": {
+    "source": "met",
+    "source_id": "347930",
+    "title": "Songs of Innocence: Night (second plate)",
+    "artist": 862,
+    "year": "[1789] printed ca. 1825",
+    "classification": "Prints",
+    "medium": "Relief etching printed in orange-brown ink and hand-colored with watercolor and shell gold",
+    "technique": "print",
+    "tags": [
+      "Human Figures",
+      "Night"
+    ],
+    "is_highlight": false,
+    "mood_description": "A small rectangular scene is framed by broad cream-colored margins, with orange-brown lettering over a blue-green sky and dark, leafy trees. Tiny pale figures stand near the water beneath a crescent moon, creating a quiet, dreamlike atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/347930.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP816662.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1889,
+  "fields": {
+    "source": "met",
+    "source_id": "365180",
+    "title": "Creation of Eve, from \"The Dance of Death\"",
+    "artist": 782,
+    "year": "ca. 1526, published 1538",
+    "classification": "Prints",
+    "medium": "Woodcut",
+    "technique": "print",
+    "tags": [
+      "Birds",
+      "Boars",
+      "Deer",
+      "Dogs",
+      "Fish",
+      "Rabbits",
+      "Moon",
+      "Sun",
+      "Gods",
+      "Adam",
+      "Eve",
+      "Ox"
+    ],
+    "is_highlight": false,
+    "mood_description": "Dense black lines fill the scene, with a radiant sun and patterned clouds above a reclining figure and a robed figure at center. The crowded, finely detailed composition feels solemn and still.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": true,
+    "image": "artworks/met/365180.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP-23021-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1890,
+  "fields": {
+    "source": "met",
+    "source_id": "369083",
+    "title": "The Italian Theater",
+    "artist": 861,
+    "year": "1724–1780",
+    "classification": "Prints",
+    "medium": "Etching, before first state",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Women",
+      "Moon",
+      "Night"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dim, sepia-toned scene shows two costumed figures on a stage, with one standing in a long dress while the other leans forward beside a narrow prop. Fine etched lines and deep shadows fill the space, while a small crescent moon appears above; the mood feels quiet and theatrical.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/369083.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP814992.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1891,
+  "fields": {
+    "source": "met",
+    "source_id": "387459",
+    "title": "The Opening of the Fifth and Sixth Seals, from \"The Apocalypse\", Latin Edition",
+    "artist": 771,
+    "year": "1511",
+    "classification": "Prints",
+    "medium": "Woodcut",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Moon",
+      "Sun",
+      "Angels",
+      "Apocalypse"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense black-and-white scene fills the frame, with clouds, radiant celestial forms, and tightly packed figures beneath a dramatic shower of lines and shapes. The intricate, crowded composition feels ominous and tense, with figures appearing distressed and in motion.",
+    "valence": 1,
+    "arousal": 4,
+    "is_sensitive": true,
+    "is_nude": false,
+    "image": "artworks/met/387459.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP816077.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1892,
+  "fields": {
+    "source": "met",
+    "source_id": "391949",
+    "title": "The Star of Kings: A Night Piece",
+    "artist": 802,
+    "year": "ca. 1651",
+    "classification": "Prints",
+    "medium": "Etching and drypoint",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Women",
+      "Stars",
+      "Night"
+    ],
+    "is_highlight": false,
+    "mood_description": "A bright, sharply outlined star glows above a clustered group of figures in a densely shadowed scene. Fine pale lines emerge from the darkness, creating a hushed, reverent atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/391949.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP814767.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1893,
+  "fields": {
+    "source": "met",
+    "source_id": "12811",
+    "title": "Trappers",
+    "artist": 1066,
+    "year": "ca. 1855",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Men",
+      "Dogs",
+      "Horses",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted browns, grays, and pale blues shape a snowy woodland scene beneath a cloudy sky. Two mounted trappers and several dogs gather in the foreground, with one man pointing into the distance; the atmosphere feels calm and wintry.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/12811.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/ap1985.354.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1894,
+  "fields": {
+    "source": "met",
+    "source_id": "36007",
+    "title": "Waiting for the Ferry",
+    "artist": null,
+    "year": "early 13th century",
+    "classification": "Paintings",
+    "medium": "Fan mounted as an album leaf; ink on silk",
+    "technique": "east_asian",
+    "tags": [
+      "Mountains",
+      "Landscapes",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted brown and gray ink washes create a hazy landscape, with a sparse tree and tiny figures along the lower edge beneath distant hills. The rounded composition feels quiet and contemplative, with soft, even light and ample open space.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36007.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP153496.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1895,
+  "fields": {
+    "source": "met",
+    "source_id": "36609",
+    "title": "Evening Snow at Banto",
+    "artist": 1067,
+    "year": "ca. 1779",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Men",
+      "Women",
+      "Trees",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted cream, rust, and charcoal tones create a softly aged, low-contrast scene. Two figures sit and stand beside a patterned screen and snow-dusted branches, arranged in a still, intimate interior with a quiet, contemplative mood.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36609.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP124146.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1896,
+  "fields": {
+    "source": "met",
+    "source_id": "36617",
+    "title": "Pheasants in the Snow on a Pine Branch over a Waterfall",
+    "artist": 1068,
+    "year": "ca. 1770",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Pheasants",
+      "Waterfalls",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted tan, gray, and warm russet tones fill a narrow vertical composition, with two birds perched among pine branches above flowing water. The layered lines and open space create a quiet, contemplative mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36617.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP144613.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1897,
+  "fields": {
+    "source": "met",
+    "source_id": "36680",
+    "title": "Courtesans and Attendants Making a Giant Snowball",
+    "artist": 1069,
+    "year": "ca. 1796",
+    "classification": "Prints",
+    "medium": "Triptych of woodblock prints; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Women",
+      "Winter",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted pinks, greens, and warm beige fill the wide scene, with soft, even light and delicate outlines. Figures gather around a large snowball in a balanced procession, creating a calm, composed atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36680.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP146809.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1899,
+  "fields": {
+    "source": "met",
+    "source_id": "36759",
+    "title": "Matsumoto Sumezō as a Man in Winter Attire Standing in the Snow",
+    "artist": 1071,
+    "year": "ca. 1785–90",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Men",
+      "Snow",
+      "Actors"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted tan, rust, and gray tones create a softly subdued scene, with fine printed lines defining the figure’s layered winter robes and the patterned wall behind him. The man stands against a pale, lightly textured snowy background, giving the composition a calm, restrained atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36759.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP132730.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1900,
+  "fields": {
+    "source": "met",
+    "source_id": "36848",
+    "title": "The Second Ichikawa Monnosuke as a Man of High Rank Standing in the Snow",
+    "artist": 1072,
+    "year": "ca. 1786–87",
+    "classification": "Prints",
+    "medium": "Woodblock print (nishiki-e); ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Men",
+      "Snow",
+      "Actors"
+    ],
+    "is_highlight": false,
+    "mood_description": "A standing figure in layered patterned robes occupies the center, against a pale beige sky and horizontal fence with muted grasses. Fine dark outlines and subdued peach, gray, and green tones create a quiet, restrained mood.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36848.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP134615.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1901,
+  "fields": {
+    "source": "met",
+    "source_id": "37005",
+    "title": "Winter Landscape",
+    "artist": 1073,
+    "year": "",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Landscapes",
+      "Winter",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted blue-green and pale ochre tones spread across a snowy landscape, with dark trees and rooftops beneath a broad, softly lit sky. The low, horizontal composition feels quiet and spacious, with a small boat on the still water.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/37005.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP141354.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1902,
+  "fields": {
+    "source": "met",
+    "source_id": "37078",
+    "title": "“Clear Weather after Snow in the Precincts of the Kanda Myōjin Shrine” (Kanda Myōjin keidai yukibare no zu), from the series Famous Places in the Eastern Capital (Tōto meisho)",
+    "artist": null,
+    "year": "1840–42",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Houses",
+      "Landscapes",
+      "Trees",
+      "Winter"
+    ],
+    "is_highlight": false,
+    "mood_description": "Snow-covered trees and shrine buildings are outlined in fine dark lines, with muted red accents beneath a broad gray sky. Small figures move quietly along the paths, creating a calm, spacious winter scene.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/37078.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP123242.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1903,
+  "fields": {
+    "source": "met",
+    "source_id": "37242",
+    "title": "Seki",
+    "artist": null,
+    "year": "ca. 1848–49",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Gates",
+      "Landscapes",
+      "Trees",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale, snow-covered landscape sits beneath a dark sky scattered with fine white points of light. A red shrine gate and small figures punctuate the quiet scene, giving it a calm, spacious atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/37242.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP123198.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1904,
+  "fields": {
+    "source": "met",
+    "source_id": "37361",
+    "title": "Book of Ehon Ginsekai (The World in Silver)",
+    "artist": 1074,
+    "year": "1754–1806",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Rivers",
+      "Landscapes",
+      "Snow",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "Pale beige, gray, and muted brown tones create a soft, silvery scene, with fine lines tracing distant mountains, a boat on the water, and drooping trees along the shore. The spacious composition and subdued light feel quiet and contemplative.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/37361.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP135549.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1905,
+  "fields": {
+    "source": "met",
+    "source_id": "39549",
+    "title": "Traveling through Snow-Covered Mountains",
+    "artist": 1075,
+    "year": "",
+    "classification": "Paintings",
+    "medium": "Hanging scroll; ink on silk",
+    "technique": "east_asian",
+    "tags": [
+      "Mountains",
+      "Landscapes",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted brown and gray tones shape layered, snow-covered mountains beneath a softly shaded sky. Small trees and a winding path lead through the quiet landscape, giving the scene a still, contemplative atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/39549.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP235585.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1907,
+  "fields": {
+    "source": "met",
+    "source_id": "11170",
+    "title": "Morning on the Mountain",
+    "artist": 1077,
+    "year": "1856",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Landscapes",
+      "Trees",
+      "Morning"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted gold and brown light spreads across a hazy sky, while dark trees and rocky ground frame the distant horizon. The open composition feels quiet and contemplative, with a small bird adding a hint of life.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/11170.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/ap20.189.2.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1909,
+  "fields": {
+    "source": "met",
+    "source_id": "44979",
+    "title": "Futami-ga-ura Rocks at Ise, Land of Dawn",
+    "artist": 1079,
+    "year": "ca. 1835",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Birds",
+      "Mountains",
+      "Dawn"
+    ],
+    "is_highlight": false,
+    "mood_description": "Dark blue-gray rocks rise from a calm sea, linked by a rope, while pale rays of light fan across the sky from the horizon. The muted colors and broad, quiet composition create a serene, reverent atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/44979.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP124454.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1910,
+  "fields": {
+    "source": "met",
+    "source_id": "48997",
+    "title": "Misty Dawn at the Seashore",
+    "artist": 1080,
+    "year": "19th century",
+    "classification": "Paintings",
+    "medium": "Hanging scroll; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Hills",
+      "Trees",
+      "Dawn"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted ink washes and pale color create a misty scene, with steep rocky slopes, scattered trees, and small buildings fading into open water. The vertical composition feels quiet and spacious, with soft light and a peaceful atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/48997.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP221063.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1911,
+  "fields": {
+    "source": "met",
+    "source_id": "53632",
+    "title": "Spring Trees and Grasses by a Stream",
+    "artist": null,
+    "year": "late 17th–early 18th century",
+    "classification": "Paintings",
+    "medium": "One of a pair of six-panel folding screens; ink, color, gold, and silver on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Flowers",
+      "Leaves",
+      "Trees",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted gold and earthy brown tones are accented by dark green foliage, pale blossoms, and flowing silver-gray water. The folding-screen composition spreads trees and grasses across the panels, creating a calm, balanced scene with a quiet springtime atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/53632.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP211788.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1912,
+  "fields": {
+    "source": "met",
+    "source_id": "55058",
+    "title": "Spring Rain Collection (Harusame shū), vol. 2: Cranes at Tsurugaoka Hachimangō Shrine in Kamakura",
+    "artist": 1081,
+    "year": "1810s",
+    "classification": "Prints",
+    "medium": "Privately published woodblock prints (surimono) mounted in an album; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Cranes",
+      "Trees",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft beige and muted green tones create a delicate, low-contrast scene, with fine lines defining a shrine landscape, bridges, and a tree. Several cranes glide across the open sky, lending the composition a quiet, airy sense of movement.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/55058.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP138358.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1913,
+  "fields": {
+    "source": "met",
+    "source_id": "56740",
+    "title": "Ashinoyu Spring in Hakone",
+    "artist": 1067,
+    "year": "ca. 1779",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Women",
+      "Hills",
+      "Trees",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted cream, tan, and soft red tones define three women in layered robes against a sparse landscape and pale sky. Fine lines and balanced spacing create a calm, poised atmosphere, with only a gentle sense of movement in their gestures and garments.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/56740.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP124173.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1914,
+  "fields": {
+    "source": "met",
+    "source_id": "57342",
+    "title": "Garden Scene",
+    "artist": 1023,
+    "year": "19th century",
+    "classification": "Paintings",
+    "medium": "Hanging scroll; ink and color on silk",
+    "technique": "east_asian",
+    "tags": [
+      "Butterflies",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "A quiet garden scene in muted beige, brown, and soft green, with slender reeds, small flowers, and dark leaves set against an open pale background. The balanced composition and gentle light create a peaceful, still atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/57342.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-37657-002.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1915,
+  "fields": {
+    "source": "met",
+    "source_id": "73474",
+    "title": "Snow at an Early Morning Market  [Chinese shopping for vegetables]",
+    "artist": 1082,
+    "year": "1st month, 1861",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Men",
+      "Women",
+      "Mountains",
+      "Morning",
+      "Snow"
+    ],
+    "is_highlight": false,
+    "mood_description": "Cool blue, gray, and muted ochre tones set a snowy market beneath a broad pale canopy, with flakes scattered across the dark sky. The figures and umbrellas create a gently busy composition, while the scene feels calm and wintry.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/73474.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP148042.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1916,
+  "fields": {
+    "source": "met",
+    "source_id": "77879",
+    "title": "Sunrise with Fisherman in Boat",
+    "artist": 1083,
+    "year": "1795, year of the rabbit",
+    "classification": "Prints",
+    "medium": "Woodblock print (surimono); ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Landscapes",
+      "Dawn",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale, muted scene shows a small boat and fisherman moving across quiet water, with a low shoreline and a red sun near the horizon. Fine, delicate lines and ample open space create a calm, contemplative atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/77879.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-14464-008.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1917,
+  "fields": {
+    "source": "met",
+    "source_id": "336851",
+    "title": "Sunrise",
+    "artist": 1056,
+    "year": "1850",
+    "classification": "Prints",
+    "medium": "Etching on chine collé; fifth state of five (Delteil)",
+    "technique": "print",
+    "tags": [
+      "Animals",
+      "Sun",
+      "Landscapes",
+      "Dawn"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale, softly glowing sky opens above a quiet countryside, rendered in delicate gray and sepia lines. Bare trees, grazing animals, and small figures stretch across the gently sloping fields, creating a calm, spacious mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/336851.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP822234.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1918,
+  "fields": {
+    "source": "met",
+    "source_id": "339937",
+    "title": "Allegory of Spring, after Sébastien Leclerc",
+    "artist": null,
+    "year": "18th century",
+    "classification": "Drawings",
+    "medium": "Brush and gray wash, over red chalk; squared in graphite; framing lines in pen and brown ink.  Vertical crease just left of center.",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Soldiers",
+      "Trees",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft gray washes and warm reddish lines define a balanced garden scene, with pale light across the terrace and delicate foliage framing the figures. Several mythic figures gather near the center, creating a calm, graceful atmosphere with a gentle sense of movement.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/339937.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP807116.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1919,
+  "fields": {
+    "source": "met",
+    "source_id": "342458",
+    "title": "Spring, after a drawing completed in Saint-Chamond",
+    "artist": 1084,
+    "year": "1795",
+    "classification": "Prints",
+    "medium": "Etching; third state of four",
+    "technique": "print",
+    "tags": [
+      "Women",
+      "Cows",
+      "Horses",
+      "Trees",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "A large, weathered tree dominates the foreground, its branching canopy spread against a pale, lightly textured sky. In the distance, small figures and livestock rest among trees and low vegetation, creating a quiet, pastoral atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/342458.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP874446.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1920,
+  "fields": {
+    "source": "met",
+    "source_id": "359827",
+    "title": "The Fourth Spring",
+    "artist": 1085,
+    "year": "",
+    "classification": "Prints",
+    "medium": "Etching, first state of two",
+    "technique": "print",
+    "tags": [
+      "Houses",
+      "Men",
+      "Women",
+      "Trees",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "A monochrome etching shows a wooded clearing framed by dense trees, with a small building and several groups of people gathered across the foreground. Fine, closely spaced lines create a softly muted light and a quiet, orderly atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/359827.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP837732.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1921,
+  "fields": {
+    "source": "met",
+    "source_id": "361686",
+    "title": "Ver (Spring)",
+    "artist": 1086,
+    "year": "1629",
+    "classification": "Prints",
+    "medium": "Etching; third state of three",
+    "technique": "print",
+    "tags": [
+      "Houses",
+      "Men",
+      "Women",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "A warm sepia etching uses fine dark lines to show a rural scene, with open fields and distant figures on the left and a large farmhouse with people gathered outside on the right. Soft light and leafy trees give the busy gathering a calm, welcoming mood.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/361686.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP822983.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1922,
+  "fields": {
+    "source": "met",
+    "source_id": "372170",
+    "title": "The Morning",
+    "artist": 1087,
+    "year": "1732–67",
+    "classification": "Drawings",
+    "medium": "Gouache and watercolor",
+    "technique": "watercolor_drawing",
+    "tags": [
+      "Animals",
+      "Landscapes",
+      "Trees",
+      "Morning"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft blue, gray, and muted green tones spread across a quiet landscape, with pale morning light glowing near the horizon. A small stream winds through the foreground beneath trees and rolling hills, creating a calm, spacious mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/372170.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP804165.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1923,
+  "fields": {
+    "source": "met",
+    "source_id": "375934",
+    "title": "Spring (Printemps), from 'The Four Seasons'",
+    "artist": 1088,
+    "year": "ca. 1641",
+    "classification": "Prints",
+    "medium": "Etching",
+    "technique": "print",
+    "tags": [
+      "Women",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "Black ink lines on a warm, pale ground frame a woman in flowing robes within an ornate oval of scrolls and draped fabric. The composition is balanced and still, with a graceful, formal atmosphere.",
+    "valence": 3,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/375934.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP817435.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1924,
+  "fields": {
+    "source": "met",
+    "source_id": "380483",
+    "title": "Winter Morning in the Country",
+    "artist": 1089,
+    "year": "1873",
+    "classification": "Prints",
+    "medium": "Hand-colored lithograph",
+    "technique": "print",
+    "tags": [
+      "Houses",
+      "Winter",
+      "Morning",
+      "Carriages"
+    ],
+    "is_highlight": false,
+    "mood_description": "A brown horse pulls a sleigh carrying two bundled passengers across a snowy farmyard, with pale houses and bare trees behind them. Muted cream, gray, and brown tones create a crisp winter scene, while the horse’s stride adds a lively touch to the otherwise calm composition.",
+    "valence": 4,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/380483.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DT9292.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1925,
+  "fields": {
+    "source": "met",
+    "source_id": "384499",
+    "title": "Spring",
+    "artist": 1090,
+    "year": "1879",
+    "classification": "Prints",
+    "medium": "Engraving on chine collé; proof",
+    "technique": "print",
+    "tags": [
+      "Girls",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "A pale monochrome scene shows a woman in a flowing dress standing in a flower-speckled field, with another figure bending nearby and small groups among trees in the distance. Soft, even light and the tall, orderly composition give the image a quiet, contemplative atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/384499.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP839597.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1926,
+  "fields": {
+    "source": "met",
+    "source_id": "394023",
+    "title": "Spring",
+    "artist": 1091,
+    "year": "",
+    "classification": "Prints",
+    "medium": "Etching with engraving",
+    "technique": "print",
+    "tags": [
+      "Children",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "A finely detailed monochrome engraving shows several playful cherubs among flowers, trees, and a garden trellis, with a softly rendered landscape in the background. The balanced composition and gentle light create a calm, fresh, and cheerful springtime mood.",
+    "valence": 5,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/394023.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP809132.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1927,
+  "fields": {
+    "source": "met",
+    "source_id": "394275",
+    "title": "Spring",
+    "artist": 1092,
+    "year": "1735–86",
+    "classification": "Prints",
+    "medium": "Etching and engraving",
+    "technique": "print",
+    "tags": [
+      "Children",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "A softly clouded sky and pale highlights frame a stone fountain, surrounded by dense foliage and small blossoms. Several cherubic figures gather among the flowers in a calm, pastoral scene, rendered in fine monochrome lines.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/394275.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP826122.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1928,
+  "fields": {
+    "source": "met",
+    "source_id": "403242",
+    "title": "Morning (The Four Times of Day)",
+    "artist": 1035,
+    "year": "March 25, 1738",
+    "classification": "Prints",
+    "medium": "Engraving; second state of two",
+    "technique": "print",
+    "tags": [
+      "Men",
+      "Women",
+      "Fire",
+      "Morning"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted sepia engraving shows a crowded urban square framed by tall buildings beneath a cloudy sky. A woman in a pale dress walks past a seated group gathered around a small fire, creating a busy yet chilly, subdued atmosphere.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/403242.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP827065.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1929,
+  "fields": {
+    "source": "met",
+    "source_id": "407860",
+    "title": "Going Out in the Morning",
+    "artist": 1093,
+    "year": "November 15, 1779",
+    "classification": "Prints",
+    "medium": "Etching",
+    "technique": "print",
+    "tags": [
+      "Swords",
+      "Men",
+      "Morning",
+      "Flags"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted sepia palette and fine etched lines depict two figures stepping forward, with a tall draped form and cloudy sky behind them. The diagonal weapons and forward-leaning poses create a restrained sense of motion, while the overall mood feels solemn and composed.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/407860.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP828503.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1930,
+  "fields": {
+    "source": "met",
+    "source_id": "429485",
+    "title": "The Second Spring",
+    "artist": 1085,
+    "year": "",
+    "classification": "Prints",
+    "medium": "Engraving; first state of three",
+    "technique": "print",
+    "tags": [
+      "Buildings",
+      "Men",
+      "Women",
+      "Dogs",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dense black-and-white engraving shows a crowded square framed by tall, closely packed buildings, with small figures gathered across the open space. Fine, even linework and subdued light give the busy scene a restrained, documentary atmosphere.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/429485.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP837739.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1931,
+  "fields": {
+    "source": "met",
+    "source_id": "436774",
+    "title": "Springtime",
+    "artist": 1094,
+    "year": "",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Girls",
+      "Sheep",
+      "Spring",
+      "Shepherds"
+    ],
+    "is_highlight": false,
+    "mood_description": "Warm golden and earthy tones bathe a quiet pastoral scene, with a shepherd standing among sheep beneath a leafy tree. Soft light and the gently balanced composition create a calm, peaceful atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/436774.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/ep60.71.10.R.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1932,
+  "fields": {
+    "source": "met",
+    "source_id": "437647",
+    "title": "Spring in Brittany",
+    "artist": 1095,
+    "year": "1874",
+    "classification": "Paintings",
+    "medium": "Oil on wood",
+    "technique": "oil",
+    "tags": [
+      "Landscapes",
+      "Spring"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted greens and cool blue-gray light fill a quiet woodland, where slender bare trees rise above a gently sloping floor dotted with small flowers. The still composition feels calm and contemplative, with a soft, early-spring freshness.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/437647.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-17429-001.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1935,
+  "fields": {
+    "source": "met",
+    "source_id": "10183",
+    "title": "A Waterfall, Moonlight",
+    "artist": 1098,
+    "year": "by 1886",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Waterfalls",
+      "Landscapes",
+      "Trees",
+      "Night"
+    ],
+    "is_highlight": false,
+    "mood_description": "A massive dark tree fills the center, silhouetted against a muted amber-brown night sky, while a pale waterfall glimmers below. The low light and deep shadows create a quiet, solitary, slightly uneasy mood.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/10183.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP343327.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1936,
+  "fields": {
+    "source": "met",
+    "source_id": "10191",
+    "title": "Corn Husking",
+    "artist": 1099,
+    "year": "ca. 1863–64",
+    "classification": "",
+    "medium": "Oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Farms",
+      "Men",
+      "Night",
+      "Corn"
+    ],
+    "is_highlight": false,
+    "mood_description": "A group of figures husks corn in a farmyard beneath a deep teal night sky, with pale light breaking through the clouds and picking out the buildings and fields. The broad, dark composition feels quiet and slightly somber, while the workers add a sense of steady activity.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/10191.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/ap57.19.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1937,
+  "fields": {
+    "source": "met",
+    "source_id": "10455",
+    "title": "The Lamp Lighter",
+    "artist": 1100,
+    "year": "1870s",
+    "classification": "",
+    "medium": "Oil on slate paper",
+    "technique": "oil",
+    "tags": [
+      "Buildings",
+      "Men",
+      "Night",
+      "Ladders"
+    ],
+    "is_highlight": false,
+    "mood_description": "A dim gray-blue evening sky hangs over a row of dark brick buildings, with a faint crescent moon and a few warm lights glowing near the street. Small figures move quietly along the broad, shadowed roadway, creating a subdued and still atmosphere.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/10455.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP-1427-029.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1939,
+  "fields": {
+    "source": "met",
+    "source_id": "20421",
+    "title": "Evening at the Lock, Napanoch, New York",
+    "artist": 1101,
+    "year": "1893",
+    "classification": "",
+    "medium": "oil on canvas",
+    "technique": "oil",
+    "tags": [
+      "Landscapes",
+      "Evening"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft peach light spreads across the sky and reflects in the calm water, with muted greens and browns shaping the trees, buildings, and canal. The horizontal composition feels quiet and settled, with a gentle evening atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/20421.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP249498.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1940,
+  "fields": {
+    "source": "met",
+    "source_id": "36084",
+    "title": "Flowering Plum in Moonlight and Snow",
+    "artist": 1102,
+    "year": "16th century",
+    "classification": "Paintings",
+    "medium": "Hanging scroll; ink on silk",
+    "technique": "east_asian",
+    "tags": [
+      "Moon",
+      "Trees"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft, muted brown and gray ink forms a flowering plum branch against a faint, open background, with a pale round moon near the top. The sparse composition feels quiet and contemplative, with delicate lines and a subdued atmosphere.",
+    "valence": 4,
+    "arousal": 1,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36084.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP-37469-002.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1941,
+  "fields": {
+    "source": "met",
+    "source_id": "36622",
+    "title": "Couple in an Evening Shower, From the series Three Evening Pleasures of the Floating World",
+    "artist": 1074,
+    "year": "ca. 1800",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Couples",
+      "Men",
+      "Women",
+      "Rain"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted tan, black, and red tones fill the vertical composition, while fine diagonal lines of rain cross the closely grouped figures. Their quiet, intimate posture gives the scene a calm and slightly wistful atmosphere.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36622.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP144598.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1942,
+  "fields": {
+    "source": "met",
+    "source_id": "36708",
+    "title": "Paulownia Trees at Akasaka in the Evening Rain",
+    "artist": 1103,
+    "year": "1859",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Human Figures",
+      "Trees",
+      "Evening",
+      "Rain"
+    ],
+    "is_highlight": false,
+    "mood_description": "Deep blue-green tones and fine vertical lines of rain fill the scene, while a pale strip of light along the horizon contrasts with the dark clouds and trees. Small figures move through the open foreground, creating a quiet, subdued atmosphere.",
+    "valence": 2,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36708.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP123555.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1943,
+  "fields": {
+    "source": "met",
+    "source_id": "36782",
+    "title": "The Actor Ichikawa Danzō IV in the Role of Ono Sadakurō",
+    "artist": 1104,
+    "year": "ca. 1781",
+    "classification": "Prints",
+    "medium": "One sheet of a triptych of woodblock prints; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Swords",
+      "Rain",
+      "Actors"
+    ],
+    "is_highlight": false,
+    "mood_description": "A muted palette of gray, ochre, and pale green frames a lone figure beneath slanting rain, with a branch crossing the open space above him. His draped clothing and lowered posture create a subdued, tense atmosphere, while the composition remains still and centered.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36782.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP134645.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1944,
+  "fields": {
+    "source": "met",
+    "source_id": "36859",
+    "title": "The Actor Nakamura Nakazō in the Role of Ono Sadakurō",
+    "artist": 1072,
+    "year": "ca. 1766",
+    "classification": "Prints",
+    "medium": "Woodblock print (nishiki-e); ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Rain",
+      "Actors"
+    ],
+    "is_highlight": false,
+    "mood_description": "Muted tan, gray, and ochre tones frame a lone figure beneath a large radiating umbrella, with fine diagonal lines filling the background. The figure’s bent pose and tense expression create a restrained, watchful mood.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/36859.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP151591.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1945,
+  "fields": {
+    "source": "met",
+    "source_id": "37119",
+    "title": "A Lady with Three Attendants in the Rain",
+    "artist": 1105,
+    "year": "1731",
+    "classification": "Prints",
+    "medium": "Woodblock print; ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Women",
+      "Rain"
+    ],
+    "is_highlight": false,
+    "mood_description": "Fine black lines and muted beige tones show four women in patterned robes beneath large umbrellas, with rain slanting across the scene. The figures move together past a simple building and small plants, creating a quiet, composed atmosphere.",
+    "valence": 3,
+    "arousal": 3,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/37119.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP136924.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1946,
+  "fields": {
+    "source": "met",
+    "source_id": "37863",
+    "title": "Kedar Ragini: Folio from a ragamala series (Garland of Musical Modes)",
+    "artist": 1106,
+    "year": "ca. 1690–95",
+    "classification": "Paintings",
+    "medium": "Opaque watercolor and ink on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Musical Instruments",
+      "Men",
+      "Moon",
+      "Trees"
+    ],
+    "is_highlight": false,
+    "mood_description": "A framed scene shows figures gathered beneath a broad green tree against a muted blue-green night sky, with a crescent moon and small stars. Soft earthy colors and the balanced composition create a quiet, contemplative mood.",
+    "valence": 3,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/37863.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP153180.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1947,
+  "fields": {
+    "source": "met",
+    "source_id": "40006",
+    "title": "The Poet Li Bo's Visit to Mount Emei",
+    "artist": 1107,
+    "year": "1875",
+    "classification": "Paintings",
+    "medium": "Pair of six-panel folding screens; ink and gold on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Men",
+      "Rivers",
+      "Mountains",
+      "Night",
+      "Boats"
+    ],
+    "is_highlight": false,
+    "mood_description": "Soft ink-wash mountains and dark trees rise through pale golden mist, with a narrow path and tiny structures near the lower center. The horizontal screen composition feels spacious, quiet, and contemplative.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/40006.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DT1632.jpg",
+    "is_public_domain": true
+  }
+},
+{
+  "model": "artworks.artwork",
+  "pk": 1948,
+  "fields": {
+    "source": "met",
+    "source_id": "41057",
+    "title": "Woman Admiring Plum Blossoms at Night",
+    "artist": 1108,
+    "year": "ca. 1766",
+    "classification": "Prints",
+    "medium": "Woodblock print (nishiki-e) with embossing (karazuri); ink and color on paper",
+    "technique": "east_asian",
+    "tags": [
+      "Women",
+      "Flowers",
+      "Night",
+      "Lanterns"
+    ],
+    "is_highlight": false,
+    "mood_description": "Pale blossoms branch across a deep, nearly black sky, while a softly glowing lantern hangs above a woman in a patterned robe. The quiet diagonal railing and restrained colors create a calm, contemplative nighttime mood.",
+    "valence": 4,
+    "arousal": 2,
+    "is_sensitive": false,
+    "is_nude": false,
+    "image": "artworks/met/41057.jpg",
+    "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP114890.jpg",
     "is_public_domain": true
   }
 }
