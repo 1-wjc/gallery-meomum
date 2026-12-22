@@ -380,63 +380,20 @@ main ──●────────────●─────────
 
 ### 4-1. 프로젝트 구성
 
-#### 기술 스택 (12/22, 실제 설치 버전)
+| 앱 | 역할 |
+|---|---|
+| `accounts` | 사용자 모델(`User`), 회원가입·로그인·로그아웃·탈퇴(dj-rest-auth), 마이페이지 관람 기록 |
+| `artworks` | 작품·작가·임베딩, 검색, 작품 상세, 닮은 작품, 수집·임베딩 management command |
+| `exhibitions` | 전시 생성(큐레이션·해설·제목), 전시 조회, 카드, AI 호출 로그 |
+| `reflections` | 작품별 감상, 공감, 감상 모음 |
+| `visits` | heartbeat 기록, 관람자 수 조회 (`/artworks/{id}/viewers/` URL도 이 앱에 둔다) |
 
 | 영역 | 구성 |
 |---|---|
-| Backend | Python 3.11, Django 5.2 + DRF 3.18, dj-rest-auth 7.2 + django-allauth 65 (토큰 인증), django-cors-headers, SQLite, `openai` SDK(GMS), numpy, Pillow(이미지 축소), requests(Met API), python-dotenv |
-| Frontend | Node.js 24 LTS, Vue 3.5 + Vite 8, Vue Router 5, Pinia 4 + pinia-plugin-persistedstate, axios, TresJS 5 + three.js 0.187. CSS 라이브러리는 쓰지 않는다 (Bootstrap 쓰지 않음, 색·글꼴은 `look.js`) |
-| 3D 에셋 | Blender 5.2 LTS를 화면 없이 스크립트로 실행해 모델(glb)·구운 빛·입장 배경을 만든다 (`pipeline/`) |
-| 테스트 | pytest + pytest-django (백엔드 151개, 12/22), 화면은 화면 없는 Chrome·Edge로 눌러 확인 |
-| 외부 | Met Collection API, SSAFY GMS (`gpt-6-luna`, `text-embedding-3-small`). 작가 정보 크롤링(F24)은 하지 않았다 |
-
-#### 백엔드 앱 (`backend/`)
-
-| 앱 | 역할 | 주요 파일 |
-|---|---|---|
-| `config` | 설정·URL | `settings.py`(토큰 인증, 요청 횟수 제한, SQLite `IMMEDIATE`), `urls.py` |
-| `accounts` | 사용자 모델(`User`), 회원가입·로그인·로그아웃·탈퇴(dj-rest-auth), 마이페이지 관람 기록 | `serializers.py`(`SignupSerializer`), `history.py`(날짜별로 묶기) |
-| `artworks` | 작품·작가·임베딩, 검색, 작품 상세, 닮은 작품 | `techniques.py`(벽에 걸 평면·기법 묶음), `themes.py`(마음별 작품 기준), `search.py`(임베딩 문서·검색·닮은 작품), `llm.py`(GMS 호출) |
-| `exhibitions` | 전시 생성(큐레이션·해설·제목), 전시 조회, 카드, AI 호출 로그 | `builder.py`(전시 한 번 만들기), `curation.py`(마음 해석·재선택), `curve.py`(감정 곡선), `commentary.py`(해설·제목), `card_line.py`(카드 한 줄), `ai.py`(시간 제한·재시도·로그) |
-| `reflections` | 작품별 감상, 공감, 감상 모음 | `views.py`(쓰기만 세는 요청 제한) |
-| `visits` | heartbeat 기록, 관람자 수 조회 (`/artworks/{id}/viewers/` URL도 이 앱에 둔다) | `views.py` |
-
-management command (`python manage.py ...`)
-
-| 명령 | 앱 | 하는 일 |
-|---|---|---|
-| `collect_met` | `artworks` | Met 하이라이트 중 벽에 걸 수 있는 퍼블릭 도메인 평면 작품 저장 (450점) |
-| `collect_themes` | `artworks` | 부족한 마음 다섯 가지를 주제 태그로 채움 (187점) |
-| `download_images` | `artworks` | 원본 이미지를 내려받아 1024~2048px로 축소 (`media/artworks/met/`) |
-| `describe_moods` | `artworks` | 이미지로 분위기 설명·밝기·긴장도·민감·누드 판정 (새 작품만) |
-| `embed_artworks` | `artworks` | 작품 임베딩 생성 (`--redo`면 전부 다시) |
-| `create_test_exhibitions` | `exhibitions` | AI 호출 없이 시험용·점검용 전시 2개 |
-
-fixture (`backend/fixtures/`): `artworks.json`(작품 637점·작가 354명·분위기 정보), `embeddings.json.gz`(임베딩 637개), `community.json`(샘플 회원 6명·감상 30개·공감 80개). 시연용 전시 3개는 5.1에서 더한다
-
-#### 프론트엔드 (`frontend/src/`)
-
-| 폴더 | 구성 |
-|---|---|
-| `views/` | 화면 8개: `EntranceView`, `GalleryView`, `CardView`, `ArtworkDetailView`, `ReflectionListView`, `SignupView`, `LoginView`, `MyPageView` |
-| `components/` | 2D 화면 조각 14개 (4-4 '컴포넌트') |
-| `components/gallery/` | 3D 전시실: `GalleryCanvas`·`GalleryRoom`·`RoomShell`·`ArtworkFrame` + `room.js`(치수·카메라)·`frames.js`(액자 조립)·`textures.js`·`models.js`(glb)·`quality.js`(해상도 조절) |
-| `stores/` | `accounts`(토큰·내 정보, persist), `exhibition`(현재 전시·처음 1분 본 시간), `artworks`, `reflections`, `visits`(관람 신호) |
-| `router/` | `index.js`(라우트 8개, `requiresAuth`·`guestOnly`·`immersive` 가드), `back.js`(로그인 뒤 돌아갈 곳) |
-| 공통 | `look.js`(색·글꼴·빛·재질 기준표), `format.js`(날짜·'작가 · 연도'), `main.js`(401 처리기) |
-
-정적 파일 (`frontend/public/`, 약 4.9MB): `models/`(벤치·웨인스코팅·코니스·차단봉 glb, 액자 28종 `frames/`), `textures/`(바닥·벤치 나뭇결·벽 노멀, 구운 빛 5장), `images/`(입장 화면 복도 4장), `fonts/`(HS활공굴림)
-
-#### 데이터·에셋 스크립트
-
-| 폴더 | 파일 | 만드는 것 |
-|---|---|---|
-| `pipeline/blender/` | `bench.py`, `wainscot.py`, `cornice.py`, `barrier.py`, `frames.py` | 벤치·벽 판넬·천장 몰딩·차단봉·액자 28종 glb |
-| | `gallery_light.py` | 전시실의 구운 빛·그림자 (`light_*.webp`) |
-| | `entrance_hall.py` | 입장 화면 복도 배경 (`hall_*.webp`) |
-| `pipeline/textures/` | `calm_floor.py` | 헤링본 바닥 텍스처 |
-| `pipeline/title/` | `lettering.py` | 입장 화면 제목 글자의 SVG 경로 (`titleShapes.js`) |
-| `experiments/` | `01`~`08` | 부서 탐색, 분위기 정보 가능성, 임베딩 문서·검색 방법 비교, 해설 프롬프트, 보충 후보 (결론은 각 파일 첫머리) |
+| Backend | Python 3.11, Django 5.2 + DRF, dj-rest-auth(토큰 인증), SQLite, GMS(`openai` SDK), numpy, Pillow(이미지 축소) |
+| Frontend | Node.js LTS, Vue 3 + Vite, Vue Router, Pinia, axios, TresJS(three.js). CSS 라이브러리는 쓰지 않는다 (12/22 확인, 색·글꼴은 `look.js`) |
+| 3D 에셋 | Blender 5.2 LTS 스크립트로 모델·구운 빛·입장 배경을 미리 만든다 (`pipeline/blender/`) |
+| 외부 | Met Collection API, GMS. 작가 정보 크롤링(F24, Could)은 하지 않았다 |
 
 #### 시스템 그림
 
