@@ -12,6 +12,17 @@ export const useExhibitionStore = defineStore('exhibition', () => {
   const exhibition = ref(null)   // API 명세 ①② 응답
   const loadError = ref('')      // 전시를 못 불러온 이유: '' 없음 / 'notFound' 없는 전시 / 'failed' 그 밖의 실패
   let requestedId = null         // 마지막으로 요청한 전시 id
+  // 작품마다 해설 없이 작품만 본 시간(ms) { '전시id-작품id': ms } // => 보다가 옮겨 가도 돌아오면 이어서 잰다. 새로고침하면 처음부터
+  const firstLookTimes = ref({})
+
+  const firstLookTime = function (exhibitionId, artworkId) {
+    return firstLookTimes.value[`${exhibitionId}-${artworkId}`] || 0
+  }
+
+  const addFirstLookTime = function (exhibitionId, artworkId, ms) {
+    const key = `${exhibitionId}-${artworkId}`
+    firstLookTimes.value = { ...firstLookTimes.value, [key]: firstLookTime(exhibitionId, artworkId) + ms }
+  }
 
   // 전시 1개를 불러와 exhibition 에 담는다. 이미 담겨 있는 전시면 다시 요청하지 않는다 // => 전시실 → 카드 화면이 바로 뜬다
   const getExhibition = function (exhibitionId) {
@@ -64,6 +75,8 @@ export const useExhibitionStore = defineStore('exhibition', () => {
     API_URL,
     exhibition,
     loadError,
+    firstLookTime,
+    addFirstLookTime,
     getExhibition,
     createExhibition,
     createCard,

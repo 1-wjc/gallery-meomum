@@ -164,6 +164,7 @@ export const makeSoftShadow = function (blur = 18) {
 
 // 캡션 판 // => 미술관 작품 옆 흰 판처럼 제목·작가·연도를 적는다
 export const LABEL_SIZE = { width: 0.26, height: 0.13 }   // 판 크기(m)
+export const LABEL_GAP = 0.14   // 액자 오른쪽 끝과 판 사이(m)
 const LABEL_PX = 512                                       // 판 가로 해상도 // => 다가가서 읽을 만큼만
 
 // 긴 제목을 maxWidth 안에서 줄바꿈하고, maxLines 를 넘으면 말줄임표로 자른다
@@ -188,6 +189,7 @@ const wrapText = function (ctx, text, maxWidth, maxLines) {
   return kept
 }
 
+// 캡션 판 텍스처. artwork 가 null 이면 글자 없는 빈 판 // => 처음 1분은 작품 정보를 보이지 않는다
 export const makeLabel = function (artwork) {
   const width = LABEL_PX
   const height = Math.round(LABEL_PX * LABEL_SIZE.height / LABEL_SIZE.width)
@@ -197,6 +199,7 @@ export const makeLabel = function (artwork) {
 
   ctx.fillStyle = PALETTE.paper
   ctx.fillRect(0, 0, width, height)
+  if (!artwork) return makeTexture(canvas)
 
   // 작가 (작자 미상이면 빈 문자열이 오므로 줄을 비운다)
   ctx.fillStyle = PALETTE.text
@@ -214,7 +217,10 @@ export const makeLabel = function (artwork) {
   ctx.font = `400 22px ${FONT_FAMILY}`
   const meta = [artwork.year, artwork.classification].filter(Boolean).join(' · ')
   ctx.fillText(meta, PAD, height - PAD - 22, width - PAD * 2)
+  return makeTexture(canvas)
+}
 
+const makeTexture = function (canvas) {
   const texture = new CanvasTexture(canvas)
   texture.colorSpace = SRGBColorSpace
   return texture
