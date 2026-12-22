@@ -19,6 +19,16 @@ def local_date(moment):
     return timezone.localtime(moment).date().isoformat()
 
 
+def card_entry(card):
+    """오늘의 한 점 카드 1장을 응답 모양으로 바꾼다. 고른 작품의 제목과 이미지 주소를 함께 준다"""
+    return {
+        'artwork_id': card.artwork_id,
+        'artwork_title': card.artwork.title,
+        'image_url': public_image_url(card.artwork),   # 화면에 쓸 수 없는 이미지면 빈 문자열 (NF02)
+        'line': card.line,
+    }
+
+
 def exhibition_entry(exhibition, card):
     """전시 1개와 그 전시에서 만든 내 카드(없으면 None)를 응답 모양으로 바꾼다"""
     # 걸린 순서대로 작품 썸네일. 화면에 쓸 수 없는 이미지는 뺀다 (NF02)
@@ -28,7 +38,7 @@ def exhibition_entry(exhibition, card):
         'title': exhibition.title,
         'mood_keywords': exhibition.mood_keywords,   # 마음 입력 원문은 저장하지 않으므로 키워드만 보인다
         'thumbnails': [url for url in thumbnails if url],
-        'card': {'artwork_id': card.artwork_id, 'line': card.line} if card else None,
+        'card': card_entry(card) if card else None,
     }
 
 
@@ -42,7 +52,7 @@ def build_history(user):
 
     # 1. 전시마다 내가 마지막으로 만든 카드 1장 (오늘의 한 점)
     my_cards = {}
-    for card in Card.objects.filter(user=user).order_by('created_at', 'pk'):
+    for card in Card.objects.filter(user=user).select_related('artwork').order_by('created_at', 'pk'):
         my_cards[card.exhibition_id] = card   # 같은 전시에서 다시 만들면 나중 것이 남는다
 
     # 2. 내가 만든 전시 -> 전시를 만든 날의 기록

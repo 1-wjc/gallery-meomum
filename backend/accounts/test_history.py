@@ -91,7 +91,12 @@ class HistoryApiTest(TestCase):
                 'title': '말이 멎은 자리',
                 'mood_keywords': ['고요', '피로', '침묵'],
                 'thumbnails': [f'/media/artworks/{number}.jpg' for number in range(6)],   # 걸린 순서대로
-                'card': {'artwork_id': self.artworks[2].pk, 'line': '밀밭에 오래 서 있었다'},
+                'card': {
+                    'artwork_id': self.artworks[2].pk,
+                    'artwork_title': '작품 2',
+                    'image_url': '/media/artworks/2.jpg',
+                    'line': '밀밭에 오래 서 있었다',
+                },
             }],
             'reflections': [{
                 'id': reflection.pk,
@@ -101,6 +106,13 @@ class HistoryApiTest(TestCase):
                 'likes': 1,
             }],
         }])
+
+    def test_card_hides_image_we_cannot_show(self):
+        self.artworks[0].is_public_domain = False
+        self.artworks[0].save()
+        self.card(self.exhibition(at(21, 10)), at(21, 11))
+
+        self.assertEqual(self.history()[0]['exhibitions'][0]['card']['image_url'], '')
 
     def test_exhibition_without_card(self):
         self.exhibition(at(21))
@@ -157,7 +169,7 @@ class HistoryApiTest(TestCase):
         entries = self.history()[0]['exhibitions']
 
         self.assertEqual(len(entries), 1)   # 카드를 두 번 만들어도 전시는 한 번만 나온다
-        self.assertEqual(entries[0]['card'], {'artwork_id': self.artworks[4].pk, 'line': '다시 고른 한 점'})
+        self.assertEqual((entries[0]['card']['artwork_id'], entries[0]['card']['line']), (self.artworks[4].pk, '다시 고른 한 점'))
 
     def test_card_made_at_someone_elses_exhibition(self):
         """시연용 전시처럼 남이 만든 전시에서 만든 카드도 카드를 만든 날의 기록으로 모인다"""
