@@ -30,8 +30,8 @@ from artworks.models import Artwork
 
 IMAGE_SIZE = 512   # LLM 에 보낼 이미지 긴 변 (분위기 판단에는 충분, 토큰을 줄인다)
 WORKERS = 4        # 동시에 보낼 요청 수 -> 450점을 약 10분에
-# fixture 의 450점은 12/11 에 gpt-5-mini 로 만들었다 (nano 는 밝기를 4에 몰아 줘서 바꿨다). 그 모델은 같은 날 종료됐다
-# -> 작품을 더 넣을 때는 점수 기준이 어긋나지 않는지 기존 작품 몇 점과 비교해 본다
+# 대표작 450점은 12/11 에 gpt-5-mini 로 만들었다 (nano 는 밝기를 4에 몰아 줘서 바꿨다). 그 모델은 같은 날 종료됐다
+# -> 12/22 에 더한 187점은 gpt-6-luna. 대표작 60점을 다시 매겨 비교하니 밝기 -0.10, 긴장도 -0.47, 민감 6점 중 3점만 민감 (저장하지 않음)
 # 누드 여부는 12/17 에 gpt-6-luna 로 따로 판정하고 잘못 판정한 2점을 손으로 고쳤다 -> --redo 로 전부 다시 만들면 그 수정이 사라진다
 MOOD_MODEL = 'gpt-6-luna'
 HEADERS = {'User-Agent': 'gallery-meomum-student-project/0.1'}

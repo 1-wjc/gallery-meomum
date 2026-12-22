@@ -49,7 +49,7 @@ def arrange(selected, candidates, arousal=2):
 
 
 def test_rules_hold_for_any_mood_with_real_artworks():
-    """실제 작품 450점에 무작위 벡터와 마음을 넣어도 모든 규칙을 지킨다"""
+    """실제 작품 637점에 무작위 벡터와 마음을 넣어도 모든 규칙을 지킨다"""
     call_command('loaddata', 'fixtures/artworks.json', verbosity=0)
     rng = random.Random(0)
     ArtworkEmbedding.objects.bulk_create(

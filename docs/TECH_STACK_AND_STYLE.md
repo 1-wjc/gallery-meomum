@@ -269,7 +269,7 @@ class ExhibitionSerializer(serializers.ModelSerializer):
 | 앱 | 모델 (테이블) |
 |---|---|
 | `accounts` | `User` (`AbstractUser` 상속 + `nickname`) |
-| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork` (+ `medium`·`technique`·`tags`, 분위기 정보 `mood_description`·`valence`·`arousal`·`is_sensitive`·`is_nude`), `ArtworkEmbedding`. 기법 묶음 정의는 `artworks/techniques.py`, 임베딩 문서는 `artworks/search.py` |
+| `artworks` | `Artist` (name, `display_bio`: Met 작가 기본 정보, `bio_text`: 크롤링한 사실 정보, source_url), `Artwork` (+ `medium`·`technique`·`tags`, 분위기 정보 `mood_description`·`valence`·`arousal`·`is_sensitive`·`is_nude`), `ArtworkEmbedding`. 기법 묶음 정의는 `artworks/techniques.py`, 마음별 작품을 고르는 기준은 `artworks/themes.py`, 임베딩 문서는 `artworks/search.py` |
 | `exhibitions` | `Exhibition` (`user` null 허용), `ExhibitionItem`, `Card` (`user` null 허용), `AiLog` |
 | `reflections` | `Reflection` (user, artwork, exhibition null 허용, content 200자), `ReflectionLike` (unique(user, reflection)) |
 | `visits` | `Visit` (회원과 연결하지 않는 익명 관람 신호) |
