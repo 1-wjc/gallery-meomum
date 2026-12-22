@@ -131,7 +131,7 @@ export const FRAMES = {
   Scroll: { border: 0, depth: 0, mat: 0 },
 }
 
-// 블렌더 액자 10종 (pipeline/blender/frames.py) // => 색은 텍스처에 들어 있고 tint 를 곱한다. '#ffffff' = 텍스처 색 그대로
+// 블렌더 액자 28종 (pipeline/blender/frames.py) // => 색은 텍스처에 들어 있고 tint 를 곱한다. '#ffffff' = 텍스처 색 그대로
 export const FRAME_MODELS = {
   leaf: { tint: '#ffffff', normalScale: 1 },           // 넓은 잎 조각 금박
   ogee: { tint: '#ffffff', normalScale: 1 },           // 덩굴 조각 + 모서리 장식 금박
@@ -143,12 +143,32 @@ export const FRAME_MODELS = {
   ebony: { tint: '#ffffff', normalScale: 1 },          // 검은 흑단 + 금빛 안쪽 테두리
   astragal: { tint: '#ffffff', normalScale: 1 },       // 긴 구슬·짧은 구슬의 가는 금빛
   biedermeier: { tint: '#ffffff', normalScale: 1 },    // 단풍나무 무늬목
+  // 아래 18종은 12/22 추가
+  bologna: { tint: '#ffffff', normalScale: 1 },             // 비탈을 덮은 아칸서스 리버스 (볼로냐)
+  lombard: { tint: '#ffffff', normalScale: 1 },             // 덩굴 소용돌이 조각 (롬바르디아)
+  barbizon: { tint: '#ffffff', normalScale: 1 },            // 바깥에 두꺼운 잎 (바르비종)
+  louis14: { tint: '#ffffff', normalScale: 1 },             // 모서리·가운데 카르투슈 (영국)
+  rosewood: { tint: '#ffffff', normalScale: 1 },            // 자단 무늬목 오지 (남독일)
+  sienese: { tint: '#ffffff', normalScale: 1 },             // 점을 찍은 작은 금박 (시에나)
+  flemish: { tint: '#ffffff', normalScale: 1 },             // 빗금 바탕 + C자 소용돌이 (플랑드르)
+  florentine: { tint: '#ffffff', normalScale: 1 },          // 찍은 바탕 + 덩굴 (피렌체)
+  empire: { tint: '#ffffff', normalScale: 1 },              // 종려잎 띠 + 오목면 (영국 엠파이어)
+  milan: { tint: '#ffffff', normalScale: 1 },               // 윤을 낸 흑단 (밀라노)
+  german: { tint: '#ffffff', normalScale: 1 },              // 리본 감은 몰딩 + 구슬 (독일)
+  emilia: { tint: '#ffffff', normalScale: 1 },              // 월계수·달걀과 화살촉·구슬 (에밀리아)
+  ovolo: { tint: '#ffffff', normalScale: 1 },               // 큰 볼록 몰딩의 소용돌이 잎 (프랑스)
+  rope: { tint: '#ffffff', normalScale: 1 },                // 아케이드 테두리 + 높은 꼰 밧줄 (남프랑스)
+  laurel: { tint: '#ffffff', normalScale: 1 },              // 호두나무 + 월계수 다발 (로마)
+  provence: { tint: '#ffffff', normalScale: 1 },            // 잔 홈줄 + 구슬, 은금박 (남프랑스)
+  reverse_corner: { tint: '#ffffff', normalScale: 1 },      // 모서리에 그은 잎, 은박 리버스 (남이탈리아)
+  twisted: { tint: '#ffffff', normalScale: 1 },             // 감아 도는 아칸서스 (베네치아)
 }
 
 // 작품 종류별로 어울리는 액자 // => 종류마다 6종 이상이라 같은 종류로만 6점이 걸려도 겹치지 않는다
-const PAPER_FRAMES = ['biedermeier', 'astragal', 'ebony', 'cassetta', 'ripple', 'salvator']
+const PAPER_FRAMES = ['biedermeier', 'sienese', 'astragal', 'rosewood', 'ebony', 'provence', 'cassetta', 'milan', 'ripple', 'german', 'salvator', 'laurel']
 export const FRAME_CHOICES = {
-  Paintings: ['swept', 'salvator', 'leaf', 'ripple', 'ogee', 'ebony', 'neoclassical', 'cassetta'],
+  Paintings: ['swept', 'bologna', 'salvator', 'barbizon', 'lombard', 'leaf', 'louis14', 'flemish', 'ripple', 'florentine', 'empire',
+    'ogee', 'emilia', 'ebony', 'ovolo', 'rope', 'neoclassical', 'reverse_corner', 'twisted', 'cassetta'],
   Drawings: PAPER_FRAMES,
   Prints: PAPER_FRAMES,
   Photographs: PAPER_FRAMES,
