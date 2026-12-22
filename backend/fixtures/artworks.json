@@ -5425,7 +5425,7 @@
     "valence": 4,
     "arousal": 2,
     "is_sensitive": false,
-    "is_nude": false,
+    "is_nude": true,
     "image": "artworks/met/437344.jpg",
     "source_image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14201-001.jpg",
     "is_public_domain": true
@@ -9395,7 +9395,7 @@
     "valence": 2,
     "arousal": 4,
     "is_sensitive": false,
-    "is_nude": false,
+    "is_nude": true,
     "image": "artworks/met/37962.jpg",
     "source_image_url": "https://images.metmuseum.org/CRDImages/as/original/DP153157.jpg",
     "is_public_domain": true
@@ -15761,7 +15761,7 @@
     "valence": 2,
     "arousal": 4,
     "is_sensitive": false,
-    "is_nude": false,
+    "is_nude": true,
     "image": "artworks/met/458971.jpg",
     "source_image_url": "https://images.metmuseum.org/CRDImages/rl/original/DP-40104-001.jpg",
     "is_public_domain": true
@@ -16325,7 +16325,7 @@
     "valence": 4,
     "arousal": 3,
     "is_sensitive": false,
-    "is_nude": false,
+    "is_nude": true,
     "image": "artworks/met/13070.jpg",
     "source_image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT5186.jpg",
     "is_public_domain": true
@@ -19260,7 +19260,7 @@
     "valence": 4,
     "arousal": 3,
     "is_sensitive": false,
-    "is_nude": false,
+    "is_nude": true,
     "image": "artworks/met/334644.jpg",
     "source_image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP820829.jpg",
     "is_public_domain": true

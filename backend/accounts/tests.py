@@ -83,6 +83,27 @@ class AccountApiTest(TestCase):
         self.assertEqual(self.signup(username='TAKEN').status_code, 400)                               # 대소문자만 다른 아이디
         self.assertEqual(User.objects.count(), 1)
 
+    def test_signup_messages_use_our_tone(self):
+        """오류 문구는 칸 아래에 그대로 보이므로 화면 말투(~해요)로 준다"""
+        User.objects.create_user(username='taken', password=PASSWORD)
+        cases = [
+            ({'username': 'taken'}, 'username', ['이미 쓰고 있는 아이디예요.']),
+            ({'username': 'TAKEN'}, 'username', ['이미 쓰고 있는 아이디예요.']),
+            ({'username': 'a b!'}, 'username', ['아이디에는 글자, 숫자와 @ . + - _ 만 쓸 수 있어요.']),
+            ({'password1': 'q7x', 'password2': 'q7x'}, 'password1', ['비밀번호는 8자 이상으로 만들어 주세요.']),
+            ({'password1': '12345678', 'password2': '12345678'}, 'password1',
+             ['너무 흔한 비밀번호예요. 다른 비밀번호를 써 주세요.', '숫자로만 된 비밀번호는 쓸 수 없어요.']),
+            ({'password1': 'wonjun-1', 'password2': 'wonjun-1'}, 'password1', ['아이디와 너무 비슷한 비밀번호예요.']),
+            ({'password2': PASSWORD + 'x'}, 'non_field_errors', ['비밀번호가 서로 달라요.']),
+            ({'nickname': '   '}, 'nickname', ['닉네임을 적어 주세요.']),
+            ({'nickname': '가' * 21}, 'nickname', ['닉네임은 20자까지 쓸 수 있어요.']),
+        ]
+        for changes, field, messages in cases:
+            with self.subTest(changes=changes):
+                response = self.signup(**changes)
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(response.json(), {field: messages})
+
     # ------------------------------------------------------------
     # ⑦ 로그인 ⑧ 로그아웃
     # ------------------------------------------------------------
