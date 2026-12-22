@@ -75,6 +75,27 @@ export const useAccountStore = defineStore('accounts', () => {
       .then(() => clear())
   }
 
+  // 날짜별 관람 기록을 돌려준다 (API 명세 ⑩, Promise). 화면마다 따로 갖는 목록이라 스토어에 담지 않는다
+  const getHistory = function () {
+    return axios({
+      method: 'GET',
+      url: `${API_URL}/api/v1/accounts/history/`,
+      headers: authHeaders.value,
+    })
+      .then(res => res.data)
+  }
+
+  // 탈퇴한다 (API 명세 ⑨, Promise). 성공하면 이 기기에서도 로그아웃한다
+  // 서버가 회원 정보와 전시·카드·감상·공감을 함께 지운다. 실패하면 로그인 상태를 그대로 둔다
+  const withdraw = function () {
+    return axios({
+      method: 'DELETE',
+      url: `${API_URL}/api/v1/accounts/user/`,
+      headers: authHeaders.value,
+    })
+      .then(() => clear())
+  }
+
   return {
     token,
     user,
@@ -85,6 +106,8 @@ export const useAccountStore = defineStore('accounts', () => {
     signUp,
     logIn,
     logOut,
+    getHistory,
+    withdraw,
   }
 }, {
   // 새로고침해도 로그인이 유지된다 (F28). 비밀번호는 어디에도 담지 않는다
