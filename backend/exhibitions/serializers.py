@@ -6,13 +6,13 @@
 
 from rest_framework import serializers
 
-from artworks.serializers import ArtworkListSerializer, CardArtworkSerializer
+from artworks.serializers import CardArtworkSerializer, GalleryArtworkSerializer
 from .models import Card, Exhibition, ExhibitionItem
 
 
 class ExhibitionItemSerializer(serializers.ModelSerializer):
     """벽에 걸린 작품 1점 + 해설"""
-    artwork = ArtworkListSerializer(read_only=True)
+    artwork = GalleryArtworkSerializer(read_only=True)
 
     class Meta:
         model = ExhibitionItem

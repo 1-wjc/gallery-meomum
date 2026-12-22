@@ -4,7 +4,7 @@
 import { Matrix4 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { FRAME_CHOICES, FRAME_MODELS, frameKind } from '@/look'
+import { FRAME_CHOICES, FRAME_MODELS, frameKind, isScroll } from '@/look'
 
 const loader = new GLTFLoader()
 
@@ -21,6 +21,7 @@ export const assignFrames = function (items, exhibitionId = 0) {
   const isPainting = item => frameKind(item.artwork.classification) === 'Paintings'
   const ordered = [...items].sort((a, b) => isPainting(a) - isPainting(b) || a.position - b.position)
   for (const item of ordered) {
+    if (isScroll(item.artwork)) continue   // 족자는 액자 없이 건다
     const choices = FRAME_CHOICES[frameKind(item.artwork.classification)]
     // 전시마다 시작 위치를 옮긴다 // => 전시가 바뀌면 액자 구성도 바뀐다
     const start = (exhibitionId + item.position) % choices.length

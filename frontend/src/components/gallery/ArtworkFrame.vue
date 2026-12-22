@@ -1,6 +1,7 @@
 <template>
   <!-- 액자 1점. 이미지와 액자 모델을 다 불러온 뒤에 그린다 -->
   <!-- 앞에서부터: 테두리 → 작품 → 매트 → 벽에 붙은 그림자, 옆에 캡션 판. 둘레 벽의 빛은 RoomShell 의 구운 빛에 들어 있다 -->
+  <!-- 족자·두루마리는 테두리·매트 없이 작품만 벽에 붙여 건다 -->
   <TresGroup
     v-if="texture && frame !== undefined"
     :position="position"
@@ -16,7 +17,7 @@
 
     <!-- 모델을 못 불러왔을 때·회색 모드의 테두리: 가운데가 뚫린 사각 고리를 앞으로 뽑고 모서리를 깎았다 // => 비스듬히 보면 안쪽 경사면이 보인다 -->
     <TresMesh
-      v-else
+      v-else-if="!scroll"
       :geometry="ringGeometry"
       :position="[0, 0, ringBevel]"
       v-on="pointerHandlers"
@@ -36,7 +37,7 @@
 
     <!-- 작품: 조명 계산 없이 원래 색 그대로 // => 색이 정확하고 저사양 기기에서 가볍다 -->
     <TresMesh
-      :position="[0, 0, PICTURE_Z]"
+      :position="[0, 0, pictureZ]"
       v-on="pointerHandlers"
     >
       <TresPlaneGeometry :args="[size.width, size.height]" />
@@ -49,7 +50,7 @@
     <!-- 벽에 드리운 부드러운 그림자 // => 그림자 계산 없이 액자가 벽에서 떠 있는 느낌을 준다 -->
     <TresMesh
       v-if="!gray"
-      :position="[0, -SHADOW_DROP, WALL_Z + 0.002]"
+      :position="[0, -shadowDrop, WALL_Z + 0.002]"
       :render-order="1"
     >
       <TresPlaneGeometry :args="[outer.width * SHADOW_SCALE, outer.height * SHADOW_SCALE]" />
@@ -93,7 +94,7 @@ import { buildFrame, disposeFrame, fitScale, loadFrame } from '@/components/gall
 import { fitImage } from '@/components/gallery/quality'
 import { WALL_GAP } from '@/components/gallery/room'
 import { LABEL_SIZE, makeLabel, makeSoftShadow } from '@/components/gallery/textures'
-import { frameFor, GRAYBOX, grayMaterial, LIGHTING, MATERIALS, PALETTE, PAPER_FRAME_SCALE } from '@/look'
+import { FRAMES, frameFor, GRAYBOX, grayMaterial, isScroll, LIGHTING, MATERIALS, PALETTE, PAPER_FRAME_SCALE } from '@/look'
 
 // 액자 바깥(테두리까지)의 최대 크기 (3D 단위, 약 m)
 // => 가운데 높이 1.6m 기준으로 아래 끝이 0.85m 이상 -> 웨인스코팅(0.8m, room.js)에 걸리지 않는다
@@ -105,12 +106,14 @@ const RABBET = 0.006         // 테두리가 그림·매트 가장자리를 덮�
 const WALL_Z = -WALL_GAP
 const MAT_Z = 0.004
 const PICTURE_Z = 0.006
+const SCROLL_Z = WALL_Z + 0.008   // 족자는 벽에 거의 붙인다 (벽과 겹쳐 깜빡이지 않을 만큼만 띄운다)
 
 // 벽 그림자
 const SHADOW_DROP = 0.09     // 조명이 수직에서 30도로 내려오므로, 벽에서 5cm 나온 액자의 그림자는 5 ÷ tan 30° ≒ 9cm 처진다
 const SHADOW_BLUR = 6         // 그림자 가장자리의 흐림 (128px 텍스처 기준)
 const SHADOW_SCALE = 128 / (128 - SHADOW_BLUR * 3)   // 텍스처의 흐린 여백만큼 키운다 // => 그림자 크기가 액자와 같아진다
 const SHADOW_OPACITY = 0.6
+const SCROLL_SHADOW_DROP = 0.015   // 벽에 붙은 족자는 그림자가 거의 처지지 않는다
 
 // 캡션 판
 const LABEL_GAP = 0.14       // 액자와 캡션 사이
@@ -129,8 +132,13 @@ const emit = defineEmits(['select', 'loaded'])
 
 const { renderer } = useTres()
 
-// 분류에 맞는 액자 (유화·소묘·판화·사진)
-const style = computed(() => frameFor(props.artwork.classification))
+// 족자·두루마리는 액자 없이 건다
+const scroll = isScroll(props.artwork)
+const pictureZ = scroll ? SCROLL_Z : PICTURE_Z
+const shadowDrop = scroll ? SCROLL_SHADOW_DROP : SHADOW_DROP
+
+// 분류에 맞는 액자 (유화·소묘·판화·사진, 족자는 테두리 0)
+const style = computed(() => scroll ? FRAMES.Scroll : frameFor(props.artwork.classification))
 
 // 회색 모드 (?look=gray) // => 테두리·매트를 회색 무광으로, 벽 그림자를 끈다. 작품 그림과 캡션은 그대로
 const gray = inject('grayLook', false)
@@ -256,7 +264,7 @@ onMounted(async () => {
   // 이미지와 액자 모델을 함께 받는다 // => 단순한 테두리가 보였다가 바뀌며 깜빡이지 않는다
   const [image, model] = await Promise.all([
     new TextureLoader().loadAsync(props.imageUrl).catch(() => null),
-    gray ? null : loadFrame(props.frameName),
+    gray || scroll ? null : loadFrame(props.frameName),
   ])
   if (left || !image) {
     if (image) image.dispose()

@@ -73,7 +73,7 @@ class ExhibitionCreateTest(TestCase):
         self.assertEqual([item['position'] for item in data['items']], [1, 2, 3, 4, 5, 6])
         self.assertEqual([item['role'] for item in data['items']], ['empathy', 'empathy', 'transition', 'transition', 'calm', 'calm'])
         self.assertEqual(data['items'][0]['commentary'], '1번 재료.\n1번 작가.')
-        self.assertEqual(set(data['items'][0]['artwork']), {'id', 'title', 'artist_name', 'year', 'classification', 'image_url'})
+        self.assertEqual(set(data['items'][0]['artwork']), {'id', 'title', 'artist_name', 'year', 'classification', 'medium', 'image_url'})
         # 같은 작품을 두 번 걸지 않는다
         self.assertEqual(len({item['artwork']['id'] for item in data['items']}), 6)
         # 조회(②)로 다시 불러도 같은 전시다
