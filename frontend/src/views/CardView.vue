@@ -55,16 +55,27 @@
         {{ errorMessage }}
       </p>
 
-      <GlassPanel
-        as="button"
-        plain
-        class="primary"
-        type="submit"
-        :radius="30"
-        :disabled="!selectedId || isMaking"
-      >
-        {{ isMaking ? '카드를 만들고 있어요' : '카드 만들기' }}
-      </GlassPanel>
+      <div class="actions">
+        <GlassPanel
+          as="button"
+          plain
+          class="primary"
+          type="submit"
+          :radius="30"
+          :disabled="!selectedId || isMaking"
+        >
+          {{ isMaking ? '카드를 만들고 있어요' : '카드 만들기' }}
+        </GlassPanel>
+        <!-- 카드를 만들지 않고 마친다 -->
+        <button
+          type="button"
+          class="secondary"
+          :disabled="isMaking"
+          @click="skipCard"
+        >
+          건너뛰기
+        </button>
+      </div>
     </form>
 
     <!-- 2. 카드: 저장·공유 -->
@@ -121,14 +132,17 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import ExhibitionNotice from '@/components/ExhibitionNotice.vue'
 import GlassPanel from '@/components/GlassPanel.vue'
 import TodayCard from '@/components/TodayCard.vue'
+import { useAccountStore } from '@/stores/accounts'
 import { useExhibitionStore } from '@/stores/exhibition'
 
 const route = useRoute()
+const router = useRouter()
 const store = useExhibitionStore()
+const accountStore = useAccountStore()
 
 // 지금 주소의 전시 (API 명세 ②). 아직 못 불러왔으면 null // => 스토어에 남은 다른 전시를 보여 주지 않게 id 를 확인한다
 const exhibition = computed(() => {
@@ -168,6 +182,12 @@ const makeCard = function () {
     .finally(() => {
       isMaking.value = false
     })
+}
+
+// 카드 없이 마친다. 회원은 방금 본 전시가 남은 마이페이지로, 비회원은 처음 화면으로
+// => 비회원을 마이페이지로 보내면 로그인 화면이 뜬다
+const skipCard = function () {
+  router.push({ name: accountStore.isLogin ? 'MyPageView' : 'EntranceView' })
 }
 
 const chooseAgain = function () {
@@ -377,13 +397,12 @@ const shareCard = function () {
     margin-top: auto;
   }
 
-  .choose .primary {
+  .choose .actions {
     margin-top: auto;
     position: sticky;
     bottom: 16px;   /* 작품이 많아 스크롤돼도 버튼은 화면 아래에 남는다 */
   }
 
-  .choose .primary,
   .actions {
     align-self: stretch;
   }
@@ -391,6 +410,10 @@ const shareCard = function () {
   .actions > * {
     flex: 1;
     padding: 14px 0;
+  }
+
+  .choose .primary {
+    flex: 2;   /* 주 버튼을 더 넓게 // => '카드를 만들고 있어요'도 한 줄에 들어간다 */
   }
 }
 </style>

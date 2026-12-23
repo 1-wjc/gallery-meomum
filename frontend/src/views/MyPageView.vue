@@ -43,11 +43,12 @@
       </RouterLink>
     </div>
 
-    <!-- 날짜별 기록 카드 (최근 날짜가 먼저) -->
+    <!-- 달력에서 날짜를 골라 바로 가는 링크, 그 아래에 날짜별 기록 카드 (최근 날짜가 먼저) -->
     <div
       v-else
       class="days"
     >
+      <HistoryCalendar :history="history" />
       <HistoryCard
         v-for="day in history"
         :key="day.date"
@@ -91,6 +92,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
+import HistoryCalendar from '@/components/HistoryCalendar.vue'
 import HistoryCard from '@/components/HistoryCard.vue'
 import { useAccountStore } from '@/stores/accounts'
 
