@@ -113,12 +113,14 @@
       </div>
 
       <nav class="links">
-        <button
+        <!-- 회원의 카드는 마이페이지에 남는다. 비회원의 카드는 남지 않아 보이지 않는다 -->
+        <RouterLink
+          v-if="accountStore.isLogin"
           class="link"
-          @click="chooseAgain"
+          :to="{ name: 'MyPageView' }"
         >
-          다른 작품 고르기
-        </button>
+          마이페이지
+        </RouterLink>
         <RouterLink
           class="link"
           :to="{ name: 'EntranceView' }"
@@ -188,11 +190,6 @@ const makeCard = function () {
 // => 비회원을 마이페이지로 보내면 로그인 화면이 뜬다
 const skipCard = function () {
   router.push({ name: accountStore.isLogin ? 'MyPageView' : 'EntranceView' })
-}
-
-const chooseAgain = function () {
-  card.value = null
-  cardBlob.value = null
 }
 
 // ------------------------------------------------------------
@@ -370,9 +367,6 @@ const shareCard = function () {
 }
 
 .link {
-  padding: 0;
-  border: none;
-  background: none;
   color: var(--color-sub);
   font-size: 15px;
   text-decoration: none;

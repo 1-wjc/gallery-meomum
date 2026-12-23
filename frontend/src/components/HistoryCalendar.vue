@@ -82,10 +82,27 @@
         >
           <RouterLink
             class="link"
+            :class="{ wide: link.images.length > 1 }"
             :to="link.to"
           >
-            <span class="kind">{{ link.kind }}</span>
-            <span class="text">{{ link.text }}</span>
+            <!-- 전시는 걸린 순서대로 6점, 오늘의 한 점과 감상은 그 작품 1점 -->
+            <span
+              v-if="link.images.length > 0"
+              class="thumbs"
+            >
+              <img
+                v-for="(url, index) in link.images"
+                :key="index"
+                class="thumb"
+                :src="artworkStore.imageSrc(url)"
+                alt=""
+                loading="lazy"
+              >
+            </span>
+            <span class="words">
+              <span class="kind">{{ link.kind }}</span>
+              <span class="text">{{ link.text }}</span>
+            </span>
             <span
               class="arrow"
               aria-hidden="true"
@@ -101,11 +118,14 @@
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { formatDay } from '@/format'
+import { useArtworkStore } from '@/stores/artworks'
 
 // 마이페이지 위쪽의 달력: 기록이 있는 날을 누르면 그날의 전시·오늘의 한 점·감상으로 가는 링크를 모아 보인다
 const props = defineProps({
   history: Array,   // API 명세 ⑩ 응답. 최근 날짜가 먼저이고, 비어 있지 않을 때만 이 달력을 보인다
 })
+
+const artworkStore = useArtworkStore()
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 
@@ -168,6 +188,7 @@ const links = computed(() => {
       key: `exhibition-${exhibition.id}`,
       kind: '전시',
       text: exhibition.title,
+      images: exhibition.thumbnails,
       to: { name: 'GalleryView', params: { id: exhibition.id } },
     })
     if (exhibition.card) {
@@ -175,6 +196,7 @@ const links = computed(() => {
         key: `card-${exhibition.id}`,
         kind: '오늘의 한 점',
         text: exhibition.card.artwork_title,
+        images: [exhibition.card.image_url].filter(Boolean),   // 화면에 쓸 수 없는 이미지면 빈 문자열이 온다
         to: { name: 'ArtworkDetailView', params: { id: exhibition.card.artwork_id } },
       })
     }
@@ -184,6 +206,7 @@ const links = computed(() => {
       key: `reflection-${reflection.id}`,
       kind: '남긴 감상',
       text: reflection.content,
+      images: [reflection.image_url].filter(Boolean),
       to: { name: 'ArtworkDetailView', params: { id: reflection.artwork_id } },
     })
   })
@@ -309,6 +332,7 @@ const links = computed(() => {
   align-items: center;
   gap: 12px;
   min-height: 44px;   /* 누르는 영역 */
+  padding: 10px 0;
   color: var(--color-text);
   font-size: 15px;
   text-decoration: none;
@@ -319,16 +343,48 @@ const links = computed(() => {
   text-underline-offset: 3px;
 }
 
-.kind {
+/* 전시: 제목 아래에 작품 6점을 한 줄로 */
+.link.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.thumbs {
   flex: none;
-  width: 76px;   /* 가장 긴 '오늘의 한 점'에 맞춰 제목 줄을 맞춘다 */
+}
+
+.wide .thumbs {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 48px));
+  gap: 6px;
+}
+
+.thumb {
+  display: block;
+  width: 48px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--color-line);
+}
+
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kind {
   font-size: 13px;
   color: var(--color-sub);
 }
 
 .text {
-  flex: 1;
-  min-width: 0;
   /* 긴 제목과 감상은 한 줄로 줄인다 */
   overflow: hidden;
   white-space: nowrap;

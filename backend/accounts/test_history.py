@@ -102,6 +102,7 @@ class HistoryApiTest(TestCase):
                 'id': reflection.pk,
                 'artwork_id': self.artworks[2].pk,
                 'artwork_title': '작품 2',
+                'image_url': '/media/artworks/2.jpg',
                 'content': '오래 바라보게 된다',
                 'likes': 1,
             }],
@@ -113,6 +114,13 @@ class HistoryApiTest(TestCase):
         self.card(self.exhibition(at(21, 10)), at(21, 11))
 
         self.assertEqual(self.history()[0]['exhibitions'][0]['card']['image_url'], '')
+
+    def test_reflection_hides_image_we_cannot_show(self):
+        self.artworks[0].is_public_domain = False
+        self.artworks[0].save()
+        self.reflection(at(21))
+
+        self.assertEqual(self.history()[0]['reflections'][0]['image_url'], '')
 
     def test_exhibition_without_card(self):
         self.exhibition(at(21))
