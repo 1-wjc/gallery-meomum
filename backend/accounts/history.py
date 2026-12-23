@@ -76,6 +76,7 @@ def build_history(user):
             'id': reflection.pk,
             'artwork_id': reflection.artwork_id,
             'artwork_title': reflection.artwork.title,
+            'image_url': public_image_url(reflection.artwork),   # 화면에 쓸 수 없는 이미지면 빈 문자열 (NF02)
             'content': reflection.content,
             'likes': reflection.like_count,
         })
